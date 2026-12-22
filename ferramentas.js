@@ -26,13 +26,12 @@
   // ---------- meu projeto ----------
   const CH = 'deprimeira.v1';
   const novo = () => ({ ponto: null, zona: '', uso: 'Residencial', obra: 'nova', anterior: false, semEmbargo: false, esquina: false, area: '', perm: '', ht: '', moradias: '', comercial: '',
-    edifs: [{ nome: 'Casa', pav: [''], proj: '' }], areaDoc: '', pavDoc: '', orgao: false, especial: false, pj: false, terceiro: false, procuracao: false, feitos: {}, dCs: '', dAlv: '', dCert: '', vCert: '30', foto: null });
-  const EXEMPLO = { ...novo(), zona: 'ZH3', area: '300', perm: '90', edifs: [{ nome: 'Casa', pav: ['96'], proj: '' }] };
+    edifs: [{ nome: 'Casa', pav: [''], proj: '' }], areaDoc: '', pavDoc: '', orgao: false, especial: false, pj: false, terceiro: false, procuracao: false, feitos: {}, dCs: '', dAlv: '', dCert: '', vCert: '', foto: null });
   let P = novo();
   const salvar = () => { try { localStorage.setItem(CH, JSON.stringify(P)); } catch (e) { /* sem espaço ou navegação privada: segue na memória */ } barra(); };
   const temConta = () => !!(P.area || P.perm || P.edifs.some(x => x.proj || x.pav.some(v => v)));
-  const exemplo = () => !temConta() && !P.zona;
-  const exE = () => ({ ...P, uso: R.usosDaZona(EXEMPLO.zona).includes(P.uso) ? P.uso : 'Residencial', zona: EXEMPLO.zona, area: EXEMPLO.area, perm: EXEMPLO.perm, edifs: EXEMPLO.edifs, ht: '', moradias: '', comercial: '' });   // exemplo com as escolhas da pessoa (uso, obra, esquina)
+  const vazio = () => !temConta() && !P.zona;   // nada preenchido nos índices: a tela abre em branco, sem exemplo
+  const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a.join('');
   const pega = (o, c) => c.split('.').reduce((a, k) => a == null ? a : a[k], o);
   const poe = (c, v) => { const k = c.split('.'), u = k.pop(); k.reduce((a, x) => a[x], P)[u] = v; };
   const obraCalc = E => E.obra === 'amp' || E.obra === 'reg' ? E.obra : 'nova';
@@ -58,9 +57,9 @@
     processo: 'M5 4h6v5H5zM13 15h6v5h-6zM8 9v4h8v2M5 15h4M7 13v4', arquivos: 'M3 6h6l2 2h10v12H3zM12 11v6M9 14l3 3 3-3', calcada: 'M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7', erros: 'M8 5L3 10l5 5M3 10h12a5 5 0 010 10h-4'
   };
   const campos = () => {
-    const r = exemplo() ? null : conta(P), L = listaDocs(), f = feitos(L);
+    const r = vazio() ? null : conta(P), L = listaDocs(), f = feitos(L);
     const c = [
-      ['processo', 'Processo e prazos', 'Do protocolo ao Habite-se', P.dCs ? 'Comunique-se até ' + R.data(R.mais(R.dia(P.dCs), 30)) : ''],
+      ['processo', 'Guia do processo', 'Etapas e prazos, até o Habite-se', P.dCs ? 'Comunique-se até ' + R.data(R.mais(R.dia(P.dCs), 30)) : ''],
       ['zona', 'Zona do lote', 'Pelo mapa, pela coordenada ou pela rua', P.zona],
       ['calculadora', 'Índices, recuos e vagas', 'A conta para o carimbo', r && r.CA != null ? R.pct(r.TO) + ' e ' + R.fmt(r.CA) : ''],
       ['calcada', 'Calçada', 'Como desenhar no projeto', ''],
@@ -257,8 +256,7 @@
 
   // ---------- calculadora ----------
   const formCalc = () => {
-    const E = exemplo() ? exE() : P, us = R.usosDaZona(E.zona), usos = us.length ? us : ['Residencial', 'Comercial', 'Misto'], o = obraCalc(E), np = Math.max(...E.edifs.map(x => x.pav.length));
-    const x = $('#cExemplo'); x.hidden = !exemplo(); x.textContent = 'Estes números são um exemplo: casa de 96 m² em lote de 300 m² na ZH3. Digite o seu primeiro número e o exemplo some.';
+    const E = P, us = R.usosDaZona(E.zona), usos = us.length ? us : ['Residencial', 'Comercial', 'Misto'], o = obraCalc(E), np = Math.max(...E.edifs.map(x => x.pav.length));
     troca($('#fCalc'), `<label class="cp">Zona<select id="c-zona" data-c="zona">${zonasOp(E.zona)}</select><small>Não sabe? <a href="#zona">Ache pelo mapa</a>.</small></label>
       ${seg('uso', 'Uso', usos.map(u => [u, u]), E.uso)}
       ${seg('obra', 'Obra', [['nova', 'Nova'], ['amp', 'Ampliação'], ['reg', 'Regularização']], o)}
@@ -273,7 +271,7 @@
       <div><button type="button" class="bot fino" id="maisEdif">Outra construção no lote</button></div>
       ${E.uso === 'Residencial' || E.uso === 'Misto' ? `<div class="grade">${campo('moradias', 'Quantas moradias', E.moradias, 'Casa, kitnet ou apartamento', '1')}${E.uso === 'Misto' ? campo('comercial', 'Parte comercial (m²)', E.comercial) : ''}</div>` : ''}
       ${np > 2 ? campo('ht', 'Altura total do prédio (m)', E.ht, 'Define a altura máxima e o recuo dos andares altos') : ''}
-      ${exemplo() ? '' : '<div><button type="button" class="bot fino" id="cLimpa">Limpar os índices</button></div>'}`);
+      ${vazio() ? '' : '<div><button type="button" class="bot fino" id="cLimpa">Limpar os índices</button></div>'}`);
   };
   const regua = (v, marcas, max, cl) => `<div class="regua ${cl}" aria-hidden="true"><i style="width:${Math.min(100, v / max * 100).toFixed(1)}%"></i>${marcas.map(m => `<u style="left:${Math.min(100, m / max * 100).toFixed(1)}%"></u>`).join('')}</div>`;
   const loteSvg = (r, E) => {
@@ -286,8 +284,8 @@
     `Área total construída: ${R.m2(r.total)}`, `Área de ocupação: ${R.m2(r.impl)}`, `Taxa de ocupação: ${R.pct(r.TO)}`, `Coeficiente de aproveitamento: ${R.fmt(r.CA)}`,
     r.PM == null ? null : `Área permeável: ${R.m2(R.num(E.perm))} (${R.pct(r.PM)})`, `Pavimentos: ${r.nPav}`, r.v && r.v.n != null ? `Vagas: ${r.v.n}` : null].filter(Boolean).join('\n');
   const contaTela = () => {
-    const E = exemplo() ? exE() : P, r = conta(E), e = $('#rCalc');
-    if (r.falta.length) { e.innerHTML = `<h2>Resultado</h2>${nota('falta', 'Para calcular, falta ' + r.falta.join(' e ') + '.')}${E.zona ? tabelaZona(E.zona) : ''}`; return; }
+    const E = P, r = conta(E), e = $('#rCalc');
+    if (r.falta.length) { e.innerHTML = `<h2>Resultado</h2>${nota('falta', 'Para calcular, falta ' + lista(r.falta) + '.')}${E.zona ? tabelaZona(E.zona) : ''}`; return; }
     const mau = r.itens.filter(x => x.t === 'ruim').length, at = r.itens.filter(x => x.t === 'atencao' || x.t === 'falta').length, p = r.p;
     const G = { to: x => regua(r.TO, [p.to], 1, x.t === 'ruim' ? 'mau' : ''), perm: x => r.PM == null || x.t === 'na' ? '' : regua(r.PM, [p.perm], Math.max(.4, r.PM), 'pl' + (x.t === 'ruim' ? ' mau' : '')), ca: x => regua(r.CA, [p.caMin, p.caBas], Math.max(p.caBas, r.CA) * 1.04, x.t === 'ruim' ? 'mau' : '') };
     const c = carimbo(E, r);
@@ -334,9 +332,10 @@
     { id: 'dAlv', t: 'Validade do alvará', r: 'Data de emissão do alvará', x: 'Vale até', anos: 2, d: () => 'Depois disso é preciso novo processo, com todas as taxas. Com a fundação concluída, o alvará não prescreve.', l: 'Lei 5.586/2025, arts. 47 e 75.', ag: 'Fim da validade do alvará' },
     { id: 'dCert', t: 'Certidões', r: 'Data de emissão da certidão', x: 'Protocole até', val: 'vCert', d: () => 'A certidão precisa estar válida no dia em que o pedido entra.', l: 'Lei 5.586/2025, art. 45, III e IV. O prazo vem escrito na própria certidão.', ag: 'Certidão vence: protocolar antes' }
   ];
-  const prazosForm = () => { $('#prazos').innerHTML = PZ.map(z => `<div class="prazo"><div class="pilha"><h2>${h(z.t)}</h2><label class="cp">${h(z.r)}<input type="date" id="${z.id}" data-p="${z.id}" value="${h(P[z.id])}"></label>${z.val ? `<label class="cp">Validade em dias<input type="text" class="num" inputmode="numeric" id="${z.val}" data-p="${z.val}" value="${h(P[z.val])}"></label>` : ''}</div><div class="pilha" id="r-${z.id}" aria-live="polite"></div></div>`).join(''); PZ.forEach(prazoConta); };
+  const prazosForm = () => { $('#prazos').innerHTML = PZ.map(z => `<div class="prazo"><div class="pilha"><h2>${h(z.t)}</h2><label class="cp">${h(z.r)}<input type="date" id="${z.id}" data-p="${z.id}" value="${h(P[z.id])}"></label>${z.val ? `<label class="cp">Validade em dias<input type="text" class="num" inputmode="numeric" id="${z.val}" data-p="${z.val}" value="${h(P[z.val])}" placeholder="Ex.: 30"><small>Está escrita na certidão</small></label>` : ''}</div><div class="pilha" id="r-${z.id}" aria-live="polite"></div></div>`).join(''); PZ.forEach(prazoConta); };
   const prazoConta = z => {
     const d = R.dia(P[z.id]), e = $('#r-' + z.id); if (!e) return; if (!d) { e.innerHTML = `<p class="dica">${h(z.l)}</p>`; return; }
+    if (z.val && !(R.num(P[z.val]) > 0)) { e.innerHTML = nota('falta', 'Informe a validade em dias, que vem escrita na certidão.'); return; }
     const n = z.val ? R.num(P[z.val]) || 0 : z.dias, f = z.anos ? R.maisAnos(d, z.anos) : R.mais(d, n), hoje = new Date(), tot = Math.max(1, R.dif(d, f)), falta = R.dif(hoje, f), foi = Math.max(0, Math.min(100, R.dif(d, hoje) / tot * 100)), k = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0');
     e.innerHTML = `<div><p>${h(z.x)}</p><p class="grande">${h(R.semana(f))}, ${R.data(f)}</p></div><div class="cheia" aria-hidden="true"><i style="width:${foi}%;background:${falta < 0 ? 'var(--ruim)' : falta < 8 ? 'var(--atencao)' : 'var(--azul)'}"></i></div><p>${falta < 0 ? sinal('ruim', 'Venceu há ' + -falta + (falta === -1 ? ' dia' : ' dias')) : falta === 0 ? sinal('atencao', 'Vence hoje') : sinal(falta < 8 ? 'atencao' : 'ok', falta === 1 ? 'Falta 1 dia' : 'Faltam ' + falta + ' dias')}</p><p>${h(z.d(d))}</p><div class="linha"><a class="bot fino" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(z.ag)}&dates=${k(f)}/${k(R.mais(f, 1))}">Pôr na agenda do Google</a></div><p class="lei">${h(z.l)}</p>`;
   };
@@ -369,12 +368,12 @@
 
   // ---------- barra e resumo ----------
   const faltas = () => {
-    const o = []; if (!exemplo()) { const r = conta(P); if (r.falta.length) o.push(['falta', 'Falta ' + r.falta.join(' e ') + '.', 'calculadora']); for (const x of r.itens) if (x.t !== 'ok' && x.t !== 'na') o.push([x.t, x.nome + ': ' + x.msg, 'calculadora']); for (const x of r.avisos) o.push(['atencao', x, 'calculadora']); } else o.push(['falta', 'A conta dos índices ainda não foi feita.', 'calculadora']);
+    const o = []; if (!vazio()) { const r = conta(P); if (r.falta.length) o.push(['falta', 'Falta ' + lista(r.falta) + '.', 'calculadora']); for (const x of r.itens) if (x.t !== 'ok' && x.t !== 'na') o.push([x.t, x.nome + ': ' + x.msg, 'calculadora']); for (const x of r.avisos) o.push(['atencao', x, 'calculadora']); } else o.push(['falta', 'A conta dos índices ainda não foi feita.', 'calculadora']);
     if (!P.ponto) o.push(['falta', 'A zona ainda não foi conferida no mapa.', 'zona']);
     const L = listaDocs(), n = feitos(L); if (L.length && n < L.length) o.push(['falta', `Documentos e prancha: ${n} de ${L.length} prontos.`, 'documentos']); return o;
   };
   const resumoTexto = () => {
-    const b = [], r = exemplo() ? null : conta(P), l = licenca(), L = listaDocs(), fal = L.filter(x => !P.feitos[x.id]);
+    const b = [], r = vazio() ? null : conta(P), l = licenca(), L = listaDocs(), fal = L.filter(x => !P.feitos[x.id]);
     if (P.ponto) { const q = R.quadra(P.ponto.lat, P.ponto.lon); b.push('LOCAL\n' + P.ponto.lat.toFixed(6) + ', ' + P.ponto.lon.toFixed(6) + (q ? '\nSetor ' + q.setor + ', quadra ' + q.quadra + (q.dentro ? '' : ' (mais perto)') : '') + '\n' + gmaps(P.ponto)); }
     if (r && r.CA != null) b.push('CARIMBO\n' + carimbo(P, r), 'CONFERÊNCIA\n' + r.itens.map(x => `${x.nome}: ${x.texto}, ${x.limite}. ${PAL[x.t]}.`).join('\n'), 'RECUOS\n' + r.recuos.map(x => x.n + ': ' + x.v).join('\n')); else if (P.zona) b.push('Zona: ' + P.zona);
     b.push('LICENÇA\n' + l.nome + ' (' + l.lei + ')'); if (L.length) b.push('DOCUMENTOS\n' + feitos(L) + ' de ' + L.length + ' prontos' + (fal.length ? '. Faltam:\n' + fal.map(x => '- ' + x.n).join('\n') : '.'));
@@ -386,7 +385,7 @@
     const f = faltas(); $('#faltas').innerHTML = f.length ? f.map(([t, x, v]) => `<a href="#${v}" class="nota ${t}" style="text-decoration:none;margin-bottom:9px">${ic(t)}<span>${h(x)}</span></a>`).join('') : nota('ok', 'Nada pendente pelo que você preencheu. Confira os documentos e protocole.');
   };
   const barra = () => {
-    const r = exemplo() ? null : conta(P), L = listaDocs(), n = feitos(L), v = [['Zona', P.zona], ['Ocupação', r && r.TO != null ? R.pct(r.TO) : ''], ['Coeficiente', r && r.CA != null ? R.fmt(r.CA) : ''], ['Permeável', r && r.PM != null ? R.pct(r.PM) : ''], ['Documentos', n ? n + ' de ' + L.length : '']].filter(x => x[1]);
+    const r = vazio() ? null : conta(P), L = listaDocs(), n = feitos(L), v = [['Zona', P.zona], ['Ocupação', r && r.TO != null ? R.pct(r.TO) : ''], ['Coeficiente', r && r.CA != null ? R.fmt(r.CA) : ''], ['Permeável', r && r.PM != null ? R.pct(r.PM) : ''], ['Documentos', n ? n + ' de ' + L.length : '']].filter(x => x[1]);
     $('#barrac').hidden = !v.length || /^#?(setor|resumo|)$/.test(location.hash) || location.hash === '#inicio'; $('#barracC').innerHTML = v.map(([a, b]) => `<span>${a}<b>${h(b)}</b></span>`).join('');
   };
 
@@ -398,12 +397,12 @@
   $('#rZona').addEventListener('click', e => { if (e.target.id === 'zLimpa') { P.ponto = null; P.zona = ''; $('#busca').value = ''; salvar(); zonaTela(); Mapa.pede(); } });
   $('#fCalc').addEventListener('submit', e => e.preventDefault()); $('#fDoc').addEventListener('submit', e => e.preventDefault());
   $('#fCalc').addEventListener('input', e => {
-    const c = e.target.dataset.c; if (!c) return; const era = exemplo(); if (era && /^edifs/.test(c)) P.edifs = [{ nome: 'Casa', pav: [''], proj: '' }];
+    const c = e.target.dataset.c; if (!c) return; const era = vazio();
     poe(c, e.target.type === 'checkbox' ? e.target.checked : e.target.value); if (c === 'zona') { P.ponto = null; usosOk(); } salvar();
-    if (era !== exemplo() || /^(zona|uso|obra|anterior)$/.test(c)) formCalc(); contaTela();
+    if (era !== vazio() || /^(zona|uso|obra|anterior)$/.test(c)) formCalc(); contaTela();
   });
   $('#fCalc').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (exemplo()) P = { ...novo(), edifs: [{ nome: 'Casa', pav: [''], proj: '' }], feitos: P.feitos };
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (b.id === 'cLimpa') { P = { ...P, zona: P.ponto ? P.zona : '', area: '', perm: '', ht: '', moradias: '', comercial: '', esquina: false, anterior: false, semEmbargo: false, edifs: novo().edifs }; aviso('Índices apagados'); } else if (b.id === 'maisEdif') P.edifs.push({ nome: 'Construção ' + (P.edifs.length + 1), pav: [''], proj: '' }); else if (d.tira) P.edifs.splice(+d.tira, 1); else if (d.mais) P.edifs[+d.mais].pav.push(''); else if (d.menos) P.edifs[+d.menos].pav.pop(); else return;
     salvar(); formCalc(); contaTela();
   });
@@ -424,7 +423,8 @@
     ['Para protocolar', [
       ['4. DOCUMENTOS PARA LICENCIAMENTO/4.1 REQUERIMENTO PADRÃO.docx', 'Requerimento padrão', 'DOCX', '89 KB'],
       ['4. DOCUMENTOS PARA LICENCIAMENTO/4.2 TERMO DE RESPONSABILIDADE.docx', 'Termo de responsabilidade', 'DOCX', '2 MB'],
-      [NOSSO + 'modelo-projeto-simplificado.pdf', 'Modelo de projeto simplificado (prancha)', 'PDF', '520 KB'],
+      [NOSSO + 'modelo-projeto-simplificado.dwg', 'Modelo de projeto simplificado (prancha para editar)', 'DWG', '162 KB'],
+      [NOSSO + 'modelo-projeto-simplificado.pdf', 'Modelo de projeto simplificado (prancha para consulta)', 'PDF', '520 KB'],
       [NOSSO + 'procuracao-modelo-semplan.docx', 'Procuração (modelo da SEMPLAN)', 'DOCX', '13 KB'],
       [NOSSO + 'modelo-carimbo-semplan.dwg', 'Carimbo de projeto (modelo da SEMPLAN)', 'DWG', '570 KB'],
       ['4. DOCUMENTOS PARA LICENCIAMENTO/4.4 MODELO LAUDO DE HABITE-SE.doc', 'Modelo de Laudo de Habite-se', 'DOC', '10,5 MB'],
@@ -472,7 +472,7 @@
   window.DP = { $, h, R, ic, sinal, nota, aviso, copiar, zap, LINK, ERROS, AVISOS };
   const comeca = d => {
     window.DP.S0 = d && d.S || null; if (d && d.b) $('#busca').value = d.b; let g = d && d.P; if (!g) try { g = JSON.parse(localStorage.getItem(CH) || 'null'); } catch (e) { /* guardado ilegível: começa vazio */ }
-    if (g && typeof g === 'object') { P = { ...novo(), ...g }; if (!Array.isArray(P.edifs) || !P.edifs.length) P.edifs = novo().edifs; if (!P.feitos) P.feitos = {}; }
+    if (g && typeof g === 'object') { P = { ...novo(), ...g }; if (!Array.isArray(P.edifs) || !P.edifs.length) P.edifs = novo().edifs; if (!P.feitos) P.feitos = {}; if (P.vCert === '30' && !P.dCert) P.vCert = ''; }   // o 30 vinha preenchido até 22/12/2026
     $('#maisVolta').innerHTML = `<div style="padding-block:clamp(26px,4vw,52px) 40px"><div class="abre"><h2>O que mais fez projeto voltar em dezembro</h2><p class="peq">Contagem de ${AVISOS} avisos de pendência de dezembro de 2026.</p></div>${errosHtml(ERROS.slice(0, 5))}<p style="padding-top:18px"><a class="bot" href="#erros">Ver a lista inteira e como evitar</a></p></div>`;
     $('#listaErros').innerHTML = errosHtml(ERROS);
     const pl = $('#planta svg'), k = () => pl.style.setProperty('--k', Math.max(.8, 760 / pl.clientWidth).toFixed(3)), roP = new ResizeObserver(k); roP.observe(pl);

@@ -76,7 +76,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .arqs b{display:block;font-weight:600;line-height:1.3}
 .arqs small{display:block;margin-top:2px;color:var(--cinza);font-size:13.5px}
 .arqs .tipo{font:700 11.5px/1 var(--fc);text-align:center;padding:7px 0;border:1.5px solid var(--cinza);color:var(--cinza);border-radius:3px}
-.arqs svg{width:22px;height:22px;fill:none;stroke:var(--azul);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.so-cel{display:none}@media(max-width:700px){.so-pc{display:none}.so-cel{display:inline}}
+.arqs svg{width:22px;height:22px;fill:none;stroke:var(--azul);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.so-cel{display:none}@media(max-width:1040px){.so-pc{display:none}.so-cel{display:inline}}
 
 /* prancha da primeira tela */
 .prancha{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(330px,1fr);border-bottom:1.5px solid var(--tinta)}
@@ -260,7 +260,7 @@ footer p{max-width:86ch}
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Projeto Conforme, início"><svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="9"/><g class="traco"><rect x="9" y="7.5" width="22" height="25" rx="1.2" stroke-width="2.3"/><path d="M9 26.5h22" stroke-width="1.7" stroke-dasharray="2.4 2.1"/><path d="M14 15.8l4.2 4.2 7.6-8.3" stroke-width="3.2"/></g></svg><span>Projeto <b>Conforme</b></span></a>
   <nav aria-label="Ferramentas">
-    <a href="#processo">Processo</a><a href="#zona">Zona</a><a href="#calculadora">Índices</a><a href="#calcada">Calçada</a><a href="#foto">Foto</a><a href="#documentos">Documentos</a><a href="#arquivos">Arquivos</a><a href="#erros"><span class="so-pc">O que mais volta</span><span class="so-cel">Mais volta</span></a>
+    <a href="#processo"><span class="so-pc">Guia do processo</span><span class="so-cel">Guia</span></a><a href="#zona">Zona</a><a href="#calculadora">Índices</a><a href="#calcada">Calçada</a><a href="#foto">Foto</a><a href="#documentos">Documentos</a><a href="#arquivos">Arquivos</a><a href="#erros"><span class="so-pc">O que mais volta</span><span class="so-cel">Mais volta</span></a>
   </nav>
   <button type="button" class="tema" id="bTema" aria-label="Mudar para o tema escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="iTema" d=""/></svg></button>
 </header>
@@ -319,7 +319,7 @@ footer p{max-width:86ch}
         <p class="sobre-t"><span>Cacoal · RO</span></p>
         <h1 class="chave">Confira seu projeto antes de <em>protocolar</em></h1>
         <p class="lead">Zona do lote, índices, recuos, foto e documentos conferidos em poucos minutos, com o artigo da lei ao lado.</p>
-        <div class="acoes"><a class="bot cheio" href="#zona">Começar pela zona do lote</a><a class="bot" href="#processo">Como funciona o processo</a></div>
+        <div class="acoes"><a class="bot cheio" href="#zona">Começar pela zona do lote</a><a class="bot" href="#processo">Ver o guia do processo</a></div>
         <ul class="selos-t" aria-label="Como funciona">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>Sem cadastro e sem custo</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>O que você digita fica no seu aparelho</li>
@@ -349,7 +349,7 @@ footer p{max-width:86ch}
 </div></section>
 
 <section class="vista" id="v-calculadora" hidden><div class="faixa">
-  <div class="abre"><h1>Índices, recuos e vagas</h1><p>Preencha e a conta sai na hora, com o artigo da lei ao lado de cada resultado. É uma conta de apoio: confira sempre com a lei.</p><p class="peq" id="cExemplo" hidden></p></div>
+  <div class="abre"><h1>Índices, recuos e vagas</h1><p>Preencha e a conta sai na hora, com o artigo da lei ao lado de cada resultado. É uma conta de apoio: confira sempre com a lei.</p></div>
   <div class="duas">
     <form class="pilha" id="fCalc" autocomplete="off"></form>
     <div class="pilha" id="rCalc" aria-live="polite"></div>
@@ -401,7 +401,7 @@ footer p{max-width:86ch}
 </div></section>
 
 <section class="vista" id="v-documentos" hidden><div class="faixa">
-  <div class="abre"><h1>Que documentos levar</h1><p>Responda e a lista se ajusta à obra. Marque o que já está pronto.</p></div>
+  <div class="abre"><h1>Documentação necessária</h1><p>Responda e a lista se ajusta à obra. Marque o que já está pronto.</p></div>
   <div class="duas">
     <form class="pilha" id="fDoc"></form>
     <div class="pilha" id="rDoc"></div>
@@ -441,7 +441,7 @@ footer p{max-width:86ch}
 </div></section>
 
 <section class="vista" id="v-processo" hidden><div class="faixa">
-  <div class="abre"><h1>Como anda o processo</h1><p>Do protocolo ao Habite-se. Escolha o tipo de obra e veja cada etapa, quem faz e o prazo.</p></div>
+  <div class="abre"><h1>Guia do processo</h1><p>Do protocolo ao Habite-se. Escolha o tipo de obra e veja cada etapa, quem faz e o prazo.</p></div>
   <fieldset id="fTipo" style="max-width:760px"><legend>Tipo de obra</legend><div class="seg"><label><input type="radio" name="fTipo" value="nova" checked><span>Obra nova: simplificado</span></label><label><input type="radio" name="fTipo" value="conv"><span>Obra nova: convencional ou especial</span></label><label><input type="radio" name="fTipo" value="reg"><span>Regularização de obra pronta</span></label></div></fieldset>
   <p class="peq" style="margin:10px 0 0">Simplificado: construção ou regularização residencial ou comercial de até 750 m² e até 2 pavimentos (sem contar o subsolo), sem análise de outro órgão. Acima de 750 m² ou de 2 pavimentos: convencional. Área pública, de preservação, sem zoneamento ou imóvel protegido: especial (Lei 5.586/2025, art. 32). O fluxo mostra o caminho mais comum; cada caso segue o Código de Obras.</p><p class="legenda-f"><span><span class="bola v"></span> Você faz</span><span><span class="bola p"></span> A Prefeitura faz</span></p>
   <div class="duas">
@@ -570,7 +570,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221338'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221749'; e.async = false; document.body.append(e);
   }
 }
 </script>
