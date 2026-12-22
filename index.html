@@ -151,7 +151,7 @@ legend{padding:0 0 6px;font:500 15.5px/1.25 var(--f)}
 .ok{color:var(--ok)}.atencao{color:var(--atencao)}.ruim{color:var(--ruim)}.na,.falta{color:var(--cinza)}
 .nota{display:flex;gap:10px;padding:12px 14px;border:1.5px solid currentColor;border-radius:3px;font-size:15.5px;line-height:1.42}
 .nota svg{flex:none;width:21px;height:21px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.4}
-.nota span{color:var(--tinta)}
+.nota span{color:var(--tinta)}.nota.marque{color:var(--azul);background:var(--azul-f)}.nota.marque span{color:inherit;font-weight:600}
 .lei{font-size:14px;color:var(--cinza)}
 .divide{border:0;border-top:1.5px solid var(--tinta);margin:0}
 .partilha{margin-top:34px;padding-top:16px;border-top:1.5px solid var(--tinta);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -401,7 +401,7 @@ footer p{max-width:86ch}
         <div class="acoes"><a class="bot cheio" href="#zona">Começar pela zona do lote</a><a class="bot" href="#processo">Ver o guia do processo</a></div>
         <ul class="selos-t" aria-label="Como funciona">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>Sem cadastro e sem custo</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>O que você digita fica no seu aparelho</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>O que você digita não sai do seu aparelho</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>Código de Obras e Lei de Uso do Solo</li>
         </ul>
         <p class="peq">Ferramenta de apoio para agilizar o processo e evitar as pendências mais comuns. Não substitui a análise da SEMPLAN: em qualquer divergência, prevalece a legislação.</p>
@@ -482,7 +482,7 @@ footer p{max-width:86ch}
 <section class="vista" id="v-documentos" hidden><div class="faixa">
   <div class="abre"><h1>Documentação necessária</h1><p>Responda e a lista se ajusta à obra. Marque o que já está pronto.</p></div>
   <div class="duas">
-    <form class="pilha" id="fDoc"></form>
+    <form class="pilha" id="fDoc" autocomplete="off"></form>
     <div class="pilha" id="rDoc"></div>
   </div>
   <div class="duas" style="margin-top:34px">
@@ -521,7 +521,7 @@ footer p{max-width:86ch}
 
 <section class="vista" id="v-processo" hidden><div class="faixa">
   <div class="abre"><h1>Guia do processo</h1><p>Do protocolo ao Habite-se. Escolha o tipo de obra e veja cada etapa, quem faz e o prazo.</p></div>
-  <fieldset id="fTipo" style="max-width:760px"><legend>Tipo de obra</legend><div class="seg"><label><input type="radio" name="fTipo" value="nova" checked><span>Obra nova: simplificado</span></label><label><input type="radio" name="fTipo" value="conv"><span>Obra nova: convencional ou especial</span></label><label><input type="radio" name="fTipo" value="reg"><span>Regularização de obra pronta</span></label></div></fieldset>
+  <fieldset id="fTipo" style="max-width:760px"><legend>Tipo de obra</legend><div class="seg"><label><input type="radio" autocomplete="off" name="fTipo" value="nova" checked><span>Obra nova: simplificado</span></label><label><input type="radio" autocomplete="off" name="fTipo" value="conv"><span>Obra nova: convencional ou especial</span></label><label><input type="radio" autocomplete="off" name="fTipo" value="reg"><span>Regularização de obra pronta</span></label></div></fieldset>
   <p class="peq" style="margin:10px 0 0">Simplificado: construção ou regularização residencial ou comercial de até 750 m² e até 2 pavimentos (sem contar o subsolo), sem análise de outro órgão. Acima de 750 m² ou de 2 pavimentos: convencional. Área pública, de preservação, sem zoneamento ou imóvel protegido: especial (Lei 5.586/2025, art. 32). O fluxo mostra o caminho mais comum; cada caso segue o Código de Obras.</p><p class="legenda-f"><span><span class="bola v"></span> Você faz</span><span><span class="bola p"></span> A Prefeitura faz</span></p>
   <div class="duas">
     <div>
@@ -649,7 +649,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221925'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221935'; e.async = false; document.body.append(e);
   }
 }
 </script>

@@ -1,5 +1,5 @@
 // ferramentas.js: as telas públicas do Projeto Conforme. A conta e os textos da lei ficam em regras.js.
-// O que a pessoa digita fica só no aparelho dela (localStorage). Nada daqui vai para o banco do painel.
+// O que a pessoa digita não sai do aparelho dela nem fica guardado: atualizar a página volta tudo ao padrão (pedido do analista, 22/12/2026). Nada daqui vai para o banco do painel.
 {
   'use strict';
   const LINK = location.origin + location.pathname;                                   // site público: a página do Claude é privada e não abre para quem recebe
@@ -24,11 +24,11 @@
   const gmaps = p => `https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(6)},${p.lon.toFixed(6)}`;
 
   // ---------- meu projeto ----------
-  const CH = 'deprimeira.v1';
+  try { localStorage.removeItem('deprimeira.v1'); } catch (e) { /* sem acesso */ }   // projeto que as versões até 22/12/2026 guardavam
   const novo = () => ({ ponto: null, zona: '', uso: 'Residencial', obra: 'nova', anterior: false, semEmbargo: false, esquina: false, area: '', perm: '', ht: '', moradias: '', comercial: '',
     edifs: [{ nome: 'Casa', pav: [''], proj: '' }], areaDoc: '', pavDoc: '', orgao: false, especial: false, pj: false, terceiro: false, procuracao: false, feitos: {}, dCs: '', dAlv: '', dCert: '', vCert: '', foto: null });
   let P = novo();
-  const salvar = () => { try { localStorage.setItem(CH, JSON.stringify(P)); } catch (e) { /* sem espaço ou navegação privada: segue na memória */ } barra(); };
+  const salvar = () => barra();   // só na memória desta página
   const temConta = () => !!(P.area || P.perm || P.edifs.some(x => x.proj || x.pav.some(v => v)));
   const vazio = () => !temConta() && !P.zona;   // nada preenchido nos índices: a tela abre em branco, sem exemplo
   const lista = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a.join('');
@@ -117,6 +117,7 @@
     return `<table><thead><tr><th>Uso</th><th class="n">Ocupa até</th><th class="n">Permeável</th><th class="n">Coeficiente</th><th class="n">Frente</th></tr></thead><tbody>${us.map(u => { const p = R.param(z, u); return `<tr><td>${h(u)}</td><td class="n">${R.fmt(p.to * 100, 0)}%</td><td class="n">${R.fmt(p.perm * 100, 0)}%</td><td class="n">${R.fmt(p.caMin)} a ${R.fmt(p.caBas)}</td><td class="n">${typeof p.recuoF === 'number' ? R.fmt(p.recuoF) + ' m' : 'livre'}</td></tr>`; }).join('')}</tbody></table>`;
   };
   const cartaoZona = z => `<div><p class="sigla">${h(z)}</p><h2>${h(R.nomeZona(z))}</h2><p class="lei">Lei 5.313/2024, ${h((window.ZONAS_INFO[z] || {}).art || '')} e Anexo II</p></div>`;
+  const marqueLote = '<div class="nota marque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.300"/></svg><span>Marque o lote no mapa para ver também o setor, a quadra e os avisos do local.</span></div>';
   const zonaTela = () => {
     const e = $('#rZona'), p = P.ponto; let s = '';
     if (p) {
@@ -131,7 +132,7 @@
       s += tabelaZona(P.zona || L.zona);
       s += `<div class="linha">${P.zona ? `<a class="bot cheio" href="#calculadora">Fazer a conta com a ${h(P.zona)}</a>` : ''}<a class="bot" href="${gmaps(p)}" target="_blank" rel="noopener">Abrir no Google Maps</a></div><p class="peq">Ponto marcado: ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}</p>`;
     } else if (P.zona) {
-      s += cartaoZona(P.zona) + ((window.ZONAS_INFO[P.zona] || {}).semIndice ? nota('ruim', 'Esta zona não tem tabela de índices na lei. Consulte a SEMPLAN.') : (/^CD/.test(P.zona) ? nota('atencao', 'Estes índices são para o lote de frente para a via do corredor (Lei 5.313/2024, art. 25). Se o seu lote não tem frente para ela, marque o lote no mapa para ver a zona dele.') : '') + tabelaZona(P.zona)) + `<div class="linha"><a class="bot cheio" href="#calculadora">Fazer a conta com a ${h(P.zona)}</a></div><p class="peq">Marque o lote no mapa para ver também o setor, a quadra e os avisos do local.</p>`;
+      s += cartaoZona(P.zona) + ((window.ZONAS_INFO[P.zona] || {}).semIndice ? nota('ruim', 'Esta zona não tem tabela de índices na lei. Consulte a SEMPLAN.') + marqueLote : (/^CD/.test(P.zona) ? nota('atencao', 'Estes índices são para o lote de frente para a via do corredor (Lei 5.313/2024, art. 25). Se o seu lote não tem frente para ela, marque o lote no mapa para ver a zona dele.') : '') + marqueLote + tabelaZona(P.zona)) + `<div class="linha"><a class="bot cheio" href="#calculadora">Fazer a conta com a ${h(P.zona)}</a></div>`;
     } else s += `<h2>Como pegar a coordenada</h2><p>No Google Maps do celular, toque e segure em cima do lote. Os números aparecem no campo de busca. Copie e cole aqui.</p>`;
     s += `<label class="cp" for="zSel">Já sabe a zona? Veja os índices dela<select id="zSel">${zonasOp(P.zona)}</select></label>`;
     if (p || P.zona) s += `<div><button type="button" class="bot fino" id="zLimpa">Limpar o ponto e a zona</button></div>`;
@@ -433,7 +434,7 @@
   $('#prazos').addEventListener('input', e => { const k = e.target.dataset.p; if (!k) return; P[k] = e.target.value; salvar(); PZ.forEach(prazoConta); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) copiar($('#' + b.dataset.copia).textContent, 'Nota copiada'); });
   $('#rResumo').addEventListener('click', e => { if (e.target.id === 'copiaRes') copiar(resumoTexto(), 'Resumo copiado'); });
-  let certeza = 0; $('#limpar').onclick = e => { if (!certeza) { certeza = setTimeout(() => { certeza = 0; e.target.textContent = 'Apagar tudo e começar outro'; }, 4000); e.target.textContent = 'Toque de novo para apagar'; return; } clearTimeout(certeza); certeza = 0; P = novo(); lote = null; salvar(); location.hash = 'inicio'; aviso('Projeto apagado deste aparelho'); e.target.textContent = 'Apagar tudo e começar outro'; };
+  let certeza = 0; $('#limpar').onclick = e => { if (!certeza) { certeza = setTimeout(() => { certeza = 0; e.target.textContent = 'Apagar tudo e começar outro'; }, 4000); e.target.textContent = 'Toque de novo para apagar'; return; } clearTimeout(certeza); certeza = 0; P = novo(); lote = null; salvar(); location.hash = 'inicio'; aviso('Projeto apagado'); e.target.textContent = 'Apagar tudo e começar outro'; };
   for (const e of $$('.partilha')) { const u = LINK + '#' + e.dataset.link, t = e.dataset.t + ' ' + u; e.innerHTML = `<p>Ajudou? Mande para quem também protocola projeto em Cacoal.</p><a class="bot fino" href="${zap(t)}" target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" class="bot fino">Copiar o link</button>`; e.querySelector('button').onclick = () => copiar(u, 'Link copiado'); }
 
   // ---------- arquivos: links direto para o site da SEMPLAN (versão oficial); a procuração fica no site público ----------
@@ -490,7 +491,7 @@
   };
   window.DP = { $, troca, h, R, ic, sinal, nota, aviso, copiar, zap, LINK, ERROS, AVISOS };
   const comeca = d => {
-    window.DP.S0 = d && d.S || null; if (d && d.b) $('#busca').value = d.b; let g = d && d.P; if (!g) try { g = JSON.parse(localStorage.getItem(CH) || 'null'); } catch (e) { /* guardado ilegível: começa vazio */ }
+    window.DP.S0 = d && d.S || null; if (d && d.b) $('#busca').value = d.b; const g = d && d.P;   // só quando a página do Claude troca de versão aberta
     if (g && typeof g === 'object') { P = { ...novo(), ...g }; if (!Array.isArray(P.edifs) || !P.edifs.length) P.edifs = novo().edifs; if (!P.feitos) P.feitos = {}; if (P.vCert === '30' && !P.dCert) P.vCert = ''; }   // o 30 vinha preenchido até 22/12/2026
     $('#maisVolta').innerHTML = `<div style="padding-block:clamp(26px,4vw,52px) 40px"><div class="abre"><h2>O que mais fez projeto voltar em dezembro</h2><p class="peq">Contagem de ${AVISOS} avisos de pendência de dezembro de 2026.</p></div>${errosHtml(ERROS.slice(0, 5))}<p style="padding-top:18px"><a class="bot" href="#erros">Ver a lista inteira e como evitar</a></p></div>`;
     $('#listaErros').innerHTML = errosHtml(ERROS);
