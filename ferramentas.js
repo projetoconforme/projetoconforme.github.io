@@ -54,7 +54,7 @@
   const ICONES = {
     zona: 'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13', calculadora: 'M4 21V8h9v13M1 21h22M18 8v13M15.500 8h5M8 12v5',
     foto: 'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7', documentos: 'M5 3h10l4 4v14H5zM15 3v4h4M8 12l2 2 4-4M8 17h7',
-    prazo: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3h3', calcada: 'M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7', erros: 'M8 5L3 10l5 5M3 10h12a5 5 0 010 10h-4'
+    prazo: 'M5 4h6v5H5zM13 15h6v5h-6zM8 9v4h8v2M5 15h4M7 13v4', arquivos: 'M3 6h6l2 2h10v12H3zM12 11v6M9 14l3 3 3-3', calcada: 'M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7', erros: 'M8 5L3 10l5 5M3 10h12a5 5 0 010 10h-4'
   };
   const campos = () => {
     const r = exemplo() ? null : conta(P), L = listaDocs(), f = feitos(L);
@@ -64,7 +64,8 @@
       ['foto', 'Foto do lote', 'Veja como tem que ser', ''],
       ['documentos', 'Documentos', 'A lista certa para a sua obra', f ? f + ' de ' + L.length + ' prontos' : ''],
       ['calcada', 'Calçada', 'Como desenhar no projeto', ''],
-      ['prazo', 'Prazos', 'Comunique-se, alvará e certidões', P.dCs ? 'Até ' + R.data(R.mais(R.dia(P.dCs), 30)) : ''],
+      ['prazo', 'Processo e prazos', 'Do protocolo ao Habite-se', P.dCs ? 'Comunique-se até ' + R.data(R.mais(R.dia(P.dCs), 30)) : ''],
+      ['arquivos', 'Arquivos e modelos', 'Leis, mapas e formulários', ''],
       ['erros', 'O que mais volta', 'Confira antes de enviar', '']
     ];
     $('#campos').innerHTML = c.map(([v, t, d, x]) => `<a href="#${v}"><b>${h(t)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[v]}"/></svg>${x ? `<em>${h(x)}</em>` : `<span>${h(d)}</span>`}</a>`).join('');
@@ -410,8 +411,45 @@
   let certeza = 0; $('#limpar').onclick = e => { if (!certeza) { certeza = setTimeout(() => { certeza = 0; e.target.textContent = 'Apagar tudo e começar outro'; }, 4000); e.target.textContent = 'Toque de novo para apagar'; return; } clearTimeout(certeza); certeza = 0; P = novo(); salvar(); location.hash = 'inicio'; aviso('Projeto apagado deste aparelho'); e.target.textContent = 'Apagar tudo e começar outro'; };
   for (const e of $$('.partilha')) { const u = LINK + '#' + e.dataset.link, t = e.dataset.t + ' ' + u; e.innerHTML = `<p>Ajudou? Mande para quem também protocola projeto em Cacoal.</p><a class="bot fino" href="${zap(t)}" target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" class="bot fino">Copiar o link</button>`; e.querySelector('button').onclick = () => copiar(u, 'Link copiado'); }
 
+  // ---------- arquivos: links direto para o site da SEMPLAN (versão oficial); a procuração fica no site público ----------
+  const SEMPLAN = 'https://cacoal.ro.gov.br/semplan/', NOSSO = 'https://projetoconforme.github.io/arquivos/';
+  const ARQUIVOS = [
+    ['Para protocolar', [
+      ['4. DOCUMENTOS PARA LICENCIAMENTO/4.1 REQUERIMENTO PADRÃO.docx', 'Requerimento padrão', 'DOCX', '89 KB'],
+      ['4. DOCUMENTOS PARA LICENCIAMENTO/4.2 TERMO DE RESPONSABILIDADE.docx', 'Termo de responsabilidade', 'DOCX', '2 MB'],
+      [NOSSO + 'procuracao-modelo-semplan.docx', 'Procuração (modelo da SEMPLAN)', 'DOCX', '13 KB'],
+      [NOSSO + 'modelo-carimbo-semplan.dwg', 'Carimbo de projeto (modelo da SEMPLAN)', 'DWG', '570 KB'],
+      ['4. DOCUMENTOS PARA LICENCIAMENTO/4.4 MODELO LAUDO DE HABITE-SE.doc', 'Modelo de Laudo de Habite-se', 'DOC', '10,5 MB'],
+      ['4. DOCUMENTOS PARA LICENCIAMENTO/5. PLANTA PADRÃO.rar', 'Planta padrão', 'RAR', '19,7 MB'],
+      ['8. CHECK LIST/9. MODELOS DE DOCUMENTOS PARA TITULAÇÃO.rar', 'Modelos de documentos para titulação', 'RAR', '1,8 MB']]],
+    ['Check list', [
+      ['8. CHECK LIST/8.4 CHECK LIST ALVARÁ HABITE-SE DESMEMBRAMENTO PLANTA PADRÃO.pdf', 'Alvará, Habite-se, desmembramento e planta padrão', 'PDF', '454 KB'],
+      ['8. CHECK LIST/8.3 CHECK LIST - regularização-retificação PROTOCOLO ELETRONICO.pdf', 'Regularização e retificação', 'PDF', '712 KB'],
+      ['8. CHECK LIST/8.1 CHECK LIST - CONDOMÍNIO DE LOTES.pdf', 'Condomínio de lotes', 'PDF', '262 KB'],
+      ['8. CHECK LIST/8.2 CHECK LIST - desmembramento de lote rural em área urbana (1 e 2 ETAPA).pdf', 'Desmembramento de lote rural em área urbana', 'PDF', '701 KB']]],
+    ['Leis e instruções normativas', [
+      ['DIRETRIZES SEMPLAN/2. CODIGO DE OBRAS Lei 5.586-25.pdf', 'Código de Obras (Lei 5.586/2025)', 'PDF', '785 KB'],
+      ['DIRETRIZES SEMPLAN/1. PLANO DIRETOR E ZONEAMENTO.zip', 'Plano Diretor e Zoneamento (pacote)', 'ZIP', '11 MB'],
+      ['DIRETRIZES SEMPLAN/1.2 LEI 5526-2025.pdf', 'Lei 5.526/2025 (altera o zoneamento)', 'PDF', '280 KB'],
+      ['DIRETRIZES SEMPLAN/1.1 LEI 5502-2024.pdf', 'Lei 5.502/2024 (Estudo de Impacto de Vizinhança)', 'PDF', '195 KB'],
+      ['DIRETRIZES SEMPLAN/1.3 Roteiro-EIV.pdf', 'Roteiro do EIV', 'PDF', '166 KB'],
+      ['3. INSTRUÇÕES NORMATIVAS COMPLEMENTARES AO CODIGO DE OBRAS/3.1 Instrução Normativa 01 TAXA DE PERMEABILIDADE.pdf', 'IN 01: taxa de permeabilidade', 'PDF', '109 KB'],
+      ['3. INSTRUÇÕES NORMATIVAS COMPLEMENTARES AO CODIGO DE OBRAS/3.2 Instrução Normativa 02 ESTACIONAMENTO PARA EMPREENDIMENTOS DENOMINADOS COMO “KITNETS”.pdf', 'IN 02: estacionamento de kitnets', 'PDF', '294 KB'],
+      ['3. INSTRUÇÕES NORMATIVAS COMPLEMENTARES AO CODIGO DE OBRAS/3.3 Instrução Normativa 03 COEFICIENTE DE APROVEITAMENTO MINIMO.pdf', 'IN 03: coeficiente de aproveitamento mínimo', 'PDF', '108 KB'],
+      ['8. CHECK LIST/10. LEI 3100-12 - DEFINE O PERIMETRO URBANO DE CACOAL.pdf', 'Lei 3.100/2012 (perímetro urbano)', 'PDF', '87 KB']]],
+    ['Mapas', [
+      ['7. MAPAS/7.1 Mapa de Bairros A0 - 2025.pdf', 'Mapa de bairros (A0, 2025)', 'PDF', '13 MB'],
+      ['7. MAPAS/7.2 Mapa de Setores A0 - online.pdf', 'Mapa de setores (A0)', 'PDF', '15 MB'],
+      ['7. MAPAS/7.4 MAPA DE PERÍMETRO URBANO CONFORME LEI.pdf', 'Perímetro urbano conforme a lei', 'PDF', '152 KB'],
+      ['7. MAPAS/7.3 MAPA PERÍMETRO URBANO - ILUSTRATIVO.pdf', 'Perímetro urbano (ilustrativo)', 'PDF', '7,9 MB']]]
+  ];
+  $('#listaArq').innerHTML = ARQUIVOS.map(([g, l]) => `<section><h2>${h(g)}</h2><ul>${l.map(([c, n, tp, kb]) => `<li><a href="${/^https:/.test(c) ? c : SEMPLAN + encodeURI(c)}" target="_blank" rel="noopener"><span class="tipo">${tp}</span><span><b>${h(n)}</b><small>${tp} · ${kb}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></li>`).join('')}</ul></section>`).join('');
+  // ---------- fluxograma do processo: troca o tipo de obra ----------
+  const fluxo = () => { const v = ($('#fTipo input:checked') || {}).value || 'nova'; for (const o of $$('.fluxo')) o.hidden = o.dataset.f !== v; };
+  $('#fTipo').addEventListener('change', fluxo); fluxo();
+
   // ---------- telas ----------
-  const VISTAS = ['inicio', 'zona', 'calculadora', 'foto', 'documentos', 'prazo', 'calcada', 'erros', 'resumo', 'setor'];
+  const VISTAS = ['inicio', 'zona', 'calculadora', 'foto', 'documentos', 'prazo', 'calcada', 'arquivos', 'erros', 'resumo', 'setor'];
   const abre = {
     inicio: campos, zona: () => { zonaTela(); Mapa.pede(); if (P.ponto) Mapa.vai(P.ponto.lat, P.ponto.lon); }, calculadora: () => { formCalc(); contaTela(); }, documentos: () => { formDoc(); docTela(); }, prazo: prazosForm, resumo: resumoTela,
     setor: () => { location.hash = 'inicio'; }
