@@ -61,7 +61,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 .quadro{border-left:1.5px solid var(--tinta);display:flex;flex-direction:column}
 .titulo{padding:clamp(18px,2.6vw,34px) clamp(16px,2.4vw,30px);display:grid;gap:12px;align-content:center;flex:1}
 .titulo p{font-size:17px}
-.campos{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--tinta);border-top:1.5px solid var(--tinta)}
+/* Abertura: título com a marca (Archivo), "protocolar" em destaque, chamadas e garantias */
+.titulo{gap:16px;background:linear-gradient(var(--azul),var(--azul)) top left/100% 5px no-repeat,var(--papel)}
+.sobre-t{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:600 13.5px/1 var(--fc);letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
+.sobre-t .teste{letter-spacing:.04em;text-transform:none;font-size:13.5px;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--atencao) 14%,transparent);color:var(--atencao);border:1px solid color-mix(in srgb,var(--atencao) 45%,transparent)}
+h1.chave{font:500 clamp(34px,4.1vw,56px)/1.02 Archivo,var(--fc);font-stretch:112%;letter-spacing:-.025em;text-wrap:balance}
+h1.chave em{font-style:normal;font-weight:800;color:var(--azul);background:linear-gradient(color-mix(in srgb,var(--azul) 16%,transparent),color-mix(in srgb,var(--azul) 16%,transparent)) 0 88%/100% .3em no-repeat;padding-inline:.04em}
+.titulo .lead{font-size:clamp(17px,1.35vw,19px);line-height:1.45;color:var(--cinza);max-width:40ch}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.selos-t{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--fio);display:grid;gap:7px}
+.selos-t li{display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.3}
+.selos-t svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.campos{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--tinta);border-top:1.5px solid var(--tinta)}
 .campos a{position:relative;background:var(--papel);color:var(--tinta);text-decoration:none;padding:12px 14px 13px;min-height:92px;display:grid;align-content:start;gap:3px}
 .campos a:hover{background:var(--azul-f)}
 .campos b{font:600 20px/1.1 var(--fc);padding-right:30px}
@@ -274,9 +284,16 @@ footer p{max-width:86ch}
     </div>
     <div class="quadro">
       <div class="titulo">
-        <h1>Confira seu projeto antes de protocolar em Cacoal</h1>
-        <p>Zona, índices, foto e documentos, com o artigo da lei ao lado. O que você digita fica só neste aparelho.</p>
-        <p class="peq">Versão de teste. É uma ferramenta de apoio, sem valor oficial.</p>
+        <p class="sobre-t"><span>Cacoal · RO</span><span class="teste">Versão de teste</span></p>
+        <h1 class="chave">Confira seu projeto antes de <em>protocolar</em></h1>
+        <p class="lead">Zona do lote, índices, recuos, foto e documentos conferidos em poucos minutos, com o artigo da lei ao lado.</p>
+        <div class="acoes"><a class="bot cheio" href="#zona">Começar pela zona do lote</a><a class="bot" href="#erros">O que mais faz voltar</a></div>
+        <ul class="selos-t" aria-label="Como funciona">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>Sem cadastro e sem custo</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>O que você digita fica no seu aparelho</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>Código de Obras e Lei de Uso do Solo</li>
+        </ul>
+        <p class="peq">Ferramenta de apoio, sem valor oficial: não substitui a análise do processo.</p>
       </div>
       <nav class="campos" id="campos" aria-label="Escolha uma ferramenta"></nav>
     </div>
@@ -454,7 +471,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221049'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221104'; e.async = false; document.body.append(e);
   }
 }
 </script>
