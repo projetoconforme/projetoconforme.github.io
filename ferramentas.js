@@ -2,7 +2,7 @@
 // O que a pessoa digita fica só no aparelho dela (localStorage). Nada daqui vai para o banco do painel.
 {
   'use strict';
-  const LINK = location.origin + location.pathname;                                   // endereço publicado, usado nos botões de compartilhar
+  const LINK = location.origin + location.pathname;                                   // site público: a página do Claude é privada e não abre para quem recebe
   const R = window.Regras, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const h = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const ic = t => `<svg aria-hidden="true"><use href="#i-${t === 'na' ? 'falta' : t}"/></svg>`;
@@ -43,7 +43,7 @@
   const troca = (el, html) => {
     const a = document.activeElement, id = a && el.contains(a) ? a.id : ''; let s = null; try { s = a.selectionStart; } catch (e) { /* tipo sem seleção */ }
     el.innerHTML = html;
-    if (id) { const n = document.getElementById(id); if (n) { n.focus({ preventScroll: true }); try { if (s != null) n.setSelectionRange(s, s); } catch (e) { /* idem */ } } }
+    if (id) { const n = el.querySelector('#' + CSS.escape(id)); if (n) { n.focus({ preventScroll: true }); try { if (s != null) n.setSelectionRange(s, s); } catch (e) { /* idem */ } } }
   };
   const seg = (nome, leg, ops, val) => `<fieldset><legend>${h(leg)}</legend><div class="seg">${ops.map(([v, t]) => `<label><input type="radio" name="${nome}" id="${nome}-${v}" value="${v}" data-c="${nome}"${val === v ? ' checked' : ''}><span>${h(t)}</span></label>`).join('')}</div></fieldset>`;
   const marca = (c, t, v, d = '') => `<label class="marcar"><input type="checkbox" id="m-${c}" data-c="${c}"${v ? ' checked' : ''}><span>${h(t)}${d ? `<br><small class="dica">${h(d)}</small>` : ''}</span></label>`;

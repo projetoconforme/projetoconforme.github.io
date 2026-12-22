@@ -49,6 +49,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(max-width:700px){.topo{flex-wrap:wrap}.marca{flex:1 1 auto;min-height:50px;border-right:0}.tema{min-height:50px}.topo nav{order:3;flex:1 0 100%;border-top:1.5px solid var(--tinta)}.topo nav a{flex:1 0 auto;justify-content:center;min-height:44px;padding:0 6px;font-size:14.5px}}
 @media(max-width:700px){.topo nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.topo nav a{min-height:36px;padding:0 2px;font-size:14.5px}.marca,.tema{min-height:46px!important}.topo nav a:nth-child(-n+4){border-bottom:1px solid var(--fio)}}
 @media(max-width:380px){.topo nav a{font-size:13.8px}}
+@media(max-width:700px){html{scroll-padding-top:132px}}
 .fluxo{list-style:none;margin:0;padding:0;counter-reset:f;max-width:720px}
 .fluxo>li{position:relative;padding:0 0 26px 54px;counter-increment:f}
 .fluxo>li::before{content:counter(f);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--fc);background:var(--azul);color:var(--sobre);z-index:1}
@@ -570,7 +571,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221801'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221838'; e.async = false; document.body.append(e);
   }
 }
 </script>

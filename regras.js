@@ -15,7 +15,7 @@
     let s = String(t == null ? '' : t).replace(/[^\d.,]/g, '');
     if (!s) return null;
     if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
-    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    else if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
     const v = parseFloat(s);
     return isFinite(v) ? v : null;
   };
@@ -262,7 +262,7 @@
       d('decl', 'Declaração conjunta de proprietário e responsável técnico', 'De que a obra foi feita conforme a licença, está concluída e tem condição de uso.', CO('art. 95, §1º'));
       d('rel', 'Relatório fotográfico da obra pronta', 'Fachada, calçada, recuos e ambientes.', CO('art. 95, §2º'));
       d('artl', (trt ? 'ART, RRT ou TRT' : 'ART ou RRT') + ' de laudo técnico', 'A atividade precisa ser laudo, não só projeto ou execução.', CO('art. 95, §2º'));
-      d('calcada', 'Calçada executada (obra nova)', 'O Habite-se de obra nova só sai com a calçada pronta e acessível.', CO('art. 95, §5º'), 'erros');
+      d('calcada', 'Calçada executada (obra nova)', 'O Habite-se de obra nova só sai com a calçada pronta e acessível.', CO('art. 95, §5º'), 'calcada');
       return [{ g: 'Documentos', itens: D }];
     }
     const alvo = lic.reg ? 'regularização' : obra === 'amp' ? 'ampliação' : 'construção';
