@@ -502,8 +502,8 @@ footer p{max-width:86ch}
     <div class="pilha" id="assinatura">
       <h2>Assinatura digital: o selo não pode cobrir nada</h2>
       <figure class="exemplo"><div class="par">
-        <figure class="exemplo"><svg viewBox="0 0 300 200" role="img" aria-label="Errado: o selo da assinatura digital está em cima do nome e do CPF no carimbo"><use href="#carimbo"/><g transform="translate(60 40)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Volta</figcaption></figure>
-        <figure class="exemplo"><svg viewBox="0 0 300 200" role="img" aria-label="Certo: o selo da assinatura digital está num espaço em branco, sem cobrir dados"><use href="#carimbo"/><g transform="translate(208 163.500) scale(.42)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Serve</figcaption></figure>
+        <figure class="exemplo"><svg viewBox="0 0 300 260" role="img" aria-label="Errado: o selo da assinatura digital está em cima do nome e do CPF no carimbo"><use href="#carimbo"/><g transform="translate(62 38) scale(.8)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Volta</figcaption></figure>
+        <figure class="exemplo"><svg viewBox="0 0 300 260" role="img" aria-label="Certo: o mesmo selo, do mesmo tamanho, está no espaço em branco das assinaturas, sem cobrir dados"><use href="#carimbo"/><g transform="translate(138 191.500) scale(.8)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Serve</figcaption></figure>
       </div></figure>
       <ul class="lista-ok">
         <li>Vale a assinatura pelo gov.br ou com certificado digital.</li>
@@ -516,7 +516,7 @@ footer p{max-width:86ch}
     </div>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <symbol id="carimbo" viewBox="0 0 300 200"><rect width="300" height="200" fill="#fff"/><g fill="none" stroke="#222" stroke-width="2"><rect x="8" y="8" width="284" height="184"/><path d="M8 60H292M8 104H292M8 148H292M150 104V192"/></g><g font-family="Arial,sans-serif" fill="#222"><text x="16" y="26" font-size="12">PROPRIETÁRIO</text><text x="16" y="48" font-size="17" font-weight="700">JOSÉ DA SILVA</text><text x="16" y="78" font-size="12">CPF</text><text x="16" y="97" font-size="17" font-weight="700">000.000.000-00</text><text x="16" y="122" font-size="12">ZONA · LOTE</text><text x="16" y="141" font-size="17" font-weight="700">ZH3 · 12</text><text x="158" y="122" font-size="12">ÁREA</text><text x="158" y="141" font-size="17" font-weight="700">96,00 m²</text><text x="16" y="166" font-size="12">RESP. TÉCNICO</text><text x="158" y="160" font-size="10" fill="#888">ASSINATURAS</text><text x="16" y="184" font-size="14" font-weight="700">CAU A000000-0</text></g></symbol>
+    <symbol id="carimbo" viewBox="0 0 300 260"><rect width="300" height="260" fill="#fff"/><g fill="none" stroke="#222" stroke-width="2"><rect x="8" y="8" width="284" height="244"/><path d="M8 56H292M8 98H292M8 140H292M8 182H292M150 98V140"/></g><g font-family="Arial,sans-serif" fill="#222"><text x="16" y="25" font-size="12">PROPRIETÁRIO</text><text x="16" y="46" font-size="17" font-weight="700">JOSÉ DA SILVA</text><text x="16" y="72" font-size="12">CPF</text><text x="16" y="91" font-size="17" font-weight="700">000.000.000-00</text><text x="16" y="114" font-size="12">ZONA · LOTE</text><text x="16" y="133" font-size="17" font-weight="700">ZH3 · 12</text><text x="158" y="114" font-size="12">ÁREA</text><text x="158" y="133" font-size="17" font-weight="700">96,00 m²</text><text x="16" y="156" font-size="12">RESP. TÉCNICO</text><text x="16" y="175" font-size="17" font-weight="700">CAU A000000-0</text><text x="16" y="199" font-size="12">ASSINATURAS</text></g></symbol>
     <symbol id="selo" viewBox="0 0 180 64" width="180" height="64"><rect x="1" y="1" width="178" height="62" rx="6" fill="#e9f0fb" stroke="#1351b4" stroke-width="2"/><text x="12" y="25" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#1351b4">gov.br</text><text x="12" y="44" font-family="Arial,sans-serif" font-size="10.5" fill="#1351b4">Documento assinado</text><text x="12" y="57" font-family="Arial,sans-serif" font-size="10.5" fill="#1351b4">digitalmente</text></symbol>
   </defs></svg>  <div class="partilha" data-link="documentos" data-t="Lista de documentos para alvará, regularização e Habite-se em Cacoal, ajustada à sua obra:"></div>
 </div></section>
@@ -651,7 +651,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221941'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221957'; e.async = false; document.body.append(e);
   }
 }
 </script>
