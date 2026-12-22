@@ -176,6 +176,8 @@ dd{margin:0}dd b{font:600 17.5px/1.3 var(--fc)}
 .marcas li.obr::before{background:var(--ruim)}
 .lista-ok{margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:16px;line-height:1.45}
 .item input:checked~b{color:var(--ok)}
+.item.forte{background:color-mix(in srgb,var(--azul) 6%,transparent);box-shadow:inset 4px 0 var(--azul);padding-left:12px;margin-left:-12px}
+.forte-t{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--azul);color:var(--sobre);font:600 12.5px/1.4 var(--fc);letter-spacing:.02em;vertical-align:2px}
 .rota{display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:0;list-style:none;font:500 16px/1.25 var(--fc)}
 .rota li{display:flex;align-items:center}
 .rota li:not(:last-child)::after{content:"";width:26px;margin:0 9px;border-top:2px solid var(--azul)}
@@ -280,7 +282,7 @@ footer p{max-width:86ch}
       <a class="chamada" href="#calculadora" style="right:3%;top:8%">Quanto posso ocupar?</a>
       <a class="chamada" href="#calculadora" style="right:3%;top:52%">Recuo até a cobertura</a>
       <a class="chamada" href="#foto" style="left:3%;bottom:15%">A foto serve?</a>
-      <a class="chamada" href="#erros" style="right:3%;bottom:4%">Calçada: 1,50 m livre</a>
+      <a class="chamada" href="#calcada" style="right:3%;bottom:4%">Calçada: 1,50 m livre</a>
     </div>
     <div class="quadro">
       <div class="titulo">
@@ -420,12 +422,38 @@ footer p{max-width:86ch}
   <div class="partilha" data-link="prazo" data-t="Quando vence o prazo do Comunique-se, do alvará e da certidão? Calcule aqui:"></div>
 </div></section>
 
-<section class="vista" id="v-erros" hidden><div class="faixa">
-  <div class="abre"><h1>O que mais faz o projeto voltar</h1><p>Contagem de 25 avisos de pendência de dezembro de 2026. Um aviso pode trazer mais de uma pendência.</p></div>
-  <div id="listaErros"></div>
-  <div class="duas" style="margin-top:34px">
-    <figure style="margin:0" class="pilha"><h2>Calçada que passa</h2>
-      <svg viewBox="0 0 560 300" id="calcada" role="img" aria-label="Corte da calçada: faixa de serviço de no mínimo 75 centímetros junto ao meio-fio, faixa livre de no mínimo 1 metro e 50 centímetros com 2 metros e 50 centímetros de altura livre, e faixa de acesso junto ao lote" style="display:block;width:100%;height:auto;border:1.5px solid var(--tinta)">
+<section class="vista" id="v-calcada" hidden><div class="faixa">
+  <div class="abre"><h1>A calçada no projeto</h1><p>O projeto, também o simplificado, tem que mostrar a calçada em frente ao lote, com as faixas cotadas. É uma das pendências que mais aparecem.</p></div>
+  <div class="duas">
+    <div class="pilha">
+      <figure class="exemplo">
+        <svg viewBox="0 0 640 430" role="img" aria-label="Planta da calçada em frente ao lote: junto ao lote a faixa livre de 1,50 metro, depois a faixa de serviço de 0,75 metro com árvore e o rebaixo da entrada de carro, depois o meio-fio e a rua">
+          <rect width="640" height="430" fill="var(--folha)"/>
+          <path d="M90 0H560V196H90Z" fill="url(#hacc)" stroke="none"/>
+          <path d="M150 0V150H330V0" fill="var(--azul-f)" stroke="var(--tinta)" stroke-width="4"/>
+          <text x="240" y="90" text-anchor="middle" font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-size="24" font-weight="600" fill="var(--tinta)">Casa</text>
+          <text x="470" y="60" text-anchor="middle" font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-size="22" font-weight="600" fill="var(--cinza)">LOTE</text>
+          <rect x="90" y="196" width="470" height="80" fill="color-mix(in srgb,var(--azul) 10%,var(--folha))"/>
+          <rect x="90" y="276" width="470" height="40" fill="color-mix(in srgb,var(--verde) 22%,var(--folha))"/>
+          <rect x="430" y="276" width="90" height="40" fill="var(--via)"/><path d="M430 276L444 316M506 316L520 276" stroke="var(--tinta)" stroke-width="2"/>
+          <rect x="0" y="322" width="640" height="108" fill="var(--rua)"/><path d="M0 390H640" stroke="var(--cinza)" stroke-width="3" stroke-dasharray="30 22"/>
+          <path d="M0 196H640" stroke="var(--tinta)" stroke-width="3" stroke-dasharray="24 7 5 7"/>
+          <path d="M0 319H640" stroke="var(--tinta)" stroke-width="6"/>
+          <use href="#arv" x="168" y="268" width="56" height="56"/><use href="#arv" x="330" y="268" width="56" height="56"/>
+          <path d="M430 196V150M520 196V150" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="6 5"/>
+          <g stroke="var(--tinta)" stroke-width="1.6" fill="none"><path d="M58 196V316M50 196H66M50 276H66M50 316H66M52 202L64 190M52 282L64 270M52 322L64 310"/></g>
+          <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="700" font-size="22" fill="var(--tinta)" text-anchor="end"><text x="44" y="243">1,50</text><text x="44" y="303">0,75</text></g>
+          <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="600" font-size="16" fill="var(--cinza)"><text x="632" y="188" text-anchor="end">ALINHAMENTO</text><text x="632" y="344" text-anchor="end">MEIO-FIO</text><text x="20" y="372">RUA</text></g>
+          <g font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#fff"><circle cx="292" cy="236" r="19" fill="#2b3fd0"/><text x="292" y="244">1</text><circle cx="120" cy="296" r="19" fill="#2b3fd0"/><text x="120" y="304">2</text><circle cx="475" cy="252" r="19" fill="#2b3fd0"/><text x="475" y="260">3</text></g>
+        </svg>
+        <figcaption>Planta: como a calçada aparece no projeto</figcaption>
+      </figure>
+      <ol class="marcas">
+        <li><span><b>Faixa livre</b>, junto ao lote: 1,50 m ou mais, sem nenhum obstáculo, piso antiderrapante e inclinação transversal de até 3%.</span></li>
+        <li><span><b>Faixa de serviço</b>, junto ao meio-fio: 0,75 m ou mais. É onde ficam árvore, poste, lixeira e placa.</span></li>
+        <li><span><b>Entrada de carro</b>: o rebaixo fica na faixa de serviço. A faixa livre continua plana, sem degrau nem rampa.</span></li>
+      </ol>
+      <figure class="exemplo"><svg viewBox="0 0 560 300" role="img" aria-label="Corte da calçada: faixa de serviço de no mínimo 75 centímetros junto ao meio-fio, faixa livre de no mínimo 1 metro e 50 centímetros com 2 metros e 50 centímetros de altura livre, e faixa de acesso junto ao lote" >
         <rect width="560" height="300" fill="var(--folha)"/>
         <rect x="0" y="246" width="110" height="54" fill="var(--rua)"/><path d="M0 246H110V232H470V300H110V246" fill="url(#hacc)" stroke="var(--tinta)" stroke-width="3"/>
         <path d="M470 30V300H560V30Z" fill="url(#hac)" stroke="var(--tinta)" stroke-width="3"/>
@@ -434,10 +462,29 @@ footer p{max-width:86ch}
         <g fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="286" cy="122" r="11" fill="var(--folha)"/><path d="M286 134V184M286 184L274 230M286 184L300 230M286 146L268 170M286 146L304 168"/></g>
         <g stroke="var(--tinta)" stroke-width="1.5"><path d="M110 262H470M103 269L117 255M189 269L203 255M369 269L383 255M463 269L477 255M196 236V268M376 236V268"/><path d="M392 52V232M385 59L399 45M385 239L399 225"/></g>
         <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="600" font-size="19" fill="var(--tinta)" text-anchor="middle"><text x="153" y="288">0,75</text><text x="286" y="288">1,50</text><text x="423" y="288">acesso</text><text x="424" y="146">2,50</text></g>
-      </svg>
-      <figcaption class="dica">Faixa de serviço junto ao meio-fio: 0,75 m ou mais. Faixa livre: 1,50 m ou mais, com 2,50 m de altura sem obstáculo. Faixa de acesso só quando a calçada passa de 2,25 m. Piso antiderrapante, inclinação transversal de até 3%.</figcaption></figure>
-    <div class="pilha"><h2>Quando não precisa desenhar tudo</h2><p>Se a rua não tem guia, sarjeta e pavimentação, a obrigação de fazer a calçada ainda não vale para o lote.</p><p>Se o loteador já entregou a calçada, escreva na planta que ela foi executada pelo loteamento.</p><p class="lei">Lei 5.586/2025, arts. 46, parágrafo único, e 72. Lei 5.316/2024 (Plano Diretor), art. 139, §2º.</p></div>
+      </svg><figcaption>Corte: as mesmas faixas, com a altura livre de 2,50 m</figcaption></figure>
+    </div>
+    <div class="pilha">
+      <h2>O que escrever na prancha</h2>
+      <pre class="carimbo-doc" id="notaCalcada">CALÇADA: faixa de serviço de 0,75 m e faixa livre de 1,50 m, piso antiderrapante, inclinação transversal máxima de 3%, conforme a Lei 5.586/2025, art. 72, e a Lei 5.316/2024, art. 139, §2º.</pre>
+      <div class="linha"><button type="button" class="bot fino" data-copia="notaCalcada">Copiar a nota</button></div>
+      <h2 style="padding-top:12px">Casos especiais</h2>
+      <dl>
+        <div><dt>Calçada entregue pelo loteador</dt><dd>Nos loteamentos em que a calçada já foi entregue pronta (Park dos Buritis, no bairro Prosperidade, e Santa Clara), basta escrever na planta: <b>“Calçada executada conforme o padrão do loteador.”</b></dd></div>
+        <div><dt>Regularização de obra pronta</dt><dd>Casa já concluída, sem reforma, ampliação nem mudança de uso: desenhe a calçada como ela está. Ela não impede a aprovação; se estiver fora da norma, a Fiscalização notifica o proprietário à parte. Com obra nova, ampliação, reforma ou uso coletivo, a calçada tem que seguir a norma.</dd></div>
+        <div><dt>Rua sem pavimentação</dt><dd>Sem guia, sarjeta e pavimentação, a obrigação de executar a calçada ainda não vale para o lote.</dd></div>
+        <div><dt>Calçada estreita</dt><dd>Se não cabem as faixas, apresente projeto da calçada para análise técnica.</dd></div>
+        <div><dt>Habite-se</dt><dd>Em obra nova, o Habite-se só sai com a calçada pronta e acessível.</dd></div>
+      </dl>
+      <p class="lei">Lei 5.586/2025 (Código de Obras), arts. 4º, 46, parágrafo único, 72 e 95, §5º. Lei 5.316/2024 (Plano Diretor), art. 139, §2º. Regularização e loteador: orientação da SEMPLAN.</p>
+    </div>
   </div>
+  <div class="partilha" data-link="calcada" data-t="Como desenhar a calçada no projeto para aprovar em Cacoal:"></div>
+</div></section>
+<section class="vista" id="v-erros" hidden><div class="faixa">
+  <div class="abre"><h1>O que mais faz o projeto voltar</h1><p>Contagem de 25 avisos de pendência de dezembro de 2026. Um aviso pode trazer mais de uma pendência.</p></div>
+  <div id="listaErros"></div>
+  <p style="margin-top:30px"><a class="bot" href="#calcada">Como desenhar a calçada no projeto</a></p>
   <div class="partilha" data-link="erros" data-t="O que mais faz projeto voltar em Cacoal, e como evitar:"></div>
 </div></section>
 
@@ -471,7 +518,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221104'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221122'; e.async = false; document.body.append(e);
   }
 }
 </script>

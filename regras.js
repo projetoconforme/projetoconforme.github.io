@@ -269,7 +269,7 @@
     if (pj) d('pj', 'Contrato social, cartão CNPJ e documento do administrador', 'Quem assina tem que estar no contrato social como administrador.', CO('art. 45, I, b'));
     else d('pf', 'Documento oficial com CPF', 'O CPF do carimbo tem que ser igual ao do documento.', CO('art. 45, I, a'));
     d('end', 'Comprovante de endereço', 'Recente e legível.', CO('art. 45, II'));
-    d('teor', 'Certidão de inteiro teor dentro da validade', 'Vale a data do protocolo: tire perto do dia de protocolar. As medidas do projeto saem dela.', CO('art. 45, III'));
+    d('teor', 'Certidão de inteiro teor dentro da validade', 'É o documento que vale para o lote. Medidas, área, setor, quadra, lote e proprietário saem dela; se o projeto ou outro papel disser diferente, vale o inteiro teor. Tem que estar válida no dia do protocolo.', CO('art. 45, III')); D[D.length - 1].forte = 'Documento principal do lote';
     if (terceiro) d('tit', 'Contrato que liga você ao lote', 'Se a matrícula está no nome de outra pessoa: contrato de compra e venda ou cessão, registrado ou com firma reconhecida.', CO('arts. 18 e 21'));
     d('cnd', 'Certidão negativa de débitos do imóvel', 'Confira a validade: também conta a data do protocolo.', CO('art. 45, IV'));
     d('art', (trt ? 'ART, RRT ou TRT' : 'ART ou RRT') + (lic.reg ? ' de projeto e de laudo' : ' de projeto e de execução'), (lic.reg ? 'Precisa das duas atividades: projeto arquitetônico e laudo.' : 'Precisa das duas atividades: projeto arquitetônico e execução.') + (trt ? ' TRT só para obra de até 80 m².' : ' Acima de 80 m², TRT não serve.'), CO('art. 45, V'));
@@ -289,7 +289,7 @@
     p('indices', 'Ocupação, coeficiente e permeabilidade conferidos', 'O coeficiente vai com duas casas, sem arredondar.', 'Lei 5.313/2024, arts. 31 a 40', 'calculadora');
     p('quadro', 'Quadro de áreas com cada construção em uma linha', 'Existente, a construir e a regularizar, separadas. O número tem que bater com as cotas.', CO('art. 62'));
     p('recuo', 'Recuos cotados até a projeção da cobertura', 'Varanda coberta também conta.', CO('arts. 46, I, e 54'));
-    p('passeio', 'Calçada desenhada, com as faixas cotadas', 'Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72'), 'erros');
+    p('passeio', 'Calçada desenhada, com as faixas cotadas', 'Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72'), 'calcada');
     p('esgoto', 'Rede de esgoto ou fossa e sumidouro indicados', '', CO('art. 46, VIII'));
     p('vaga', 'Vaga desenhada, quando exigida', 'Casa acima de 100 m² precisa de 1.', CO('art. 65 e Anexo I'), 'calculadora');
     p('assina', 'Assinaturas que não cobrem nada', 'O selo do gov.br não pode ficar sobre nome, CPF, cotas ou quadro de áreas. Veja o exemplo abaixo da lista.', 'Regra de análise da SEMPLAN');

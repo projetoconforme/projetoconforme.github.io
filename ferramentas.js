@@ -85,7 +85,7 @@
     [2, 'Requerimento com o objeto errado', 'Marque construção, ampliação ou regularização conforme a obra, e a modalidade certa.', 'documentos', 'Ver a lista'],
     [1, 'ART ou RRT sem a atividade certa', 'Obra nova: projeto e execução. Regularização: projeto e laudo. TRT só até 80 m².', 'documentos', 'Ver a lista'],
     [1, 'Vaga exigida e não desenhada', 'Casa acima de 100 m² precisa de 1 vaga na planta.', 'calculadora', 'Ver as vagas'],
-    [1, 'Calçada que não aparece na planta', 'Desenhe e cote as faixas, como na figura mais abaixo.', '', ''],
+    [1, 'Calçada que não aparece na planta', 'Desenhe e cote as faixas: 1,50 m livre junto ao lote e 0,75 m de serviço junto ao meio-fio.', 'calcada', 'Ver como desenhar'],
     [1, 'Desenho sem identificação clara', 'Dê nome ao que está desenhado: ruas, norte e cada construção.', '', '']
   ];
   const errosHtml = L => L.map(([n, t, c, v, b]) => `<div class="erro"><h3>${h(t)}</h3><span class="q">${n} de ${AVISOS}</span><div class="barra" aria-hidden="true"><i style="width:${n / AVISOS * 100}%"></i></div><p>${h(c)}</p>${v ? `<a class="bot fino" href="#${v}">${h(b)}</a>` : ''}</div>`).join('');
@@ -302,7 +302,7 @@
     const l = licenca(), G = gruposDocs(), L = G.flatMap(g => g.itens), n = feitos(L);
     $('#rDoc').innerHTML = `<div class="pilha" style="gap:8px"><h2>${h(l.nome)}</h2><p>${h(l.x)}</p>${l.cond ? nota('atencao', l.cond) : ''}${l.rota ? `<ol class="rota" aria-label="Caminho do processo">${l.rota.map(x => `<li>${h(x)}</li>`).join('')}</ol>` : ''}<p class="lei">${h(l.lei)}</p></div>
       ${L.length ? `<div><p class="linha" style="justify-content:space-between;margin-bottom:6px"><b class="n" id="nDocs">${n} de ${L.length} prontos</b></p><div class="cheia" aria-hidden="true"><i style="width:${n / L.length * 100}%"></i></div></div>
-      ${G.map(g => `<div><h3 style="padding-top:8px">${h(g.g)}</h3>${g.itens.map(x => `<label class="item"><input type="checkbox" id="ok-${x.id}" data-ok="${x.id}"${P.feitos[x.id] ? ' checked' : ''}><b>${h(x.n)}</b>${x.dica ? `<p>${h(x.dica)}</p>` : ''}<span class="lei">${h(x.lei)}${x.link ? ` · <a href="#${x.link}">Conferir</a>` : ''}</span></label>`).join('')}</div>`).join('')}
+      ${G.map(g => `<div><h3 style="padding-top:8px">${h(g.g)}</h3>${g.itens.map(x => `<label class="item${x.forte ? ' forte' : ''}"><input type="checkbox" id="ok-${x.id}" data-ok="${x.id}"${P.feitos[x.id] ? ' checked' : ''}><b>${h(x.n)}${x.forte ? `<span class="forte-t">${h(x.forte)}</span>` : ''}</b>${x.dica ? `<p>${h(x.dica)}</p>` : ''}<span class="lei">${h(x.lei)}${x.link ? ` · <a href="#${x.link}">Conferir</a>` : ''}</span></label>`).join('')}</div>`).join('')}
       <div class="linha"><button type="button" class="bot cheio" id="copiaDoc">Copiar a lista para o cliente</button><a class="bot" id="zapDoc" href="${zap(docTexto())}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>` : ''}`;
   };
   const docTexto = () => { const G = gruposDocs(); return ['Documentos para ' + ({ nova: 'construir', amp: 'ampliar', reg: 'regularizar', habite: 'pedir o Habite-se' }[P.obra] || 'a obra') + ' em Cacoal (' + licenca().nome.toLowerCase() + ')', ...G.map(g => '\n' + g.g + ':\n' + g.itens.map(x => (P.feitos[x.id] ? '[x] ' : '[  ] ') + x.n).join('\n')), '\nLista completa com a lei: ' + LINK + '#documentos'].join('\n'); };
@@ -391,12 +391,13 @@
   $('#rDoc').addEventListener('change', e => { const k = e.target.dataset.ok; if (!k) return; P.feitos[k] = e.target.checked; salvar(); const L = listaDocs(), n = feitos(L); $('#nDocs').textContent = `${n} de ${L.length} prontos`; $('#rDoc .cheia i').style.width = n / L.length * 100 + '%'; $('#zapDoc').href = zap(docTexto()); });
   $('#rDoc').addEventListener('click', e => { if (e.target.id === 'copiaDoc') copiar(docTexto(), 'Lista copiada'); });
   $('#prazos').addEventListener('input', e => { const k = e.target.dataset.p; if (!k) return; P[k] = e.target.value; salvar(); PZ.forEach(prazoConta); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) copiar($('#' + b.dataset.copia).textContent, 'Nota copiada'); });
   $('#rResumo').addEventListener('click', e => { if (e.target.id === 'copiaRes') copiar(resumoTexto(), 'Resumo copiado'); });
   let certeza = 0; $('#limpar').onclick = e => { if (!certeza) { certeza = setTimeout(() => { certeza = 0; e.target.textContent = 'Apagar tudo e começar outro'; }, 4000); e.target.textContent = 'Toque de novo para apagar'; return; } clearTimeout(certeza); certeza = 0; P = novo(); salvar(); location.hash = 'inicio'; aviso('Projeto apagado deste aparelho'); e.target.textContent = 'Apagar tudo e começar outro'; };
   for (const e of $$('.partilha')) { const u = LINK + '#' + e.dataset.link, t = e.dataset.t + ' ' + u; e.innerHTML = `<p>Ajudou? Mande para quem também protocola projeto em Cacoal.</p><a class="bot fino" href="${zap(t)}" target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" class="bot fino">Copiar o link</button>`; e.querySelector('button').onclick = () => copiar(u, 'Link copiado'); }
 
   // ---------- telas ----------
-  const VISTAS = ['inicio', 'zona', 'calculadora', 'foto', 'documentos', 'prazo', 'erros', 'resumo', 'setor'];
+  const VISTAS = ['inicio', 'zona', 'calculadora', 'foto', 'documentos', 'prazo', 'calcada', 'erros', 'resumo', 'setor'];
   const abre = {
     inicio: campos, zona: () => { zonaTela(); Mapa.pede(); if (P.ponto) Mapa.vai(P.ponto.lat, P.ponto.lon); }, calculadora: () => { formCalc(); contaTela(); }, documentos: () => { formDoc(); docTela(); }, prazo: prazosForm, resumo: resumoTela,
     setor: () => { location.hash = 'inicio'; }
