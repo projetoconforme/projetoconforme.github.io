@@ -170,7 +170,7 @@ dd{margin:0}dd b{font:600 17.5px/1.3 var(--fc)}
 /* Exemplos desenhados (foto do lote, assinatura digital) com marcas numeradas */
 .exemplo{margin:0;display:grid;gap:12px}
 .exemplo svg[role=img]{display:block;width:100%;height:auto;border:1.5px solid var(--tinta)}.exemplo figcaption svg{flex:none}
-.exemplo .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.exemplo .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:560px){.exemplo .par{grid-template-columns:minmax(0,1fr);gap:18px}}
 .exemplo .par figcaption,.exemplo>figcaption{font:600 15.5px/1.3 var(--fc);display:flex;gap:7px;align-items:center}
 .marcas{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:m}
 .marcas li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:start;font-size:16px;line-height:1.42;counter-increment:m}
@@ -276,7 +276,7 @@ footer p{max-width:86ch}
           <path d="M230 425V548M530 425V548M222 540H538M223 547L237 533M523 547L537 533"/>
           <path d="M222 190H276M224 196L236 184M262 196L274 184"/>
         </g>
-        <text x="572" y="388" dominant-baseline="central">3,00</text><text x="380" y="532" text-anchor="middle">12,00</text><text x="216" y="191" text-anchor="end" dominant-baseline="central">1,50</text>
+        <text x="548" y="388" text-anchor="end" dominant-baseline="central">3,00</text><text x="380" y="532" text-anchor="middle">12,00</text><text x="216" y="191" text-anchor="end" dominant-baseline="central">1,50</text>
         <!-- câmera -->
         <g transform="translate(150 556) rotate(-32)"><path d="M-17-11H-7L-3-18H7L11-11H19V13H-17Z" fill="var(--papel)" stroke="var(--azul)" stroke-width="3"/><circle cx="1" cy="1" r="7" fill="none" stroke="var(--azul)" stroke-width="3"/></g>
       </svg>
@@ -487,7 +487,7 @@ footer p{max-width:86ch}
 <section class="vista" id="v-erros" hidden><div class="faixa">
   <div class="abre"><h1>O que mais faz o projeto voltar</h1><p>Contagem de 25 avisos de pendência de dezembro de 2026. Um aviso pode trazer mais de uma pendência.</p></div>
   <div id="listaErros"></div>
-  <p style="margin-top:30px"><a class="bot" href="#calcada">Como desenhar a calçada no projeto</a></p>
+
   <div class="partilha" data-link="erros" data-t="O que mais faz projeto voltar em Cacoal, e como evitar:"></div>
 </div></section>
 
@@ -521,7 +521,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221135'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221142'; e.async = false; document.body.append(e);
   }
 }
 </script>

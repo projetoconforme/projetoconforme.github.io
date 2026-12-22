@@ -190,10 +190,15 @@
       g.textAlign = 'center'; g.textBaseline = 'middle'; tela();
       g.font = '700 14px ' + cor.f; const siglas = [];
       for (const q of rot) { const x = tx(q.x), y = ty(q.y); if (x < -20 || x > w + 20 || y < -10 || y > H + 10) continue; const a = g.measureText(q.c).width; if (q.w * s < a + 12 || q.alt * s < 20 || x < a / 2 + 4 || x > w - a / 2 - 4 || y < 12 || y > H - 12) continue; if (cabe(x, y, a + 12, 20)) siglas.push([q.c, x, y]); }
-      const nb = [];   // nomes dos bairros, em caixa alta e mais claros que as siglas
-      if (s > .1) { g.font = '600 11px ' + cor.f; for (const b of bairros) { const x = tx(b.x), y = ty(b.y); const a = g.measureText(b.n).width * 1.12; if (x < a / 2 + 4 || x > w - a / 2 - 4 || y < 10 || y > H - 10) continue; if (cabe(x, y + (s > .3 ? 18 : 0), a + 10, 16)) nb.push([b.n, x, y + (s > .3 ? 18 : 0)]); } }
+      const nb = [], fazBairros = () => {   // nomes dos bairros, em caixa alta; de perto, depois dos números das quadras
+      if (s <= .1) return; g.font = '600 11px ' + cor.f; const se = s > .75, dy = s > .3 ? (se ? 26 : 18) : 0;
+        const grupos = s > .3 ? Object.values(qv.reduce((m, q) => ((m[q.ba] = m[q.ba] || []).push(q), m), {})).map(l => l.sort((a, b) => Math.hypot(a.x - V.x, a.y - V.y) - Math.hypot(b.x - V.x, b.y - V.y)).slice(0, 12)) : bairros.map(b => [{ ba: null, n: b.n, x: b.x, y: b.y }]);
+        for (const l of grupos) { const n = l[0].n || window.QUADRAS.bairros[l[0].ba]; if (!n) continue; const a = g.measureText(n).width * 1.12; for (const b of l) { const x = tx(b.x), y = ty(b.y) + dy; if (x < a / 2 + 4 || x > w - a / 2 - 4 || y < 10 || y > H - 10) continue; if (cabe(x, y, a + 10, 16)) { nb.push([n, x, y]); break; } } }
+      };
+      if (s <= .3) fazBairros();
       const nq = [];   // número da quadra (e o setor, de perto) no meio do contorno
       if (s > .3) for (const q of qv) { const x = tx(q.x), y = ty(q.y), lw = (q.x1 - q.x0) * s, lh = (q.y1 - q.y0) * s; if (x < 8 || x > w - 8 || y < 8 || y > H - 8 || lw < 26 || lh < 18) continue; const se = s > .75 && lh > 40; if (cabe(x, y, 30, se ? 30 : 16)) nq.push([q, x, y, se]); }
+      if (s > .3) fazBairros();
       if (s > .3) {
         g.font = '500 13px ' + cor.f; const feitas = {};
         for (const r of vis) {
