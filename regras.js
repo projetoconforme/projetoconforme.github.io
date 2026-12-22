@@ -180,9 +180,9 @@
 
     const lim = 'de ' + R.fmt(p.caMin) + ' a ' + R.fmt(p.caBas), leiCA = 'Lei 5.313/2024, arts. 31, §2º, e 32 e Anexo II';
     if (p.caMax != null && r.CA > p.caMax + EPS) item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'ruim', 'Passou do máximo da zona, que é ' + R.fmt(p.caMax) + '.', leiCA);
-    else if (r.CA > p.caBas + EPS) item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'atencao', 'Acima do básico: só com outorga onerosa.', leiCA);
+    else if (r.CA > p.caBas + EPS) item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'atencao', 'Acima do básico: só com outorga onerosa, que depende de lei específica. Fale com a SEMPLAN antes de protocolar.', 'Lei 5.313/2024, art. 32, §1º, e Anexo II');
     else if (r.CA + EPS < p.caMin) {
-      if (e.obra === 'reg' && e.anterior && e.semEmbargo) item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), 'mínimo não exigido', 'na', 'Regularização de obra já executada, sem embargo nem negativa.', 'IN 03/2025, art. 1º');
+      if (e.obra === 'reg' && e.semEmbargo) item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), 'mínimo não exigido', 'na', 'Regularização de obra já executada, sem embargo nem pedido de licença anterior ou negado.', 'IN 03/2025, art. 1º');
       else item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'ruim', 'Abaixo do mínimo, que é obrigatório: precisaria de ' + R.m2(Math.max(0, p.caMin * A - r.total)) + ' a mais. Fale com a SEMPLAN antes de protocolar.', leiCA);
     } else item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'ok', 'Vai no carimbo com duas casas, sem arredondar.', leiCA);
 
@@ -197,10 +197,11 @@
       item('ht', 'Altura', R.fmt(e.ht) + ' m', 'até ' + R.fmt(alt[0]) + ' m' + (alt[1] == null ? '' : ' (máximo ' + R.fmt(alt[1]) + ' m)'), t,
         t === 'ok' ? 'Dentro do básico da zona.' : t === 'ruim' ? 'Passou do máximo da zona.' : 'Acima do básico: confira a condição no Anexo II.', 'Lei 5.313/2024, art. 34 e Anexo II');
     }
-    if (p.lote != null && A + EPS < p.lote) r.avisos.push('O lote é menor que o mínimo de parcelamento da ' + e.zona + ' (' + R.m2(p.lote) + '). Lote já registrado pode ser usado: confira a área no inteiro teor.');
+    if (p.lote != null && A + EPS < p.lote) r.avisos.push('O lote é menor que o mínimo de parcelamento da ' + e.zona + ' (' + R.m2(p.lote) + '). O mínimo vale para dividir lote; lote já registrado pode receber a obra. Confira a área no inteiro teor.');
     if (e.perm != null && e.perm + r.impl > A + EPS) r.avisos.push('Área permeável mais ocupação dá ' + R.m2(e.perm + r.impl) + ', mais que o lote. Confira as duas.');
     r.v = R.vagas({ uso: e.uso, total: r.total, moradias: e.moradias, comercial: e.comercial });
     r.recuos = R.recuos(e.zona, e.uso, e.esquina, r.nPav, e.ht);
+    if (ed.filter(x => x.total > 0).length > 1) r.recuos.push({ n: 'Entre construções', v: 'o dobro do afastamento, com abertura', x: 'Entre duas construções no mesmo lote, com abertura, deixe o dobro do afastamento lateral ou de fundos da zona. Edícula ou construção de apoio: o mesmo afastamento (Lei 5.313/2024, art. 39). Edícula na divisa de fundos fica a 2,00 m da casa, no mínimo (Lei 5.586/2025, art. 61).' });
     return r;
   };
 
@@ -210,7 +211,7 @@
     const RIT = { n: null, x: 'Definida por Relatório de Impacto de Trânsito (RIT), com responsável técnico.', lei }, mor = Math.max(1, moradias || 1);
     if (uso === 'Industrial') return RIT;
     if (uso === 'Residencial') {
-      if (mor > 1) return { n: mor, x: 'Vila e multifamiliar: 1 vaga por moradia, desenhada na planta. Kitnet de interesse social segue a mesma regra (IN 02/2025).', lei };
+      if (mor > 1) return { n: mor, x: 'Vila e multifamiliar: no mínimo 1 vaga por moradia, desenhada na planta. Kitnet de interesse social é tratada como vila (IN 02/2025). Em multifamiliar de interesse social (unidades de até 50 m²) com estacionamento coletivo, metade das vagas pode ser para moto.', lei };
       return total <= 100 + EPS ? { n: 0, x: 'Casa de até 100 m²: vaga dispensada.', lei } : { n: 1, x: 'Casa acima de 100 m²: no mínimo 1 vaga, desenhada na planta.', lei };
     }
     if (uso === 'Comercial') { const n = com(total); return n == null ? RIT : { n, x: n ? '1 vaga a cada 200 m² construídos, ou fração. Prédio de salas ou escritórios: no mínimo 1.' : 'Comércio de até 100 m²: vaga dispensada.', lei }; }
@@ -224,8 +225,8 @@
     const p = R.param(zona, uso), inf = window.ZONAS_INFO[zona]; if (!p || !inf) return [];
     const m = v => v === 'facultado' ? 'livre' : v == null ? 'a tabela não traz' : R.fmt(v) + ' m', out = [];
     const front = typeof p.recuoF === 'number' ? p.recuoF : null, seg = !/zona de base/i.test(String(p.recuoF || ''));
-    out.push({ n: 'Frente', v: front != null ? R.fmt(front) + ' m' : seg && p.recuoF ? 'livre' : 'conforme a zona', x: 'Meça até a projeção da cobertura, não só até a parede. Beiral de até 1,20 m, desenhado à parte, pode avançar até metade do recuo (Lei 5.586/2025, art. 54).' });
-    if (esquina) out.push({ n: 'Outra rua (esquina)', v: front != null ? 'mínimo 1,50 m' : 'livre', x: 'Na esquina, uma das frentes pode usar o recuo lateral (nota do Anexo II). Duas ou mais casas com fachada para ruas diferentes: recuo de frente nas duas (Lei 5.586/2025, art. 58, §1º).' });
+    out.push({ n: 'Frente', v: front != null ? R.fmt(front) + ' m' : seg && p.recuoF ? 'livre' : 'conforme a zona', x: 'Meça até a projeção da cobertura, não só até a parede. Beiral de até 1,20 m, desenhado à parte, pode avançar até metade do recuo (Lei 5.586/2025, art. 54).' + (uso === 'Misto' && (front == null || front < 3) ? ' Atenção: o Código de Obras proíbe recuo de frente menor que 3,00 m em edificação de uso residencial (art. 58, §3º). Se houver moradia, confirme com a SEMPLAN antes de usar o recuo da tabela.' : '') });
+    if (esquina) out.push({ n: 'Outra rua (esquina)', v: front != null ? 'mínimo 1,50 m' : 'livre', x: front != null ? 'A frente principal, escolhida no projeto, leva o recuo de frente. A outra pode usar o recuo lateral, mas nunca menos de 1,50 m, mesmo onde a tabela diz livre (Lei 5.313/2024, art. 36, e nota do Anexo II; Lei 5.586/2025, art. 58). Duas ou mais casas com fachada para ruas diferentes: recuo de frente cheio nas duas (art. 58, §1º).' : 'O recuo de frente desta zona é livre na tabela. Lote de esquina tem duas frentes (Lei 5.313/2024, art. 36; Lei 5.586/2025, art. 58).' });
     if (inf.rec) {
       const alto = inf.rec.ate && nPav > inf.rec.ate, d = alto ? (inf.rec.b && nPav <= 10 ? { sem: inf.rec.b, com: inf.rec.b } : inf.rec.c) : null;
       if (d && ht > 0) out.push({ n: 'Laterais e fundos', v: R.fmt(Math.max(1.5, ht / d.sem)) + ' m sem abertura, ' + R.fmt(Math.max(1.5, ht / d.com)) + ' m com abertura', x: 'Do ' + (inf.rec.ate + 1) + 'º pavimento em diante o recuo depende da altura total.' });
@@ -240,13 +241,13 @@
 
   // ---------- licença (CO, arts. 31, 32, 36 e 95) ----------
   R.licenca = q => {
-    if (q.obra === 'reparo') return { id: 'dispensa', nome: 'Não precisa de alvará', x: 'Pintura, revestimento, forro, piso, elétrica e hidráulica, conserto do telhado sem aumentar a altura, calçada, muro e reforma sem mexer na estrutura nem na área são dispensados.', cond: 'Vale se a obra respeitar o uso do solo, não precisar de licença ambiental e o imóvel não for protegido. Muro com mais de 3,50 m precisa de responsável técnico.', lei: 'Lei 5.586/2025, arts. 31 e 73', docs: false };
+    if (q.obra === 'reparo') return { id: 'dispensa', nome: 'Não precisa de alvará', x: 'Podem ser dispensados: pintura, revestimento, forro, piso, elétrica e hidráulica, troca do telhado sem aumentar a altura, calçada, muro, impermeabilização e reforma simples, sem mexer na estrutura, sem acrescentar paredes, sem aumentar a área e sem mudar o uso.', cond: 'Só vale se a obra respeitar o uso do solo, não precisar de licença ambiental e o imóvel não for protegido. Muro com mais de 3,50 m precisa de responsável técnico. Na dúvida, consulte a SEMPLAN.', lei: 'Lei 5.586/2025, arts. 31 e 73', docs: false };
     if (q.obra === 'habite') return { id: 'habite', nome: 'Carta de Habite-se', x: 'Para obra concluída que já tem alvará e projeto aprovado.', lei: 'Lei 5.586/2025, arts. 95 e 96', docs: true };
     const conv = (q.area || 0) > 750 + EPS || q.pav === 'mais', reg = q.obra === 'reg';
     if (q.especial) return { id: 'especial', nome: 'Licenciamento especial', x: 'Área pública ou da União, preservação ambiental, entorno militar, faixa de domínio, área sem zoneamento ou imóvel protegido.', cond: 'As autorizações específicas entram junto. Fale com a SEMPLAN antes de protocolar.', lei: 'Lei 5.586/2025, arts. 32, §3º, e 43', docs: true, reg };
     if (conv) return { id: 'conv', nome: 'Licenciamento convencional', x: 'Mais de 750 m² ou mais de 2 pavimentos, sem contar o subsolo. Pede projeto arquitetônico.', rota: ['Conferência dos documentos', 'Análise do projeto', 'Emissão do alvará', 'Fiscalização'], lei: 'Lei 5.586/2025, arts. 32, §2º, e 42', docs: true, reg };
     if (q.orgao) return { id: 'conv', nome: 'Fora do simplificado', x: 'O simplificado não vale quando a obra precisa de análise de outro órgão, como Bombeiros, Agevisa ou Sedam.', cond: 'Confirme a modalidade com a SEMPLAN e já junte a aprovação do outro órgão.', lei: 'Lei 5.586/2025, art. 32, §1º', docs: true, reg };
-    return { id: 'simpl', nome: 'Licenciamento simplificado', x: 'Residencial ou comercial de até 750 m² e até 2 pavimentos, sem análise de outro órgão. Pede projeto simplificado.', rota: ['Conferência dos documentos', 'Emissão do alvará', 'Análise do projeto', 'Fiscalização'], lei: 'Lei 5.586/2025, arts. 32, §1º, e 41', docs: true, reg };
+    return { id: 'simpl', nome: 'Licenciamento simplificado', x: 'Residencial ou comercial de até 750 m² e até 2 pavimentos (sem contar o subsolo), sem análise de outro órgão. Pede projeto simplificado.', rota: ['Conferência dos documentos', 'Emissão do alvará', 'Análise do projeto', 'Fiscalização'], lei: 'Lei 5.586/2025, arts. 32, §1º, e 41', docs: true, reg };
   };
 
   // Lista do que vai no protocolo. "dica" é o erro que mais faz o documento voltar.
@@ -270,12 +271,12 @@
     else d('pf', 'Documento oficial com CPF', 'O CPF do carimbo tem que ser igual ao do documento.', CO('art. 45, I, a'));
     d('end', 'Comprovante de endereço', 'Recente e legível.', CO('art. 45, II'));
     d('teor', 'Certidão de inteiro teor dentro da validade', 'É o documento que vale para o lote. Medidas, área, setor, quadra, lote e proprietário saem dela; se o projeto ou outro papel disser diferente, vale o inteiro teor. Tem que estar válida no dia do protocolo.', CO('art. 45, III')); D[D.length - 1].forte = 'Documento principal do lote';
-    if (terceiro) d('tit', 'Contrato que liga você ao lote', 'Se a matrícula está no nome de outra pessoa: contrato de compra e venda ou cessão, registrado ou com firma reconhecida.', CO('arts. 18 e 21'));
+    if (terceiro) d('tit', 'Contrato que liga você ao lote', 'Se a matrícula está no nome de outra pessoa: contrato de compromisso ou cessão de compra e venda, registrado ou com firma reconhecida, ou outro documento listado no art. 21.', CO('arts. 18 e 21'));
     d('cnd', 'Certidão negativa de débitos do imóvel', 'Confira a validade: também conta a data do protocolo.', CO('art. 45, IV'));
     d('art', (trt ? 'ART, RRT ou TRT' : 'ART ou RRT') + (lic.reg ? ' de projeto e de laudo' : ' de projeto e de execução'), (lic.reg ? 'Precisa das duas atividades: projeto arquitetônico e laudo.' : 'Precisa das duas atividades: projeto arquitetônico e execução.') + (trt ? ' TRT só para obra de até 80 m².' : ' Acima de 80 m², TRT não serve.'), CO('art. 45, V'));
     d('nf', 'Nota fiscal da prestação do serviço', 'Do serviço técnico contratado.', CO('art. 45, VI'));
     d('termo', 'Termo de compromisso assinado', 'Pelo proprietário e pelo responsável técnico.', CO('art. 45, VII'));
-    d('foto', 'Foto da frente do lote com coordenadas e data', 'É o que mais falta. A coordenada e a data têm que aparecer escritas na foto.', CO('art. 45, VIII e §1º'), 'foto');
+    d('foto', 'Foto da frente do lote com coordenadas e data', 'É um dos itens que mais faltam. A coordenada e a data têm que aparecer na foto.', CO('art. 45, VIII e §1º'), 'foto');
     d('proj', lic.id === 'simpl' ? 'Projeto simplificado' : 'Projeto arquitetônico', 'Sem colagem nem rasura, com todas as assinaturas.', CO('art. 45, IX e §2º'));
     if (procuracao) d('proc', 'Procuração', 'Com poder expresso para assinar o projeto e o termo. Autorização só para acompanhar o processo não serve. Veja o quadro abaixo da lista.', 'Regra de análise da SEMPLAN');
     if (lic.reg) {
@@ -287,9 +288,9 @@
     p('medidas', 'Medidas do lote iguais às do inteiro teor', 'Frente, fundos, as duas laterais, área, setor, quadra e lote. O projeto considera o lote inteiro.', CO('arts. 45, III, e 46, I'));
     p('zona', 'Zona certa no carimbo e em todos os papéis', 'Confira pela coordenada, não pelo projeto do vizinho.', CO('art. 46, II'), 'zona');
     p('indices', 'Ocupação, coeficiente e permeabilidade conferidos', 'O coeficiente vai com duas casas, sem arredondar.', 'Lei 5.313/2024, arts. 31 a 40', 'calculadora');
-    p('quadro', 'Quadro de áreas com cada construção em uma linha', 'Existente, a construir e a regularizar, separadas. O número tem que bater com as cotas.', CO('art. 62'));
+    p('quadro', 'Quadro de áreas com cada construção em uma linha', 'Existente, a construir e a regularizar, separadas. Cobertura também entra. O número tem que bater com as cotas.', CO('art. 62') + ' e regra de análise da SEMPLAN');
     p('recuo', 'Recuos cotados até a projeção da cobertura', 'Varanda coberta também conta.', CO('arts. 46, I, e 54'));
-    p('passeio', 'Calçada desenhada, com as faixas cotadas e o piso tátil', 'Faixa livre de 1,50 m com piso tátil direcional contínuo e faixa de serviço de 0,75 m. Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72'), 'calcada');
+    p('passeio', 'Calçada desenhada, com as faixas cotadas e o piso tátil', 'Faixa livre de 1,50 m com piso tátil direcional contínuo e faixa de serviço de 0,75 m. Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72') + '; Lei 5.316/2024, art. 139, §2º', 'calcada');
     p('esgoto', 'Rede de esgoto ou fossa e sumidouro indicados', '', CO('art. 46, VIII'));
     p('vaga', 'Vaga desenhada, quando exigida', 'Casa acima de 100 m² precisa de 1.', CO('art. 65 e Anexo I'), 'calculadora');
     p('assina', 'Assinaturas que não cobrem nada', 'O selo do gov.br não pode ficar sobre nome, CPF, cotas ou quadro de áreas. Veja o exemplo abaixo da lista.', 'Regra de análise da SEMPLAN');

@@ -32,6 +32,7 @@
   const salvar = () => { try { localStorage.setItem(CH, JSON.stringify(P)); } catch (e) { /* sem espaço ou navegação privada: segue na memória */ } barra(); };
   const temConta = () => !!(P.area || P.perm || P.edifs.some(x => x.proj || x.pav.some(v => v)));
   const exemplo = () => !temConta() && !P.zona;
+  const exE = () => ({ ...P, uso: R.usosDaZona(EXEMPLO.zona).includes(P.uso) ? P.uso : 'Residencial', zona: EXEMPLO.zona, area: EXEMPLO.area, perm: EXEMPLO.perm, edifs: EXEMPLO.edifs, ht: '', moradias: '', comercial: '' });   // exemplo com as escolhas da pessoa (uso, obra, esquina)
   const pega = (o, c) => c.split('.').reduce((a, k) => a == null ? a : a[k], o);
   const poe = (c, v) => { const k = c.split('.'), u = k.pop(); k.reduce((a, x) => a[x], P)[u] = v; };
   const obraCalc = E => E.obra === 'amp' || E.obra === 'reg' ? E.obra : 'nova';
@@ -54,17 +55,17 @@
   const ICONES = {
     zona: 'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13', calculadora: 'M4 21V8h9v13M1 21h22M18 8v13M15.500 8h5M8 12v5',
     foto: 'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7', documentos: 'M5 3h10l4 4v14H5zM15 3v4h4M8 12l2 2 4-4M8 17h7',
-    prazo: 'M5 4h6v5H5zM13 15h6v5h-6zM8 9v4h8v2M5 15h4M7 13v4', arquivos: 'M3 6h6l2 2h10v12H3zM12 11v6M9 14l3 3 3-3', calcada: 'M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7', erros: 'M8 5L3 10l5 5M3 10h12a5 5 0 010 10h-4'
+    processo: 'M5 4h6v5H5zM13 15h6v5h-6zM8 9v4h8v2M5 15h4M7 13v4', arquivos: 'M3 6h6l2 2h10v12H3zM12 11v6M9 14l3 3 3-3', calcada: 'M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7', erros: 'M8 5L3 10l5 5M3 10h12a5 5 0 010 10h-4'
   };
   const campos = () => {
     const r = exemplo() ? null : conta(P), L = listaDocs(), f = feitos(L);
     const c = [
+      ['processo', 'Processo e prazos', 'Do protocolo ao Habite-se', P.dCs ? 'Comunique-se até ' + R.data(R.mais(R.dia(P.dCs), 30)) : ''],
       ['zona', 'Zona do lote', 'Pelo mapa, pela coordenada ou pela rua', P.zona],
-      ['calculadora', 'Índices, recuos e vagas', 'A conta pronta para o carimbo', r && r.CA != null ? R.pct(r.TO) + ' e ' + R.fmt(r.CA) : ''],
-      ['foto', 'Foto do lote', 'Veja como tem que ser', ''],
-      ['documentos', 'Documentos', 'A lista certa para a sua obra', f ? f + ' de ' + L.length + ' prontos' : ''],
+      ['calculadora', 'Índices, recuos e vagas', 'A conta para o carimbo', r && r.CA != null ? R.pct(r.TO) + ' e ' + R.fmt(r.CA) : ''],
       ['calcada', 'Calçada', 'Como desenhar no projeto', ''],
-      ['prazo', 'Processo e prazos', 'Do protocolo ao Habite-se', P.dCs ? 'Comunique-se até ' + R.data(R.mais(R.dia(P.dCs), 30)) : ''],
+      ['foto', 'Foto do lote', 'Veja como tem que ser', ''],
+      ['documentos', 'Documentos', 'A lista para a sua obra', f ? f + ' de ' + L.length + ' prontos' : ''],
       ['arquivos', 'Arquivos e modelos', 'Leis, mapas e formulários', ''],
       ['erros', 'O que mais volta', 'Confira antes de enviar', '']
     ];
@@ -83,7 +84,7 @@
     [3, 'Falta o papel que liga o dono ao lote', 'Se a matrícula está no nome de outra pessoa, junte o contrato de compra e venda ou de cessão, registrado ou com firma reconhecida.', 'documentos', 'Ver a lista'],
     [3, 'Laudo de Habite-se faltando ou com dado de outro lote', 'Na regularização o laudo entra junto com o pedido. Confira setor, quadra e lote.', 'documentos', 'Ver a lista'],
     [2, 'Assinatura faltando ou cobrindo o texto', 'Assinam o proprietário e o responsável técnico. O selo do gov.br não pode ficar sobre nome, CPF, cota ou quadro.', 'documentos', 'Ver como'],
-    [2, 'Certidão vencida no dia do protocolo', 'A validade conta na data em que o pedido entra. Tire a certidão perto do dia.', 'prazo', 'Calcular'],
+    [2, 'Certidão vencida no dia do protocolo', 'A validade conta na data em que o pedido entra. Tire a certidão perto do dia.', 'processo', 'Calcular'],
     [2, 'Requerimento com o objeto errado', 'Marque construção, ampliação ou regularização conforme a obra, e a modalidade certa.', 'documentos', 'Ver a lista'],
     [1, 'ART ou RRT sem a atividade certa', 'Obra nova: projeto e execução. Regularização: projeto e laudo. TRT só até 80 m².', 'documentos', 'Ver a lista'],
     [1, 'Vaga exigida e não desenhada', 'Casa acima de 100 m² precisa de 1 vaga na planta.', 'calculadora', 'Ver as vagas'],
@@ -104,6 +105,7 @@
       const L = R.leituraZona(p.lat, p.lon);
       if (L.zona) s += cartaoZona(P.zona && (P.zona === L.base || P.zona === L.corredor) ? P.zona : L.zona);
       const Qd = L.zona && R.quadra(p.lat, p.lon), tit = t => t.toLowerCase().replace(/(^|[\s.\-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Dos|Das|E)\b/g, w => w.toLowerCase());
+      if (L.zona) s += `<p class="peq">A zona vem do mapa digital do zoneamento (Lei 5.313/2024). Perto de divisa de zona ou de corredor, confirme com a SEMPLAN. Em divergência, vale o mapa oficial da lei.</p>`;
       if (Qd) s += `<p class="quadra"><b>Setor ${h(Qd.setor)} · Quadra ${h(Qd.quadra)} · ${h(tit(Qd.bairro))}</b><br><span class="peq">${Qd.dentro ? 'Pelo mapa de quadras da Prefeitura. Confira com a matrícula e escreva igual no carimbo e no requerimento.' : 'O ponto caiu na rua; esta é a quadra mais perto. Marque no meio do lote para confirmar.'}</span></p>`;
       s += L.avisos.map(a => nota(a.t, a.x)).join('');
       if (L.corredor && L.base && L.zona === L.corredor) s += `<fieldset><legend>O lote tem frente para a via do corredor?</legend><div class="seg"><label><input type="radio" name="qz" id="qz-c" value="${L.corredor}"${P.zona !== L.base ? ' checked' : ''}><span>Tem: ${L.corredor}</span></label><label><input type="radio" name="qz" id="qz-b" value="${L.base}"${P.zona === L.base ? ' checked' : ''}><span>Não tem: ${L.base}</span></label></div></fieldset>`;
@@ -255,13 +257,13 @@
 
   // ---------- calculadora ----------
   const formCalc = () => {
-    const E = exemplo() ? EXEMPLO : P, us = R.usosDaZona(E.zona), usos = us.length ? us : ['Residencial', 'Comercial', 'Misto'], o = obraCalc(E), np = Math.max(...E.edifs.map(x => x.pav.length));
+    const E = exemplo() ? exE() : P, us = R.usosDaZona(E.zona), usos = us.length ? us : ['Residencial', 'Comercial', 'Misto'], o = obraCalc(E), np = Math.max(...E.edifs.map(x => x.pav.length));
     const x = $('#cExemplo'); x.hidden = !exemplo(); x.textContent = 'Estes números são um exemplo: casa de 96 m² em lote de 300 m² na ZH3. Digite o seu primeiro número e o exemplo some.';
     troca($('#fCalc'), `<label class="cp">Zona<select id="c-zona" data-c="zona">${zonasOp(E.zona)}</select><small>Não sabe? <a href="#zona">Ache pelo mapa</a>.</small></label>
       ${seg('uso', 'Uso', usos.map(u => [u, u]), E.uso)}
       ${seg('obra', 'Obra', [['nova', 'Nova'], ['amp', 'Ampliação'], ['reg', 'Regularização']], o)}
       ${o !== 'nova' ? marca('anterior', 'A construção principal é anterior às leis de uso do solo de 2024', E.anterior, 'Nesse caso a permeabilidade não é exigida (IN 01/2025).') : ''}
-      ${o === 'reg' && E.anterior ? marca('semEmbargo', 'A obra não teve embargo nem licença negada', E.semEmbargo, 'Dispensa o coeficiente mínimo na regularização (IN 03/2025).') : ''}
+      ${o === 'reg' ? marca('semEmbargo', 'A obra já está pronta e não teve embargo, nem pedido de licença anterior ou negado', E.semEmbargo, 'Dispensa o coeficiente mínimo na regularização (IN 03/2025).') : ''}
       <div class="grade">${campo('area', 'Área do lote (m²)', E.area, 'A do inteiro teor')}${campo('perm', 'Área permeável (m²)', E.perm, 'Sem piso impermeável')}</div>
       ${marca('esquina', 'Lote de esquina', E.esquina)}
       <h2>Construções no lote</h2>
@@ -271,7 +273,7 @@
       <div><button type="button" class="bot fino" id="maisEdif">Outra construção no lote</button></div>
       ${E.uso === 'Residencial' || E.uso === 'Misto' ? `<div class="grade">${campo('moradias', 'Quantas moradias', E.moradias, 'Casa, kitnet ou apartamento', '1')}${E.uso === 'Misto' ? campo('comercial', 'Parte comercial (m²)', E.comercial) : ''}</div>` : ''}
       ${np > 2 ? campo('ht', 'Altura total do prédio (m)', E.ht, 'Define a altura máxima e o recuo dos andares altos') : ''}
-      ${exemplo() ? '' : '<div><button type="button" class="bot fino" id="cLimpa">Limpar a conta</button></div>'}`);
+      ${exemplo() ? '' : '<div><button type="button" class="bot fino" id="cLimpa">Limpar os índices</button></div>'}`);
   };
   const regua = (v, marcas, max, cl) => `<div class="regua ${cl}" aria-hidden="true"><i style="width:${Math.min(100, v / max * 100).toFixed(1)}%"></i>${marcas.map(m => `<u style="left:${Math.min(100, m / max * 100).toFixed(1)}%"></u>`).join('')}</div>`;
   const loteSvg = (r, E) => {
@@ -284,7 +286,7 @@
     `Área total construída: ${R.m2(r.total)}`, `Área de ocupação: ${R.m2(r.impl)}`, `Taxa de ocupação: ${R.pct(r.TO)}`, `Coeficiente de aproveitamento: ${R.fmt(r.CA)}`,
     r.PM == null ? null : `Área permeável: ${R.m2(R.num(E.perm))} (${R.pct(r.PM)})`, `Pavimentos: ${r.nPav}`, r.v && r.v.n != null ? `Vagas: ${r.v.n}` : null].filter(Boolean).join('\n');
   const contaTela = () => {
-    const E = exemplo() ? EXEMPLO : P, r = conta(E), e = $('#rCalc');
+    const E = exemplo() ? exE() : P, r = conta(E), e = $('#rCalc');
     if (r.falta.length) { e.innerHTML = `<h2>Resultado</h2>${nota('falta', 'Para calcular, falta ' + r.falta.join(' e ') + '.')}${E.zona ? tabelaZona(E.zona) : ''}`; return; }
     const mau = r.itens.filter(x => x.t === 'ruim').length, at = r.itens.filter(x => x.t === 'atencao' || x.t === 'falta').length, p = r.p;
     const G = { to: x => regua(r.TO, [p.to], 1, x.t === 'ruim' ? 'mau' : ''), perm: x => r.PM == null || x.t === 'na' ? '' : regua(r.PM, [p.perm], Math.max(.4, r.PM), 'pl' + (x.t === 'ruim' ? ' mau' : '')), ca: x => regua(r.CA, [p.caMin, p.caBas], Math.max(p.caBas, r.CA) * 1.04, x.t === 'ruim' ? 'mau' : '') };
@@ -295,7 +297,8 @@
       <h2>Recuos e vagas</h2>
       <dl>${r.recuos.map(x => `<div><dt>${h(x.n)}</dt><dd><b>${h(x.v)}</b>${x.x ? `<br><span class="dica">${h(x.x)}</span>` : ''}</dd></div>`).join('')}<div><dt>Vagas</dt><dd><b>${r.v.n == null ? (r.v.falta ? 'Falta informar' : 'Depende do RIT') : r.v.n}</b><br><span class="dica">${h(r.v.x)} ${h(r.v.lei)}</span></dd></div></dl>
       <h2>Para o carimbo</h2><pre class="carimbo-doc" id="txtCarimbo">${h(c)}</pre>
-      <div class="linha"><button type="button" class="bot cheio" id="copiaCar">Copiar</button><a class="bot" href="${zap(c)}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>`;
+      <div class="linha"><button type="button" class="bot cheio" id="copiaCar">Copiar</button><a class="bot" href="${zap(c)}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+      <p class="peq">Conta de apoio feita com o que você digitou. Confira cada índice na lei: a aprovação depende da análise do projeto completo pela SEMPLAN.</p>`;
   };
 
   // ---------- documentos ----------
@@ -304,6 +307,7 @@
   const licenca = () => R.licenca({ obra: P.obra, area: areaDoc(), pav: pavDoc(), orgao: P.orgao, especial: P.especial });
   const gruposDocs = () => R.documentos({ lic: licenca(), pj: P.pj, area: areaDoc(), terceiro: P.terceiro, procuracao: P.procuracao, obra: P.obra });
   const listaDocs = () => gruposDocs().flatMap(g => g.itens), feitos = L => L.filter(x => P.feitos[x.id]).length;
+  const docUsado = () => !!(P.areaDoc || P.pavDoc || P.pj || P.terceiro || P.procuracao || P.orgao || P.especial || P.obra === 'habite' || P.obra === 'reparo' || Object.values(P.feitos || {}).some(Boolean));
   const formDoc = () => {
     const a = areaDoc(), so = P.obra === 'reparo' || P.obra === 'habite';
     troca($('#fDoc'), `${seg('obra', 'O que você vai fazer', [['nova', 'Construir'], ['amp', 'Ampliar'], ['reg', 'Regularizar'], ['habite', 'Pedir Habite-se'], ['reparo', 'Reparo ou reforma simples']], P.obra)}
@@ -311,20 +315,22 @@
       ${so ? '' : seg('pavDoc', 'Pavimentos, sem contar o subsolo', [['ate2', 'Até 2'], ['mais', 'Mais de 2']], pavDoc())}
       ${so ? '' : `<fieldset><legend>Marque o que for o caso</legend>
         ${marca('pj', 'O dono é empresa', P.pj)}
-        ${marca('terceiro', 'A matrícula está no nome de outra pessoa', P.terceiro)}${marca('procuracao', 'Outra pessoa vai assinar pelo dono (procuração)', P.procuracao)}${marca('orgao', 'A obra precisa de análise dos Bombeiros, da Agevisa ou da Sedam', P.orgao)}${marca('especial', 'Área pública, preservação ambiental, faixa de domínio ou imóvel protegido', P.especial)}</fieldset>`}`);
+        ${marca('terceiro', 'A matrícula está no nome de outra pessoa', P.terceiro)}${marca('procuracao', 'Outra pessoa vai assinar pelo dono (procuração)', P.procuracao)}${marca('orgao', 'A obra precisa de análise dos Bombeiros, da Agevisa ou da Sedam', P.orgao)}${marca('especial', 'Área pública, preservação ambiental, faixa de domínio ou imóvel protegido', P.especial)}</fieldset>`}
+      ${docUsado() ? '<div><button type="button" class="bot fino" id="dLimpa">Limpar os documentos</button></div>' : ''}`);
   };
   const docTela = () => {
     const l = licenca(), G = gruposDocs(), L = G.flatMap(g => g.itens), n = feitos(L);
     $('#rDoc').innerHTML = `<div class="pilha" style="gap:8px"><h2>${h(l.nome)}</h2><p>${h(l.x)}</p>${l.cond ? nota('atencao', l.cond) : ''}${l.rota ? `<ol class="rota" aria-label="Caminho do processo">${l.rota.map(x => `<li>${h(x)}</li>`).join('')}</ol>` : ''}<p class="lei">${h(l.lei)}</p></div>
       ${L.length ? `<div><p class="linha" style="justify-content:space-between;margin-bottom:6px"><b class="n" id="nDocs">${n} de ${L.length} prontos</b></p><div class="cheia" aria-hidden="true"><i style="width:${n / L.length * 100}%"></i></div></div>
       ${G.map(g => `<div><h3 style="padding-top:8px">${h(g.g)}</h3>${g.itens.map(x => `<label class="item${x.forte ? ' forte' : ''}"><input type="checkbox" id="ok-${x.id}" data-ok="${x.id}"${P.feitos[x.id] ? ' checked' : ''}><b>${h(x.n)}${x.forte ? `<span class="forte-t">${h(x.forte)}</span>` : ''}</b>${x.dica ? `<p>${h(x.dica)}</p>` : ''}<span class="lei">${h(x.lei)}${x.link ? ` · <a href="#${x.link}">Conferir</a>` : ''}</span></label>`).join('')}</div>`).join('')}
-      <div class="linha"><button type="button" class="bot cheio" id="copiaDoc">Copiar a lista para o cliente</button><a class="bot" id="zapDoc" href="${zap(docTexto())}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>` : ''}`;
+      <div class="linha"><button type="button" class="bot cheio" id="copiaDoc">Copiar a lista para o cliente</button><a class="bot" id="zapDoc" href="${zap(docTexto())}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
+      <p class="peq">Lista de apoio. A relação exigida é a do art. 45 do Código de Obras, junto com os check lists da SEMPLAN em <a href="#arquivos">Arquivos</a>. A SEMPLAN pode pedir documento complementar.</p>` : ''}`;
   };
   const docTexto = () => { const G = gruposDocs(); return ['Documentos para ' + ({ nova: 'construir', amp: 'ampliar', reg: 'regularizar', habite: 'pedir o Habite-se' }[P.obra] || 'a obra') + ' em Cacoal (' + licenca().nome.toLowerCase() + ')', ...G.map(g => '\n' + g.g + ':\n' + g.itens.map(x => (P.feitos[x.id] ? '[x] ' : '[  ] ') + x.n).join('\n')), '\nLista completa com a lei: ' + LINK + '#documentos'].join('\n'); };
 
   // ---------- prazos ----------
   const PZ = [
-    { id: 'dCs', t: 'Resposta do Comunique-se', r: 'Data do Comunique-se', x: 'Responda até', dias: 30, d: d => 'Se pedir prorrogação justificada antes do fim: até ' + R.data(R.mais(d, 60)) + '. Sem resposta, o processo pode ser arquivado.', l: 'Conta da data da análise, não do dia em que você leu. Lei 5.586/2025, art. 37, §3º.', ag: 'Prazo do Comunique-se' },
+    { id: 'dCs', t: 'Resposta do Comunique-se', r: 'Data do Comunique-se', x: 'Responda até', dias: 30, d: d => 'Com pedido de prorrogação justificado, feito dentro do prazo e aceito pela SEMPLAN: até ' + R.data(R.mais(d, 60)) + '. Sem resposta no prazo, o pedido é indeferido.', l: 'Conta da data da análise, não do dia em que você leu. Lei 5.586/2025, art. 37, §3º.', ag: 'Prazo do Comunique-se' },
     { id: 'dAlv', t: 'Validade do alvará', r: 'Data de emissão do alvará', x: 'Vale até', anos: 2, d: () => 'Depois disso é preciso novo processo, com todas as taxas. Com a fundação concluída, o alvará não prescreve.', l: 'Lei 5.586/2025, arts. 47 e 75.', ag: 'Fim da validade do alvará' },
     { id: 'dCert', t: 'Certidões', r: 'Data de emissão da certidão', x: 'Protocole até', val: 'vCert', d: () => 'A certidão precisa estar válida no dia em que o pedido entra.', l: 'Lei 5.586/2025, art. 45, III e IV. O prazo vem escrito na própria certidão.', ag: 'Certidão vence: protocolar antes' }
   ];
@@ -373,7 +379,7 @@
     if (r && r.CA != null) b.push('CARIMBO\n' + carimbo(P, r), 'CONFERÊNCIA\n' + r.itens.map(x => `${x.nome}: ${x.texto}, ${x.limite}. ${PAL[x.t]}.`).join('\n'), 'RECUOS\n' + r.recuos.map(x => x.n + ': ' + x.v).join('\n')); else if (P.zona) b.push('Zona: ' + P.zona);
     b.push('LICENÇA\n' + l.nome + ' (' + l.lei + ')'); if (L.length) b.push('DOCUMENTOS\n' + feitos(L) + ' de ' + L.length + ' prontos' + (fal.length ? '. Faltam:\n' + fal.map(x => '- ' + x.n).join('\n') : '.'));
     if (P.dCs) b.push('PRAZO\nResponder o Comunique-se até ' + R.data(R.mais(R.dia(P.dCs), 30)));
-    return b.join('\n\n') + '\n\nConferido em ' + R.data(new Date()) + ' no Projeto Conforme, ferramenta de apoio em teste. ' + LINK;
+    return b.join('\n\n') + '\n\nConferido em ' + R.data(new Date()) + ' no Projeto Conforme, ferramenta de apoio: não substitui a análise da SEMPLAN, e prevalece sempre a legislação. ' + LINK;
   };
   const resumoTela = () => {
     const t = resumoTexto(); $('#rResumo').innerHTML = `<pre class="carimbo-doc">${h(t)}</pre><div class="linha"><button type="button" class="bot cheio" id="copiaRes">Copiar tudo</button><a class="bot" href="${zap(t)}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>`;
@@ -398,13 +404,14 @@
   });
   $('#fCalc').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (exemplo()) P = { ...novo(), edifs: [{ nome: 'Casa', pav: [''], proj: '' }], feitos: P.feitos };
-    if (b.id === 'cLimpa') { P = { ...P, zona: P.ponto ? P.zona : '', area: '', perm: '', ht: '', moradias: '', comercial: '', edifs: novo().edifs }; } else if (b.id === 'maisEdif') P.edifs.push({ nome: 'Construção ' + (P.edifs.length + 1), pav: [''], proj: '' }); else if (d.tira) P.edifs.splice(+d.tira, 1); else if (d.mais) P.edifs[+d.mais].pav.push(''); else if (d.menos) P.edifs[+d.menos].pav.pop(); else return;
+    if (b.id === 'cLimpa') { P = { ...P, zona: P.ponto ? P.zona : '', area: '', perm: '', ht: '', moradias: '', comercial: '', esquina: false, anterior: false, semEmbargo: false, edifs: novo().edifs }; aviso('Índices apagados'); } else if (b.id === 'maisEdif') P.edifs.push({ nome: 'Construção ' + (P.edifs.length + 1), pav: [''], proj: '' }); else if (d.tira) P.edifs.splice(+d.tira, 1); else if (d.mais) P.edifs[+d.mais].pav.push(''); else if (d.menos) P.edifs[+d.menos].pav.pop(); else return;
     salvar(); formCalc(); contaTela();
   });
   $('#rCalc').addEventListener('click', e => { if (e.target.id === 'copiaCar') copiar($('#txtCarimbo').textContent, 'Carimbo copiado'); });
-  $('#fDoc').addEventListener('input', e => { const c = e.target.dataset.c; if (!c) return; poe(c, e.target.type === 'checkbox' ? e.target.checked : e.target.value); salvar(); if (c === 'obra') formDoc(); docTela(); });
-  $('#rDoc').addEventListener('change', e => { const k = e.target.dataset.ok; if (!k) return; P.feitos[k] = e.target.checked; salvar(); const L = listaDocs(), n = feitos(L); $('#nDocs').textContent = `${n} de ${L.length} prontos`; $('#rDoc .cheia i').style.width = n / L.length * 100 + '%'; $('#zapDoc').href = zap(docTexto()); });
+  $('#fDoc').addEventListener('input', e => { const c = e.target.dataset.c; if (!c) return; poe(c, e.target.type === 'checkbox' ? e.target.checked : e.target.value); salvar(); if (c === 'obra' || !$('#dLimpa') !== !docUsado()) formDoc(); docTela(); });
+  $('#rDoc').addEventListener('change', e => { const k = e.target.dataset.ok; if (!k) return; P.feitos[k] = e.target.checked; salvar(); if (!$('#dLimpa') !== !docUsado()) formDoc(); const L = listaDocs(), n = feitos(L); $('#nDocs').textContent = `${n} de ${L.length} prontos`; $('#rDoc .cheia i').style.width = n / L.length * 100 + '%'; $('#zapDoc').href = zap(docTexto()); });
   $('#rDoc').addEventListener('click', e => { if (e.target.id === 'copiaDoc') copiar(docTexto(), 'Lista copiada'); });
+  $('#fDoc').addEventListener('click', e => { if (e.target.id !== 'dLimpa') return; P = { ...P, obra: P.obra === 'habite' || P.obra === 'reparo' ? 'nova' : P.obra, areaDoc: '', pavDoc: '', pj: false, terceiro: false, procuracao: false, orgao: false, especial: false, feitos: {} }; salvar(); formDoc(); docTela(); aviso('Documentos apagados'); });
   $('#prazos').addEventListener('input', e => { const k = e.target.dataset.p; if (!k) return; P[k] = e.target.value; salvar(); PZ.forEach(prazoConta); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) copiar($('#' + b.dataset.copia).textContent, 'Nota copiada'); });
   $('#rResumo').addEventListener('click', e => { if (e.target.id === 'copiaRes') copiar(resumoTexto(), 'Resumo copiado'); });
@@ -417,6 +424,7 @@
     ['Para protocolar', [
       ['4. DOCUMENTOS PARA LICENCIAMENTO/4.1 REQUERIMENTO PADRÃO.docx', 'Requerimento padrão', 'DOCX', '89 KB'],
       ['4. DOCUMENTOS PARA LICENCIAMENTO/4.2 TERMO DE RESPONSABILIDADE.docx', 'Termo de responsabilidade', 'DOCX', '2 MB'],
+      [NOSSO + 'modelo-projeto-simplificado.pdf', 'Modelo de projeto simplificado (prancha)', 'PDF', '520 KB'],
       [NOSSO + 'procuracao-modelo-semplan.docx', 'Procuração (modelo da SEMPLAN)', 'DOCX', '13 KB'],
       [NOSSO + 'modelo-carimbo-semplan.dwg', 'Carimbo de projeto (modelo da SEMPLAN)', 'DWG', '570 KB'],
       ['4. DOCUMENTOS PARA LICENCIAMENTO/4.4 MODELO LAUDO DE HABITE-SE.doc', 'Modelo de Laudo de Habite-se', 'DOC', '10,5 MB'],
@@ -449,14 +457,15 @@
   $('#fTipo').addEventListener('change', fluxo); fluxo();
 
   // ---------- telas ----------
-  const VISTAS = ['inicio', 'zona', 'calculadora', 'foto', 'documentos', 'prazo', 'calcada', 'arquivos', 'erros', 'resumo', 'setor'];
+  const VISTAS = ['inicio', 'processo', 'zona', 'calculadora', 'calcada', 'foto', 'documentos', 'arquivos', 'erros', 'resumo', 'setor'];
   const abre = {
-    inicio: campos, zona: () => { zonaTela(); Mapa.pede(); if (P.ponto) Mapa.vai(P.ponto.lat, P.ponto.lon); }, calculadora: () => { formCalc(); contaTela(); }, documentos: () => { formDoc(); docTela(); }, prazo: prazosForm, resumo: resumoTela,
+    inicio: campos, zona: () => { zonaTela(); Mapa.pede(); if (P.ponto) Mapa.vai(P.ponto.lat, P.ponto.lon); }, calculadora: () => { formCalc(); contaTela(); }, documentos: () => { formDoc(); docTela(); }, processo: prazosForm, resumo: resumoTela,
     setor: () => { location.hash = 'inicio'; }
   };
   let atual = '';
   const rota = () => {
-    let v = location.hash.slice(1); if (!VISTAS.includes(v)) v = 'inicio'; for (const x of VISTAS) $('#v-' + x).hidden = x !== v;
+    let v = location.hash.slice(1); if (v === 'prazo') { history.replaceState(null, '', '#processo'); v = 'processo'; } if (!VISTAS.includes(v)) v = 'inicio';   // #prazo: endereço antigo da aba Processo
+    for (const x of VISTAS) $('#v-' + x).hidden = x !== v;
     for (const a of $$('.topo nav a')) { const s = a.hash === '#' + v; s ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (s && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40; }
     if (abre[v]) abre[v](); if (atual && atual !== v) scrollTo(0, 0); atual = v; barra();
   };
