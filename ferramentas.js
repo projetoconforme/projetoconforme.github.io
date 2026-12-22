@@ -61,7 +61,7 @@
     const c = [
       ['zona', 'Zona do lote', 'Pelo mapa, pela coordenada ou pela rua', P.zona],
       ['calculadora', 'Índices, recuos e vagas', 'A conta pronta para o carimbo', r && r.CA != null ? R.pct(r.TO) + ' e ' + R.fmt(r.CA) : ''],
-      ['foto', 'Foto do lote', 'Tem coordenada e data?', P.foto ? (P.foto.lat != null && P.foto.data ? 'Conferida' : 'Falta dado') : ''],
+      ['foto', 'Foto do lote', 'Veja como tem que ser', ''],
       ['documentos', 'Documentos', 'A lista certa para a sua obra', f ? f + ' de ' + L.length + ' prontos' : ''],
       ['prazo', 'Prazos', 'Comunique-se, alvará e certidões', P.dCs ? 'Até ' + R.data(R.mais(R.dia(P.dCs), 30)) : ''],
       ['erros', 'O que mais volta', 'Confira antes de enviar', '']
@@ -80,7 +80,7 @@
     [3, 'Dado do lote diferente do inteiro teor', 'Copie da certidão o setor, a quadra, o lote, as medidas e a área, e desenhe o lote inteiro.', 'documentos', 'Ver a lista'],
     [3, 'Falta o papel que liga o dono ao lote', 'Se a matrícula está no nome de outra pessoa, junte o contrato de compra e venda ou de cessão, registrado ou com firma reconhecida.', 'documentos', 'Ver a lista'],
     [3, 'Laudo de Habite-se faltando ou com dado de outro lote', 'Na regularização o laudo entra junto com o pedido. Confira setor, quadra e lote.', 'documentos', 'Ver a lista'],
-    [2, 'Assinatura faltando ou cobrindo o texto', 'Assinam o proprietário e o responsável técnico. O selo do gov.br não pode ficar sobre nome, CPF, cota ou quadro.', '', ''],
+    [2, 'Assinatura faltando ou cobrindo o texto', 'Assinam o proprietário e o responsável técnico. O selo do gov.br não pode ficar sobre nome, CPF, cota ou quadro.', 'documentos', 'Ver como'],
     [2, 'Certidão vencida no dia do protocolo', 'A validade conta na data em que o pedido entra. Tire a certidão perto do dia.', 'prazo', 'Calcular'],
     [2, 'Requerimento com o objeto errado', 'Marque construção, ampliação ou regularização conforme a obra, e a modalidade certa.', 'documentos', 'Ver a lista'],
     [1, 'ART ou RRT sem a atividade certa', 'Obra nova: projeto e execução. Regularização: projeto e laudo. TRT só até 80 m².', 'documentos', 'Ver a lista'],
@@ -296,7 +296,7 @@
       ${so ? '' : seg('pavDoc', 'Pavimentos, sem contar o subsolo', [['ate2', 'Até 2'], ['mais', 'Mais de 2']], pavDoc())}
       ${so ? '' : `<fieldset><legend>Marque o que for o caso</legend>
         ${marca('pj', 'O dono é empresa', P.pj)}
-        ${marca('terceiro', 'A matrícula está no nome de outra pessoa', P.terceiro)}${marca('procuracao', 'Alguém vai assinar pelo dono', P.procuracao)}${marca('orgao', 'A obra precisa de análise dos Bombeiros, da Agevisa ou da Sedam', P.orgao)}${marca('especial', 'Área pública, preservação ambiental, faixa de domínio ou imóvel protegido', P.especial)}</fieldset>`}`);
+        ${marca('terceiro', 'A matrícula está no nome de outra pessoa', P.terceiro)}${marca('procuracao', 'Outra pessoa vai assinar pelo dono (procuração)', P.procuracao)}${marca('orgao', 'A obra precisa de análise dos Bombeiros, da Agevisa ou da Sedam', P.orgao)}${marca('especial', 'Área pública, preservação ambiental, faixa de domínio ou imóvel protegido', P.especial)}</fieldset>`}`);
   };
   const docTela = () => {
     const l = licenca(), G = gruposDocs(), L = G.flatMap(g => g.itens), n = feitos(L);
@@ -350,7 +350,6 @@
   const faltas = () => {
     const o = []; if (!exemplo()) { const r = conta(P); if (r.falta.length) o.push(['falta', 'Falta ' + r.falta.join(' e ') + '.', 'calculadora']); for (const x of r.itens) if (x.t !== 'ok' && x.t !== 'na') o.push([x.t, x.nome + ': ' + x.msg, 'calculadora']); for (const x of r.avisos) o.push(['atencao', x, 'calculadora']); } else o.push(['falta', 'A conta dos índices ainda não foi feita.', 'calculadora']);
     if (!P.ponto) o.push(['falta', 'A zona ainda não foi conferida no mapa.', 'zona']);
-    if (!P.foto) o.push(['falta', 'A foto do lote ainda não foi conferida.', 'foto']); else if (P.foto.lat == null || !P.foto.data) o.push(['ruim', 'A foto conferida não tem coordenada e data.', 'foto']);
     const L = listaDocs(), n = feitos(L); if (L.length && n < L.length) o.push(['falta', `Documentos e prancha: ${n} de ${L.length} prontos.`, 'documentos']); return o;
   };
   const resumoTexto = () => {
@@ -392,9 +391,6 @@
   $('#rDoc').addEventListener('change', e => { const k = e.target.dataset.ok; if (!k) return; P.feitos[k] = e.target.checked; salvar(); const L = listaDocs(), n = feitos(L); $('#nDocs').textContent = `${n} de ${L.length} prontos`; $('#rDoc .cheia i').style.width = n / L.length * 100 + '%'; $('#zapDoc').href = zap(docTexto()); });
   $('#rDoc').addEventListener('click', e => { if (e.target.id === 'copiaDoc') copiar(docTexto(), 'Lista copiada'); });
   $('#prazos').addEventListener('input', e => { const k = e.target.dataset.p; if (!k) return; P[k] = e.target.value; salvar(); PZ.forEach(prazoConta); });
-  $('#arqFoto').addEventListener('change', e => lerFoto(e.target.files[0])); $('#arqFoto').addEventListener('click', e => { e.target.value = ''; });
-  const solta = $('#v-foto'); solta.addEventListener('dragover', e => e.preventDefault()); solta.addEventListener('drop', e => { e.preventDefault(); lerFoto(e.dataTransfer.files[0]); });
-  $('#rFoto').addEventListener('click', e => { if (e.target.id === 'bCarimba') carimbaFoto(); });
   $('#rResumo').addEventListener('click', e => { if (e.target.id === 'copiaRes') copiar(resumoTexto(), 'Resumo copiado'); });
   let certeza = 0; $('#limpar').onclick = e => { if (!certeza) { certeza = setTimeout(() => { certeza = 0; e.target.textContent = 'Apagar tudo e começar outro'; }, 4000); e.target.textContent = 'Toque de novo para apagar'; return; } clearTimeout(certeza); certeza = 0; P = novo(); salvar(); location.hash = 'inicio'; aviso('Projeto apagado deste aparelho'); e.target.textContent = 'Apagar tudo e começar outro'; };
   for (const e of $$('.partilha')) { const u = LINK + '#' + e.dataset.link, t = e.dataset.t + ' ' + u; e.innerHTML = `<p>Ajudou? Mande para quem também protocola projeto em Cacoal.</p><a class="bot fino" href="${zap(t)}" target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" class="bot fino">Copiar o link</button>`; e.querySelector('button').onclick = () => copiar(u, 'Link copiado'); }

@@ -155,6 +155,16 @@ dd{margin:0}dd b{font:600 17.5px/1.3 var(--fc)}
 .item b{font:600 17.5px/1.3 var(--fc)}
 .item p,.item .lei{grid-column:2;font-size:15.5px;line-height:1.4}
 .item .lei{font-size:14px}
+/* Exemplos desenhados (foto do lote, assinatura digital) com marcas numeradas */
+.exemplo{margin:0;display:grid;gap:12px}
+.exemplo svg[role=img]{display:block;width:100%;height:auto;border:1.5px solid var(--tinta)}.exemplo figcaption svg{flex:none}
+.exemplo .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.exemplo .par figcaption,.exemplo>figcaption{font:600 15.5px/1.3 var(--fc);display:flex;gap:7px;align-items:center}
+.marcas{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:m}
+.marcas li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:start;font-size:16px;line-height:1.42;counter-increment:m}
+.marcas li::before{content:counter(m);width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;font:700 16px/30px var(--fc);text-align:center}
+.marcas li.obr::before{background:var(--ruim)}
+.lista-ok{margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:16px;line-height:1.45}
 .item input:checked~b{color:var(--ok)}
 .rota{display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:0;list-style:none;font:500 16px/1.25 var(--fc)}
 .rota li{display:flex;align-items:center}
@@ -299,25 +309,46 @@ footer p{max-width:86ch}
 </div></section>
 
 <section class="vista" id="v-foto" hidden><div class="faixa">
-  <div class="abre"><h1>A foto do lote serve?</h1><p>A lei pede foto da frente do lote com coordenadas geográficas e data. Escolha a foto e veja se ela traz as duas. Ela não sai do seu aparelho.</p></div>
+  <div class="abre"><h1>A foto do lote</h1><p>A lei pede foto da frente do lote com coordenadas geográficas e data. Sem a coordenada, o projeto volta: é a pendência que mais aparece.</p></div>
   <div class="duas">
     <div class="pilha">
-      <label class="bot cheio" for="arqFoto" id="solta" style="min-height:92px;font-size:20px">Escolher a foto</label>
-      <input type="file" id="arqFoto" accept="image/*,.heic,.heif,application/octet-stream" style="position:absolute;opacity:0;width:1px;height:1px">
-      <div id="rFoto" class="pilha" aria-live="polite"></div>
+      <figure class="exemplo">
+        <svg viewBox="0 0 600 380" role="img" aria-label="Exemplo de foto que serve: a frente do lote vista da rua, com a coordenada e a data escritas no canto de baixo da foto">
+          <defs><symbol id="cena" viewBox="0 0 600 380"><rect width="600" height="380" fill="#bcd9ef"/><path d="M0 150Q90 120 190 140T400 128T600 140V380H0Z" fill="#8bb174"/><path d="M0 300H600V380H0Z" fill="#7d7f82"/><path d="M0 292H600V304H0Z" fill="#c9c6bd"/><path d="M0 340H600" stroke="#f2f2f2" stroke-width="4" stroke-dasharray="34 26"/><path d="M118 292L150 170H450L482 292Z" fill="#a7c48a"/><g stroke="#6b5a45" stroke-width="5"><path d="M150 170V292M450 170V292M118 292V250M482 292V250"/></g><path d="M150 186H450" stroke="#6b5a45" stroke-width="2.5" stroke-dasharray="7 5"/><g fill="#d9d2c3" stroke="#8a8170" stroke-width="2"><path d="M30 178H110V292H30Z"/><path d="M490 166H590V292H490Z"/></g><path d="M22 180L70 140L118 180Z" fill="#b5654a"/><path d="M482 168L540 124L598 168Z" fill="#b5654a"/><circle cx="535" cy="62" r="26" fill="#fff4c2"/></symbol></defs><use href="#cena"/>
+          <rect x="14" y="244" width="352" height="122" rx="6" fill="#000" opacity=".66"/>
+          <g fill="#fff" font-family="Segoe UI,Arial,sans-serif"><text x="30" y="282" font-size="27" font-weight="700">-11,438612, -61,447215</text><text x="30" y="318" font-size="25">22/12/2026  09:41</text><text x="30" y="350" font-size="20" opacity=".85">Cacoal - RO</text></g>
+          <g fill="none" stroke="#d92a2a" stroke-width="4"><rect x="22" y="254" width="336" height="38" rx="5"/></g>
+          <g font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><circle cx="390" cy="272" r="19" fill="#d92a2a"/><text x="390" y="280" fill="#fff">2</text><circle cx="390" cy="315" r="19" fill="#2b3fd0"/><text x="390" y="323" fill="#fff">3</text><circle cx="300" cy="226" r="19" fill="#2b3fd0"/><text x="300" y="234" fill="#fff">1</text></g>
+          <path d="M371 273H360" stroke="#d92a2a" stroke-width="4"/><path d="M371 314H262" stroke="#2b3fd0" stroke-width="3"/>
+        </svg>
+        <figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Assim serve</figcaption>
+      </figure>
+      <ol class="marcas">
+        <li><span><b>Frente do lote</b>, tirada da rua, mostrando o terreno inteiro.</span></li>
+        <li class="obr"><span><b>Coordenada geográfica escrita na foto.</b> É o que mais falta. Sem ela, o projeto volta.</span></li>
+        <li><span><b>Data</b> em que a foto foi tirada.</span></li>
+      </ol>
+      <figure class="exemplo" style="max-width:300px">
+        <svg viewBox="0 0 600 380" role="img" aria-label="Exemplo de foto que volta: a mesma frente do lote, sem coordenada e sem data"><use href="#cena"/><g stroke="#d92a2a" stroke-width="16" stroke-linecap="round"><path d="M200 110L400 270M400 110L200 270"/></g></svg>
+        <figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Sem coordenada e data: volta</figcaption>
+      </figure>
     </div>
     <div class="pilha">
-      <h2>Por que a coordenada some</h2>
+      <h2>Como pôr a coordenada na foto</h2>
+      <ol class="lista-ok">
+        <li>Use um aplicativo de câmera que escreve a coordenada e a data na própria foto. Na loja do celular, procure por <b>câmera GPS</b> ou <b>timestamp</b>.</li>
+        <li>Fotografe na frente do lote, com a localização do celular ligada.</li>
+        <li>Confira se os números aparecem na foto antes de juntar ao processo.</li>
+      </ol>
+      <h2 style="padding-top:10px">Por que a coordenada some</h2>
       <dl>
-        <div><dt>Passou pelo WhatsApp</dt><dd>O envio normal apaga a coordenada. Peça a foto como documento ou por e-mail.</dd></div>
-        <div><dt>Android</dt><dd>Ao escolher pela galeria, o sistema pode esconder a localização. Na janela de escolha, toque em Procurar ou Arquivos e abra a pasta DCIM, Camera.</dd></div>
-        <div><dt>iPhone</dt><dd>Ao escolher a foto, toque em Opções e deixe Localização ligada.</dd></div>
-        <div><dt>Câmera sem permissão</dt><dd>Ligue a localização nas configurações da câmera antes de fotografar. Foto antiga não ganha coordenada depois.</dd></div>
+        <div><dt>Passou pelo WhatsApp</dt><dd>O envio normal apaga a coordenada guardada no arquivo. Com ela escrita na foto, não se perde.</dd></div>
+        <div><dt>Câmera sem permissão</dt><dd>Ligue a localização antes de fotografar. Foto antiga não ganha coordenada depois.</dd></div>
       </dl>
       <p class="lei">Lei 5.586/2025 (Código de Obras), art. 45, VIII e §1º.</p>
     </div>
   </div>
-  <div class="partilha" data-link="foto" data-t="Foto do lote sem coordenada é o que mais faz projeto voltar. Confira a sua antes de protocolar:"></div>
+  <div class="partilha" data-link="foto" data-t="Foto do lote sem coordenada é o que mais faz projeto voltar. Veja como tem que ser:"></div>
 </div></section>
 
 <section class="vista" id="v-documentos" hidden><div class="faixa">
@@ -326,7 +357,38 @@ footer p{max-width:86ch}
     <form class="pilha" id="fDoc"></form>
     <div class="pilha" id="rDoc"></div>
   </div>
-  <div class="partilha" data-link="documentos" data-t="Lista de documentos para alvará, regularização e Habite-se em Cacoal, ajustada à sua obra:"></div>
+  <div class="duas" style="margin-top:34px">
+    <div class="pilha" id="procuracao">
+      <h2>Procuração: quando outra pessoa assina pelo dono</h2>
+      <ul class="lista-ok">
+        <li>O dono assina a prancha, no campo do proprietário, e o termo de compromisso.</li>
+        <li>Se outra pessoa vai assinar no lugar dele (o profissional, a construtora, um parente), junte a <b>procuração</b>.</li>
+        <li>Ela tem que dar poder expresso para <b>assinar o projeto</b> e o termo. Leia os poderes, não só o título: autorização só para acompanhar ou protocolar o processo não serve para assinar.</li>
+        <li>Dono é empresa: assina quem é administrador no contrato social.</li>
+        <li>Peça à SEMPLAN o modelo padrão da procuração.</li>
+      </ul>
+      <p class="lei">Regra de análise da SEMPLAN.</p>
+    </div>
+    <div class="pilha" id="assinatura">
+      <h2>Assinatura digital: o selo não pode cobrir nada</h2>
+      <figure class="exemplo"><div class="par">
+        <figure class="exemplo"><svg viewBox="0 0 300 200" role="img" aria-label="Errado: o selo da assinatura digital está em cima do nome e do CPF no carimbo"><use href="#carimbo"/><g transform="translate(60 40)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Volta</figcaption></figure>
+        <figure class="exemplo"><svg viewBox="0 0 300 200" role="img" aria-label="Certo: o selo da assinatura digital está num espaço em branco, sem cobrir dados"><use href="#carimbo"/><g transform="translate(190 161) scale(.5)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Serve</figcaption></figure>
+      </div></figure>
+      <ul class="lista-ok">
+        <li>Vale a assinatura pelo gov.br ou com certificado digital.</li>
+        <li>O selo pode ficar em qualquer lugar da prancha, desde que <b>não cubra</b> nome, CPF, registro profissional, número da ART ou RRT, zona, lote, cotas ou quadro de áreas.</li>
+        <li>Nos documentos pessoais (RG, CNH), o selo também não pode ficar sobre os dados.</li>
+        <li>Na prancha assinam o autor do projeto, o responsável pela execução e o proprietário. Se o autor e o responsável são a mesma pessoa, uma assinatura basta.</li>
+        <li>Assine o arquivo pronto: se o PDF for mexido depois, a assinatura deixa de valer.</li>
+      </ul>
+      <p class="lei">Regra de análise da SEMPLAN.</p>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="carimbo" viewBox="0 0 300 200"><rect width="300" height="200" fill="#fff"/><g fill="none" stroke="#222" stroke-width="2"><rect x="8" y="8" width="284" height="184"/><path d="M8 60H292M8 104H292M8 148H292M150 104V192"/></g><g font-family="Arial,sans-serif" fill="#222"><text x="16" y="26" font-size="12">PROPRIETÁRIO</text><text x="16" y="48" font-size="17" font-weight="700">JOSÉ DA SILVA</text><text x="16" y="78" font-size="12">CPF</text><text x="16" y="97" font-size="17" font-weight="700">000.000.000-00</text><text x="16" y="122" font-size="12">ZONA · LOTE</text><text x="16" y="141" font-size="17" font-weight="700">ZH3 · 12</text><text x="158" y="122" font-size="12">ÁREA</text><text x="158" y="141" font-size="17" font-weight="700">96,00 m²</text><text x="16" y="166" font-size="12">RESP. TÉCNICO</text><text x="158" y="160" font-size="10" fill="#888">ASSINATURAS</text><text x="16" y="184" font-size="14" font-weight="700">CAU A000000-0</text></g></symbol>
+    <symbol id="selo" viewBox="0 0 180 64" width="180" height="64"><rect x="1" y="1" width="178" height="62" rx="6" fill="#e9f0fb" stroke="#1351b4" stroke-width="2"/><text x="12" y="25" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#1351b4">gov.br</text><text x="12" y="44" font-family="Arial,sans-serif" font-size="10.5" fill="#1351b4">Documento assinado</text><text x="12" y="57" font-family="Arial,sans-serif" font-size="10.5" fill="#1351b4">digitalmente</text></symbol>
+  </defs></svg>  <div class="partilha" data-link="documentos" data-t="Lista de documentos para alvará, regularização e Habite-se em Cacoal, ajustada à sua obra:"></div>
 </div></section>
 
 <section class="vista" id="v-prazo" hidden><div class="faixa">
@@ -392,7 +454,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612220950'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221049'; e.async = false; document.body.append(e);
   }
 }
 </script>

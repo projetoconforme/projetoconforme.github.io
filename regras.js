@@ -275,9 +275,9 @@
     d('art', (trt ? 'ART, RRT ou TRT' : 'ART ou RRT') + (lic.reg ? ' de projeto e de laudo' : ' de projeto e de execução'), (lic.reg ? 'Precisa das duas atividades: projeto arquitetônico e laudo.' : 'Precisa das duas atividades: projeto arquitetônico e execução.') + (trt ? ' TRT só para obra de até 80 m².' : ' Acima de 80 m², TRT não serve.'), CO('art. 45, V'));
     d('nf', 'Nota fiscal da prestação do serviço', 'Do serviço técnico contratado.', CO('art. 45, VI'));
     d('termo', 'Termo de compromisso assinado', 'Pelo proprietário e pelo responsável técnico.', CO('art. 45, VII'));
-    d('foto', 'Foto da frente do lote com coordenadas e data', 'É o que mais falta. Foto que passou pelo WhatsApp perde a coordenada.', CO('art. 45, VIII e §1º'), 'foto');
+    d('foto', 'Foto da frente do lote com coordenadas e data', 'É o que mais falta. A coordenada e a data têm que aparecer escritas na foto.', CO('art. 45, VIII e §1º'), 'foto');
     d('proj', lic.id === 'simpl' ? 'Projeto simplificado' : 'Projeto arquitetônico', 'Sem colagem nem rasura, com todas as assinaturas.', CO('art. 45, IX e §2º'));
-    if (procuracao) d('proc', 'Procuração', 'Tem que dar poder expresso para assinar o projeto, e não só o requerimento.', 'Modelo da SEMPLAN');
+    if (procuracao) d('proc', 'Procuração', 'Com poder expresso para assinar o projeto e o termo. Autorização só para acompanhar o processo não serve. Veja o quadro abaixo da lista.', 'Regra de análise da SEMPLAN');
     if (lic.reg) {
       d('laudo', 'Laudo de Habite-se no modelo da SEMPLAN', 'Na regularização, alvará e Habite-se são pedidos juntos.', CO('arts. 36, parágrafo único, e 95'));
       d('decl', 'Declaração conjunta e relatório fotográfico', 'Acompanham o laudo.', CO('art. 95, §§1º e 2º'));
@@ -292,7 +292,7 @@
     p('passeio', 'Calçada desenhada, com as faixas cotadas', 'Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72'), 'erros');
     p('esgoto', 'Rede de esgoto ou fossa e sumidouro indicados', '', CO('art. 46, VIII'));
     p('vaga', 'Vaga desenhada, quando exigida', 'Casa acima de 100 m² precisa de 1.', CO('art. 65 e Anexo I'), 'calculadora');
-    p('assina', 'Assinaturas que não cobrem nada', 'O selo do gov.br não pode ficar sobre nome, CPF, cotas ou quadro de áreas.', 'Regra de análise');
+    p('assina', 'Assinaturas que não cobrem nada', 'O selo do gov.br não pode ficar sobre nome, CPF, cotas ou quadro de áreas. Veja o exemplo abaixo da lista.', 'Regra de análise da SEMPLAN');
     return [{ g: 'Documentos', itens: D }, { g: 'Na prancha', itens: P }];
   };
 
