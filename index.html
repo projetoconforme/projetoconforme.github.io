@@ -48,6 +48,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* Celular: nome e logotipo numa linha (com o botão de tema), o menu inteiro na linha de baixo. */
 @media(max-width:700px){.topo{flex-wrap:wrap}.marca{flex:1 1 auto;min-height:50px;border-right:0}.tema{min-height:50px}.topo nav{order:3;flex:1 0 100%;border-top:1.5px solid var(--tinta)}.topo nav a{flex:1 0 auto;justify-content:center;min-height:44px;padding:0 6px;font-size:14.5px}}
 @media(max-width:380px){.topo nav a{padding:0 4.5px;font-size:13.8px}}
+.so-cel{display:none}@media(max-width:700px){.so-pc{display:none}.so-cel{display:inline}}
 
 /* prancha da primeira tela */
 .prancha{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(330px,1fr);border-bottom:1.5px solid var(--tinta)}
@@ -78,6 +79,7 @@ h1.chave em{font-style:normal;font-weight:800;color:var(--azul);background:linea
 .campos span{font-size:14.5px;line-height:1.3;color:var(--cinza)}
 .campos svg{position:absolute;right:12px;top:12px;width:24px;height:24px;fill:none;stroke:var(--azul);stroke-width:1.6}
 .campos em{font:600 17px/1.2 var(--fc);color:var(--azul)}
+.campos a:last-child:nth-child(odd){grid-column:span 2}
 @media(max-width:860px){.prancha{grid-template-columns:minmax(0,1fr)}.planta{order:2;border-block:1.5px solid var(--tinta)}.quadro{display:contents}.titulo{order:1}.campos{order:3;border-top:0}.chamada{font-size:14px;min-height:32px;padding:3px 7px}}
 
 /* blocos comuns */
@@ -230,7 +232,7 @@ footer p{max-width:86ch}
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Projeto Conforme, início"><svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="9"/><g class="traco"><rect x="9" y="7.5" width="22" height="25" rx="1.2" stroke-width="2.3"/><path d="M9 26.5h22" stroke-width="1.7" stroke-dasharray="2.4 2.1"/><path d="M14 15.8l4.2 4.2 7.6-8.3" stroke-width="3.2"/></g></svg><span>Projeto <b>Conforme</b></span></a>
   <nav aria-label="Ferramentas">
-    <a href="#zona">Zona</a><a href="#calculadora">Índices</a><a href="#foto">Foto</a><a href="#documentos">Documentos</a><a href="#prazo">Prazos</a><a href="#erros">O que mais volta</a>
+    <a href="#zona">Zona</a><a href="#calculadora">Índices</a><a href="#foto">Foto</a><a href="#documentos">Documentos</a><a href="#calcada">Calçada</a><a href="#prazo">Prazos</a><a href="#erros"><span class="so-pc">O que mais volta</span><span class="so-cel">Mais volta</span></a>
   </nav>
   <button type="button" class="tema" id="bTema" aria-label="Mudar para o tema escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="iTema" d=""/></svg></button>
 </header>
@@ -518,7 +520,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221122'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221127'; e.async = false; document.body.append(e);
   }
 }
 </script>

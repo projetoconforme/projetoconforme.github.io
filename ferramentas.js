@@ -54,7 +54,7 @@
   const ICONES = {
     zona: 'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13', calculadora: 'M4 21V8h9v13M1 21h22M18 8v13M15.500 8h5M8 12v5',
     foto: 'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7', documentos: 'M5 3h10l4 4v14H5zM15 3v4h4M8 12l2 2 4-4M8 17h7',
-    prazo: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3h3', erros: 'M8 5L3 10l5 5M3 10h12a5 5 0 010 10h-4'
+    prazo: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v3h3', calcada: 'M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7', erros: 'M8 5L3 10l5 5M3 10h12a5 5 0 010 10h-4'
   };
   const campos = () => {
     const r = exemplo() ? null : conta(P), L = listaDocs(), f = feitos(L);
@@ -63,6 +63,7 @@
       ['calculadora', 'Índices, recuos e vagas', 'A conta pronta para o carimbo', r && r.CA != null ? R.pct(r.TO) + ' e ' + R.fmt(r.CA) : ''],
       ['foto', 'Foto do lote', 'Veja como tem que ser', ''],
       ['documentos', 'Documentos', 'A lista certa para a sua obra', f ? f + ' de ' + L.length + ' prontos' : ''],
+      ['calcada', 'Calçada', 'Como desenhar no projeto', ''],
       ['prazo', 'Prazos', 'Comunique-se, alvará e certidões', P.dCs ? 'Até ' + R.data(R.mais(R.dia(P.dCs), 30)) : ''],
       ['erros', 'O que mais volta', 'Confira antes de enviar', '']
     ];
@@ -72,7 +73,7 @@
   // ---------- o que mais volta ----------
   const AVISOS = 25;
   const ERROS = [
-    [5, 'Foto sem coordenada ou sem data', 'Fotografe a frente do lote com a localização ligada e confira a foto antes de anexar.', 'foto', 'Conferir a foto'],
+    [5, 'Foto sem coordenada ou sem data', 'Fotografe a frente do lote com um aplicativo que escreve a coordenada e a data na própria foto.', 'foto', 'Ver o exemplo'],
     [5, 'Quadro de áreas ou índice que não fecha', 'Uma linha para cada construção, com o mesmo número das cotas. O coeficiente vai com duas casas, sem arredondar.', 'calculadora', 'Fazer a conta'],
     [4, 'Zona errada no carimbo', 'Confira pela coordenada do lote. A zona do vizinho pode ser outra, e a rua pode ser de corredor.', 'zona', 'Ver a zona'],
     [3, 'Área permeável abaixo do mínimo', 'Some só o que fica sem piso impermeável. O mínimo é de 10% ou 15%, conforme a zona e o uso.', 'calculadora', 'Fazer a conta'],
