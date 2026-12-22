@@ -289,7 +289,7 @@
     p('indices', 'Ocupação, coeficiente e permeabilidade conferidos', 'O coeficiente vai com duas casas, sem arredondar.', 'Lei 5.313/2024, arts. 31 a 40', 'calculadora');
     p('quadro', 'Quadro de áreas com cada construção em uma linha', 'Existente, a construir e a regularizar, separadas. O número tem que bater com as cotas.', CO('art. 62'));
     p('recuo', 'Recuos cotados até a projeção da cobertura', 'Varanda coberta também conta.', CO('arts. 46, I, e 54'));
-    p('passeio', 'Calçada desenhada, com as faixas cotadas', 'Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72'), 'calcada');
+    p('passeio', 'Calçada desenhada, com as faixas cotadas e o piso tátil', 'Faixa livre de 1,50 m com piso tátil direcional contínuo e faixa de serviço de 0,75 m. Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72'), 'calcada');
     p('esgoto', 'Rede de esgoto ou fossa e sumidouro indicados', '', CO('art. 46, VIII'));
     p('vaga', 'Vaga desenhada, quando exigida', 'Casa acima de 100 m² precisa de 1.', CO('art. 65 e Anexo I'), 'calculadora');
     p('assina', 'Assinaturas que não cobrem nada', 'O selo do gov.br não pode ficar sobre nome, CPF, cotas ou quadro de áreas. Veja o exemplo abaixo da lista.', 'Regra de análise da SEMPLAN');

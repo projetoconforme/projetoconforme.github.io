@@ -86,7 +86,7 @@
     [2, 'Requerimento com o objeto errado', 'Marque construção, ampliação ou regularização conforme a obra, e a modalidade certa.', 'documentos', 'Ver a lista'],
     [1, 'ART ou RRT sem a atividade certa', 'Obra nova: projeto e execução. Regularização: projeto e laudo. TRT só até 80 m².', 'documentos', 'Ver a lista'],
     [1, 'Vaga exigida e não desenhada', 'Casa acima de 100 m² precisa de 1 vaga na planta.', 'calculadora', 'Ver as vagas'],
-    [1, 'Calçada que não aparece na planta', 'Desenhe e cote as faixas: 1,50 m livre junto ao lote e 0,75 m de serviço junto ao meio-fio.', 'calcada', 'Ver como desenhar'],
+    [1, 'Calçada que não aparece na planta', 'Desenhe e cote as faixas: 1,50 m livre junto ao lote, com piso tátil direcional, e 0,75 m de serviço junto ao meio-fio.', 'calcada', 'Ver como desenhar'],
     [1, 'Desenho sem identificação clara', 'Dê nome ao que está desenhado: ruas, norte e cada construção.', '', '']
   ];
   const errosHtml = L => L.map(([n, t, c, v, b]) => `<div class="erro"><h3>${h(t)}</h3><span class="q">${n} de ${AVISOS}</span><div class="barra" aria-hidden="true"><i style="width:${n / AVISOS * 100}%"></i></div><p>${h(c)}</p>${v ? `<a class="bot fino" href="#${v}">${h(b)}</a>` : ''}</div>`).join('');
@@ -124,7 +124,7 @@
   // ---------- mapa (desenhado aqui: polígonos da lei + ruas do OpenStreetMap) ----------
   const Mapa = (() => {
     const cv = $('#mapa'), g = cv.getContext('2d'), KX = Math.cos(11.44 * Math.PI / 180), X = lon => (lon + 61.45) * 1e5 * KX, Y = lat => -(lat + 11.44) * 1e5;
-    const V = { x: X(-61.4447), y: Y(-11.4519), s: 0 }; let zonas = null, rot = [], ruas = [], quadras = [], cor = null, pedido = 0, ativo = false, via = '';
+    const V = { x: X(-61.4447), y: Y(-11.4519), s: 0 }; let zonas = null, rot = [], ruas = [], quadras = [], bairros = [], cor = null, pedido = 0, ativo = false, via = '';
     const ancora = p => {                                               // lugar de dentro do polígono com mais folga para a sigla
       const a = p.o.map(q => [X(q[0]), Y(q[1])]), ys = a.map(q => q[1]), y0 = Math.min(...ys), y1 = Math.max(...ys); let m = null;
       for (const f of [.5, .4, .6, .3, .7]) {
@@ -142,10 +142,15 @@
         return { c, d };
       });
       rot.sort((a, b) => b.w - a.w);
-      if (window.QUADRAS) for (const [se, qu, , an] of window.QUADRAS.q) {   // quadras do KML de 2027: contorno, número e setor
+      if (window.QUADRAS) for (const [se, qu, ba, an] of window.QUADRAS.q) {   // quadras do KML de 2027: contorno, número e setor
         const d = new Path2D(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, sx = 0, sy = 0;
         an.forEach((q, i) => { const x = X(q[0]), y = Y(q[1]); i ? d.lineTo(x, y) : d.moveTo(x, y); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); if (i < an.length - 1) { sx += x; sy += y; } }); d.closePath();
-        quadras.push({ se, qu, d, x0, x1, y0, y1, x: sx / (an.length - 1), y: sy / (an.length - 1) });
+        quadras.push({ se, qu, ba, d, x0, x1, y0, y1, x: sx / (an.length - 1), y: sy / (an.length - 1) });
+      }
+      if (window.QUADRAS) {   // nome do bairro: na quadra mais perto do centro das quadras dele
+        const gr = {}; for (const q of quadras) (gr[q.ba] = gr[q.ba] || []).push(q);
+        for (const [b, qs] of Object.entries(gr)) { const cx = qs.reduce((a, q) => a + q.x, 0) / qs.length, cy = qs.reduce((a, q) => a + q.y, 0) / qs.length; let m = qs[0]; for (const q of qs) if (Math.hypot(q.x - cx, q.y - cy) < Math.hypot(m.x - cx, m.y - cy)) m = q; const n = window.QUADRAS.bairros[b]; if (n) bairros.push({ n, x: m.x, y: m.y, k: qs.length }); }
+        bairros.sort((a, b) => b.k - a.k);
       }
       for (const t of (window.RUAS ? window.RUAS.vias : '').split(';')) {
         const v = t.split(',').map(Number); if (v.length < 6) continue;
@@ -185,6 +190,8 @@
       g.textAlign = 'center'; g.textBaseline = 'middle'; tela();
       g.font = '700 14px ' + cor.f; const siglas = [];
       for (const q of rot) { const x = tx(q.x), y = ty(q.y); if (x < -20 || x > w + 20 || y < -10 || y > H + 10) continue; const a = g.measureText(q.c).width; if (q.w * s < a + 12 || q.alt * s < 20 || x < a / 2 + 4 || x > w - a / 2 - 4 || y < 12 || y > H - 12) continue; if (cabe(x, y, a + 12, 20)) siglas.push([q.c, x, y]); }
+      const nb = [];   // nomes dos bairros, em caixa alta e mais claros que as siglas
+      if (s > .1) { g.font = '600 11px ' + cor.f; for (const b of bairros) { const x = tx(b.x), y = ty(b.y); const a = g.measureText(b.n).width * 1.12; if (x < a / 2 + 4 || x > w - a / 2 - 4 || y < 10 || y > H - 10) continue; if (cabe(x, y + (s > .3 ? 18 : 0), a + 10, 16)) nb.push([b.n, x, y + (s > .3 ? 18 : 0)]); } }
       const nq = [];   // número da quadra (e o setor, de perto) no meio do contorno
       if (s > .3) for (const q of qv) { const x = tx(q.x), y = ty(q.y), lw = (q.x1 - q.x0) * s, lh = (q.y1 - q.y0) * s; if (x < 8 || x > w - 8 || y < 8 || y > H - 8 || lw < 26 || lh < 18) continue; const se = s > .75 && lh > 40; if (cabe(x, y, 30, se ? 30 : 16)) nq.push([q, x, y, se]); }
       if (s > .3) {
@@ -197,6 +204,7 @@
         }
       }
       for (const [q, x, y, se] of nq) { const sel = qp && q.se === qp.setor && q.qu === qp.quadra; g.font = '700 13px ' + cor.f; g.lineWidth = 3; g.strokeStyle = cor.folha; g.strokeText(q.qu, x, se ? y - 7 : y); g.fillStyle = sel ? cor.azul : cor.cinza; g.fillText(q.qu, x, se ? y - 7 : y); if (se) { g.font = '500 11px ' + cor.f; g.strokeText('setor ' + q.se, x, y + 8); g.fillText('setor ' + q.se, x, y + 8); } }
+      g.font = '600 11px ' + cor.f; if ('letterSpacing' in g) g.letterSpacing = '1px'; for (const [b, x, y] of nb) { g.lineWidth = 3; g.strokeStyle = cor.folha; g.strokeText(b, x, y); g.globalAlpha = .85; g.fillStyle = cor.verde; g.fillText(b, x, y); g.globalAlpha = 1; } if ('letterSpacing' in g) g.letterSpacing = '0px';
       g.font = '700 14px ' + cor.f; for (const [c, x, y] of siglas) { g.lineWidth = 4; g.strokeStyle = cor.folha; g.strokeText(c, x, y); g.fillStyle = c === P.zona ? cor.azul : cor.tinta; g.fillText(c, x, y); }
       if (P.ponto) { const x = tx(X(P.ponto.lon)), y = ty(Y(P.ponto.lat)); g.strokeStyle = cor.folha; g.lineWidth = 6; const mira = () => { g.beginPath(); g.arc(x, y, 9, 0, 7); g.moveTo(x - 20, y); g.lineTo(x - 9, y); g.moveTo(x + 9, y); g.lineTo(x + 20, y); g.moveTo(x, y - 20); g.lineTo(x, y - 9); g.moveTo(x, y + 9); g.lineTo(x, y + 20); g.stroke(); }; mira(); g.strokeStyle = cor.azul; g.lineWidth = 3; mira(); g.fillStyle = cor.azul; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }
     };
