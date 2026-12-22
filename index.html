@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Archivo:wdth,wght@112,500;112,800&display=swap">
 <script>try{const t=localStorage.getItem('pc-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light;--papel:#fff;--folha:#fff;--tinta:#14171c;--cinza:#59616c;--fio:#d3d8de;--rua:#eceef1;--via:#dde1e6;--azul:#2b3fd0;--azul-f:#eceffe;--sobre:#fff;--verde:#2f7d4c;--ok:#1d7443;--atencao:#865400;--ruim:#b3261e;--sombra:rgba(20,23,28,.16);--f:Barlow,Bahnschrift,"Segoe UI",system-ui,sans-serif;--fc:"Barlow Semi Condensed",Bahnschrift,"Arial Narrow",sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--papel:#212830;--folha:#29323c;--tinta:#eef2f6;--cinza:#b0bac6;--fio:#435060;--rua:#1a2027;--via:#3a4654;--azul:#a3b4ff;--azul-f:#2e3a5c;--sobre:#161b22;--verde:#79cf98;--ok:#7fd6a0;--atencao:#f3c65c;--ruim:#ff9d92;--sombra:rgba(0,0,0,.42)}}
-:root[data-theme=dark]{color-scheme:dark;--papel:#212830;--folha:#29323c;--tinta:#eef2f6;--cinza:#b0bac6;--fio:#435060;--rua:#1a2027;--via:#3a4654;--azul:#a3b4ff;--azul-f:#2e3a5c;--sobre:#161b22;--verde:#79cf98;--ok:#7fd6a0;--atencao:#f3c65c;--ruim:#ff9d92;--sombra:rgba(0,0,0,.42)}
+:root{color-scheme:light;--papel:#fff;--folha:#fff;--tinta:#14171c;--cinza:#59616c;--fio:#d3d8de;--rua:#eceef1;--via:#dde1e6;--azul:#2b3fd0;--azul-f:#eceffe;--sobre:#fff;--verde:#2f7d4c;--ok:#1d7443;--amar:#fff4c7;--amar-b:#d9ac26;--atencao:#865400;--ruim:#b3261e;--sombra:rgba(20,23,28,.16);--f:Barlow,Bahnschrift,"Segoe UI",system-ui,sans-serif;--fc:"Barlow Semi Condensed",Bahnschrift,"Arial Narrow",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--papel:#212830;--folha:#29323c;--tinta:#eef2f6;--cinza:#b0bac6;--fio:#435060;--rua:#1a2027;--via:#3a4654;--azul:#a3b4ff;--azul-f:#2e3a5c;--sobre:#161b22;--verde:#79cf98;--ok:#7fd6a0;--amar:#4a4021;--amar-b:#d8b24a;--atencao:#f3c65c;--ruim:#ff9d92;--sombra:rgba(0,0,0,.42)}}
+:root[data-theme=dark]{color-scheme:dark;--papel:#212830;--folha:#29323c;--tinta:#eef2f6;--cinza:#b0bac6;--fio:#435060;--rua:#1a2027;--via:#3a4654;--azul:#a3b4ff;--azul-f:#2e3a5c;--sobre:#161b22;--verde:#79cf98;--ok:#7fd6a0;--amar:#4a4021;--amar-b:#d8b24a;--atencao:#f3c65c;--ruim:#ff9d92;--sombra:rgba(0,0,0,.42)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-padding-top:64px}
@@ -151,7 +151,7 @@ legend{padding:0 0 6px;font:500 15.5px/1.25 var(--f)}
 .ok{color:var(--ok)}.atencao{color:var(--atencao)}.ruim{color:var(--ruim)}.na,.falta{color:var(--cinza)}
 .nota{display:flex;gap:10px;padding:12px 14px;border:1.5px solid currentColor;border-radius:3px;font-size:15.5px;line-height:1.42}
 .nota svg{flex:none;width:21px;height:21px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.4}
-.nota span{color:var(--tinta)}.nota.marque{color:var(--azul);background:var(--azul-f)}.nota.marque span{color:inherit;font-weight:600}
+.nota span{color:var(--tinta)}.nota.marque{color:var(--tinta);background:var(--amar);border-color:var(--amar-b)}.nota.marque span{font-weight:600}
 .lei{font-size:14px;color:var(--cinza)}
 .divide{border:0;border-top:1.5px solid var(--tinta);margin:0}
 .partilha{margin-top:34px;padding-top:16px;border-top:1.5px solid var(--tinta);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -251,6 +251,8 @@ footer p{max-width:86ch}
 @media(max-width:600px){table{font-size:14px}th{font-size:14px}th,td{padding-right:7px}}
 /* PC (a partir de 1131 px): a tela é larga e baixa, então o conteúdo se espalha para os lados e rola menos. Celular e tablet não passam por aqui. */
 @media(min-width:1131px){
+  /* frase do início: acompanha a largura da tela */
+  h1.chave{font-size:min(104px,max(3.75vw,min(4.7vw,72px)))}
   .faixa{width:min(1800px,100%);padding-inline:clamp(24px,2.4vw,48px)}
   .vista>.faixa{padding-block:clamp(16px,1.7vw,28px) 40px}
   .vista>.faixa>.abre:first-child{margin-bottom:clamp(12px,1.2vw,20px)}
@@ -649,7 +651,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221935'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612221941'; e.async = false; document.body.append(e);
   }
 }
 </script>
