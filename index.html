@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Projeto Conforme</title>
+<meta name="claude:search" content="Ferramentas para conferir projetos de construção em Cacoal, Rondônia, antes de protocolar. A pessoa acha a zona do lote no mapa, calcula ocupação, coeficiente, permeabilidade, recuos e vagas, confere se a foto tem coordenada, monta a lista de documentos do alvará ou do Habite-se e calcula prazos. Visual de prancha de arquitetura, com planta cotada e carimbo. Também conhecido como calculadora de índices urbanísticos, consulta de zoneamento e checklist de alvará.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Archivo:wdth,wght@112,500;112,800&display=swap">
+<script>try{const t=localStorage.getItem('pc-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light;--papel:#fff;--folha:#fff;--tinta:#14171c;--cinza:#59616c;--fio:#d3d8de;--rua:#eceef1;--via:#dde1e6;--azul:#2b3fd0;--azul-f:#eceffe;--sobre:#fff;--verde:#2f7d4c;--ok:#1d7443;--atencao:#865400;--ruim:#b3261e;--sombra:rgba(20,23,28,.16);--f:Barlow,Bahnschrift,"Segoe UI",system-ui,sans-serif;--fc:"Barlow Semi Condensed",Bahnschrift,"Arial Narrow",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--papel:#212830;--folha:#29323c;--tinta:#eef2f6;--cinza:#b0bac6;--fio:#435060;--rua:#1a2027;--via:#3a4654;--azul:#a3b4ff;--azul-f:#2e3a5c;--sobre:#161b22;--verde:#79cf98;--ok:#7fd6a0;--atencao:#f3c65c;--ruim:#ff9d92;--sombra:rgba(0,0,0,.42)}}
+:root[data-theme=dark]{color-scheme:dark;--papel:#212830;--folha:#29323c;--tinta:#eef2f6;--cinza:#b0bac6;--fio:#435060;--rua:#1a2027;--via:#3a4654;--azul:#a3b4ff;--azul-f:#2e3a5c;--sobre:#161b22;--verde:#79cf98;--ok:#7fd6a0;--atencao:#f3c65c;--ruim:#ff9d92;--sombra:rgba(0,0,0,.42)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16.5px/1.5 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:var(--fc);line-height:1.08;margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.6vw,29px)}
+h3{font-size:19px}
+p{margin:0;max-width:68ch}
+a{color:var(--azul);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+[hidden]{display:none!important}
+.faixa{width:min(1240px,100%);margin-inline:auto;padding-inline:max(16px,3vw)}
+.peq{font-size:14px;color:var(--cinza)}
+.quadra{margin:0;padding:8px 12px;border-left:3px solid var(--azul);background:color-mix(in srgb,var(--azul) 7%,transparent)}
+.n{font-family:var(--fc);font-variant-numeric:tabular-nums}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1.5px solid var(--tinta);display:flex;align-items:stretch}
+.marca{flex:none;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;font:500 19px/1 Archivo,var(--fc);font-stretch:112%;letter-spacing:-.015em;color:var(--tinta);text-decoration:none;border-right:1.5px solid var(--tinta)}
+.marca b{font-weight:800}
+.marca .selo{width:34px;height:34px;flex:none}
+.selo .fundo{fill:var(--azul)}
+.selo .traco{fill:none;stroke:var(--sobre);stroke-linecap:round;stroke-linejoin:round}
+.tema{flex:none;margin-left:auto;width:52px;min-height:52px;display:grid;place-items:center;background:none;border:0;border-left:1.5px solid var(--tinta);color:var(--tinta);cursor:pointer}
+.tema:hover{color:var(--azul)}
+.tema svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:480px){.marca{font-size:17px;gap:8px;padding:0 12px 0 10px}.marca .selo{width:30px;height:30px}}
+.topo nav{display:flex;overflow-x:auto;scrollbar-width:none}
+.topo nav::-webkit-scrollbar{display:none}
+.topo nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 13px;font:500 16.5px/1 var(--fc);color:var(--tinta);text-decoration:none}
+.topo nav a:hover{color:var(--azul)}
+.topo nav a[aria-current]{box-shadow:inset 0 -4px var(--azul);font-weight:600}
+/* Celular: nome e logotipo numa linha (com o botão de tema), o menu inteiro na linha de baixo. */
+@media(max-width:700px){.topo{flex-wrap:wrap}.marca{flex:1 1 auto;min-height:50px;border-right:0}.tema{min-height:50px}.topo nav{order:3;flex:1 0 100%;border-top:1.5px solid var(--tinta)}.topo nav a{flex:1 0 auto;justify-content:center;min-height:44px;padding:0 6px;font-size:14.5px}}
+@media(max-width:380px){.topo nav a{padding:0 4.5px;font-size:13.8px}}
+
+/* prancha da primeira tela */
+.prancha{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(330px,1fr);border-bottom:1.5px solid var(--tinta)}
+.planta{position:relative;overflow:hidden;background:var(--folha)}
+.planta svg{display:block;width:100%;height:100%;min-height:100%}
+.planta text{font-family:var(--fc);font-weight:500;font-size:calc(var(--k,1)*15px);fill:var(--tinta)}
+.planta .claro text{paint-order:stroke;stroke:var(--folha);stroke-width:calc(var(--k,1)*9px);stroke-linejoin:round;font-weight:600}
+.chamada{position:absolute;display:flex;align-items:center;min-height:36px;padding:4px 10px;background:var(--papel);border:1.5px solid var(--tinta);font:600 15px/1.12 var(--fc);color:var(--tinta);text-decoration:none}
+.chamada::after{content:"";position:absolute;inset:-6px}
+.chamada:hover{background:var(--azul);border-color:var(--azul);color:var(--sobre)}
+.quadro{border-left:1.5px solid var(--tinta);display:flex;flex-direction:column}
+.titulo{padding:clamp(18px,2.6vw,34px) clamp(16px,2.4vw,30px);display:grid;gap:12px;align-content:center;flex:1}
+.titulo p{font-size:17px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--tinta);border-top:1.5px solid var(--tinta)}
+.campos a{position:relative;background:var(--papel);color:var(--tinta);text-decoration:none;padding:12px 14px 13px;min-height:92px;display:grid;align-content:start;gap:3px}
+.campos a:hover{background:var(--azul-f)}
+.campos b{font:600 20px/1.1 var(--fc);padding-right:30px}
+.campos span{font-size:14.5px;line-height:1.3;color:var(--cinza)}
+.campos svg{position:absolute;right:12px;top:12px;width:24px;height:24px;fill:none;stroke:var(--azul);stroke-width:1.6}
+.campos em{font:600 17px/1.2 var(--fc);color:var(--azul)}
+@media(max-width:860px){.prancha{grid-template-columns:minmax(0,1fr)}.planta{order:2;border-block:1.5px solid var(--tinta)}.quadro{display:contents}.titulo{order:1}.campos{order:3;border-top:0}.chamada{font-size:14px;min-height:32px;padding:3px 7px}}
+
+/* blocos comuns */
+.vista>.faixa{padding-block:clamp(22px,3.4vw,44px) 40px}
+.abre{display:grid;gap:8px;margin-bottom:22px}
+.duas{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.pilha{display:grid;gap:16px;align-content:start}
+@media(max-width:860px){.duas{grid-template-columns:minmax(0,1fr)}}@media(min-width:861px){#fDoc{position:sticky;top:76px}}
+.bot{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border:1.5px solid var(--tinta);background:var(--papel);color:var(--tinta);font:600 17px/1.15 var(--fc);text-decoration:none;cursor:pointer;border-radius:3px}
+.bot:hover{background:var(--azul-f)}
+.bot.cheio{background:var(--azul);border-color:var(--azul);color:var(--sobre)}
+.bot.cheio:hover{filter:brightness(1.1)}
+.bot.fino{min-height:44px;padding:6px 13px;font-size:16px}
+.bot:disabled{opacity:.5;cursor:default}
+.linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.cp{display:grid;align-content:start;gap:5px;font:500 15.5px/1.25 var(--f)}
+label.cp small,.dica{font-size:14px;color:var(--cinza);line-height:1.35}
+input[type=text],input[type=date],input[type=search],select,textarea{width:100%;min-height:48px;padding:9px 12px;background:var(--papel);border:1.5px solid var(--cinza);border-radius:3px;font:500 17.5px/1.2 var(--f)}
+input.num{font:600 20px/1.2 var(--fc);font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{border-color:var(--azul)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:7px}
+legend{padding:0 0 6px;font:500 15.5px/1.25 var(--f)}
+.seg{display:flex;flex-wrap:wrap;gap:0}
+.seg label{position:relative;flex:1 1 auto;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 14px;border:1.5px solid var(--cinza);margin:0 -1.5px -1.5px 0;font:500 16.5px/1.15 var(--fc)}
+.seg input:checked+span{background:var(--azul);border-color:var(--azul);color:var(--sobre);font-weight:600;position:relative;z-index:1}
+.seg input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px;z-index:2}
+.marcar{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:9px 0;min-height:44px;font-size:16.5px;line-height:1.35}
+.marcar input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--azul)}
+.sinal{display:inline-flex;align-items:center;gap:6px;font:600 16px/1.2 var(--fc);white-space:nowrap}
+.sinal svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6}
+.ok{color:var(--ok)}.atencao{color:var(--atencao)}.ruim{color:var(--ruim)}.na,.falta{color:var(--cinza)}
+.nota{display:flex;gap:10px;padding:12px 14px;border:1.5px solid currentColor;border-radius:3px;font-size:15.5px;line-height:1.42}
+.nota svg{flex:none;width:21px;height:21px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.4}
+.nota span{color:var(--tinta)}
+.lei{font-size:14px;color:var(--cinza)}
+.divide{border:0;border-top:1.5px solid var(--tinta);margin:0}
+.partilha{margin-top:34px;padding-top:16px;border-top:1.5px solid var(--tinta);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.partilha p{flex:1 1 220px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{font:600 15px/1.2 var(--fc);text-align:left;color:var(--cinza)}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--fio);vertical-align:top}
+td.n,th.n{text-align:right}td.n+td:not(.n),th.n+th:not(.n){padding-left:16px}
+.scroll{overflow-x:auto}
+
+/* zona */
+.mapa{position:relative;border:1.5px solid var(--tinta);background:var(--folha)}
+.mapa canvas{display:block;width:100%;height:clamp(320px,62vh,600px);touch-action:none;cursor:crosshair}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.zoom button{width:46px;height:46px;border:1.5px solid var(--tinta);background:var(--papel);font:600 25px/1 var(--fc);cursor:pointer;border-radius:3px}
+.fonte{position:absolute;left:0;bottom:0;background:var(--papel);padding:3px 8px;font-size:13px}
+.junto{display:flex;gap:8px}.junto input{flex:1}
+.achadas{display:grid;gap:0;border-top:1px solid var(--fio)}
+.achadas button{text-align:left;background:none;border:0;border-bottom:1px solid var(--fio);padding:11px 2px;min-height:46px;cursor:pointer;font:500 17px/1.25 var(--f)}
+.achadas button:hover{color:var(--azul)}
+.sigla{font:700 clamp(52px,9vw,84px)/.9 var(--fc);color:var(--azul);letter-spacing:-.02em}
+.zonaR{display:grid;gap:14px}
+
+/* calculadora */
+.edif{border:1.5px solid var(--tinta);padding:12px 14px 14px;display:grid;gap:12px;border-radius:3px}
+.edif header{display:flex;gap:10px;align-items:center}
+.edif header input{border-width:0 0 1.5px;border-radius:0;padding-inline:0;font:600 18px/1.2 var(--fc)}
+.medida{display:grid;gap:7px;padding:15px 0;border-bottom:1px solid var(--fio)}
+.medida:first-child{padding-top:0}
+.medida header{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between}
+.medida header b{font:600 18px/1.2 var(--fc)}
+.medida .v{font:700 31px/1 var(--fc);font-variant-numeric:tabular-nums}
+.regua{position:relative;height:17px;border:1.5px solid var(--tinta);background:var(--papel)}
+.regua i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(135deg,var(--azul) 0 2px,transparent 2px 6px),var(--azul-f);border-right:2px solid var(--azul)}
+.regua.pl i{background:repeating-linear-gradient(135deg,var(--verde) 0 2px,transparent 2px 6px);border-color:var(--verde)}
+.regua.mau i{background:repeating-linear-gradient(135deg,var(--ruim) 0 2px,transparent 2px 6px);border-color:var(--ruim)}
+.regua u{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2.5px solid var(--tinta)}
+.lotinho svg{display:block;width:100%;height:auto;border:2px solid var(--tinta)}
+dl{margin:0;display:grid;gap:0}
+dl>div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--fio)}
+dt{font:600 16.5px/1.3 var(--fc)}
+dd{margin:0}dd b{font:600 17.5px/1.3 var(--fc)}
+.carimbo-doc{border:2px solid var(--azul);color:var(--azul);border-radius:3px;font:500 16px/1.45 var(--fc);white-space:pre-wrap;padding:12px 14px;margin:0;overflow-wrap:anywhere}
+
+/* documentos */
+.item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px 13px;padding:13px 0;border-bottom:1px solid var(--fio);cursor:pointer}
+.item input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--azul)}
+.item b{font:600 17.5px/1.3 var(--fc)}
+.item p,.item .lei{grid-column:2;font-size:15.5px;line-height:1.4}
+.item .lei{font-size:14px}
+.item input:checked~b{color:var(--ok)}
+.rota{display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:0;list-style:none;font:500 16px/1.25 var(--fc)}
+.rota li{display:flex;align-items:center}
+.rota li:not(:last-child)::after{content:"";width:26px;margin:0 9px;border-top:2px solid var(--azul)}
+.cheia{height:12px;border:1.5px solid var(--tinta)}.cheia i{display:block;height:100%;background:var(--ok)}
+
+/* prazos */
+.prazo{border-top:1.5px solid var(--tinta);padding-block:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px clamp(18px,3vw,44px)}
+@media(max-width:700px){.prazo{grid-template-columns:minmax(0,1fr)}}
+.grande{font:700 clamp(29px,4.4vw,42px)/1.05 var(--fc)}
+
+/* erros */
+.erro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:15px 0;border-bottom:1px solid var(--fio);align-items:start}
+.erro h3{grid-column:1}
+.erro .barra{grid-column:1/-1;height:15px;position:relative;border:1.5px solid var(--cinza);background:repeating-linear-gradient(90deg,transparent 0 calc(4% - 1px),var(--fio) calc(4% - 1px) 4%)}
+.erro .barra i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(135deg,var(--azul) 0 2px,transparent 2px 6px),var(--azul-f);border-right:2px solid var(--azul)}
+.erro p{grid-column:1;font-size:16px}
+.erro .q{font:600 17px/1.2 var(--fc);text-align:right}
+.erro .bot{grid-column:2;grid-row:3;align-self:center}
+@media(max-width:560px){.erro .bot{grid-column:1;grid-row:auto;justify-self:start}}
+
+/* barra que se preenche */
+.barrac{position:sticky;bottom:0;z-index:15;background:var(--papel);border-top:1.5px solid var(--tinta);color:var(--tinta);display:flex;text-decoration:none}
+.barrac div{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}
+.barrac div::-webkit-scrollbar{display:none}
+.barrac span{flex:1 0 auto;padding:7px 14px 8px;border-right:1px solid var(--fio);font-size:13px;line-height:1.25;color:var(--cinza);display:grid}
+.barrac span b{font:600 17px/1.15 var(--fc);color:var(--azul);white-space:nowrap}
+.barrac a{flex:none;display:flex;align-items:center;padding:0 16px;background:var(--azul);color:var(--sobre);font:600 16.5px/1.1 var(--fc);text-decoration:none}
+footer{border-top:1.5px solid var(--tinta);padding-block:24px 34px;font-size:15px}
+footer .faixa{display:grid;gap:10px}
+footer p{max-width:86ch}
+#aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:40;background:var(--tinta);color:var(--papel);padding:11px 18px;border-radius:3px;font:600 16.5px/1.25 var(--fc);max-width:calc(100vw - 32px)}
+@media(prefers-reduced-motion:no-preference){.regua i,.cheia i{transition:width .25s}}
+@media(max-width:600px){table{font-size:14px}th{font-size:14px}th,td{padding-right:7px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hac" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--azul)" stroke-width="2.6"/></pattern>
+<pattern id="hacc" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--fio)" stroke-width="2.4"/></pattern>
+<pattern id="hag" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="var(--cinza)" stroke-width="1.8"/></pattern>
+<pattern id="gra" width="16" height="16" patternUnits="userSpaceOnUse"><g stroke="var(--verde)" stroke-width="1.3" stroke-linecap="round"><path d="M3 6l1-3M4 6V2.6M5 6l1-3M11 14l1-3M12 14v-3.4M13 14l1-3"/></g></pattern>
+<symbol id="arv" viewBox="-50 -50 100 100"><path d="M0-46C16-49 25-40 31-32 44-29 48-14 44-2 50 12 41 25 31 30 24 43 9 47-2 44-16 49-28 41-33 30-46 25-49 10-44-1-48-15-41-28-30-33-24-43-12-48 0-46Z" fill="var(--folha)" stroke="var(--verde)" stroke-width="2.6"/><path d="M0 0V-30M0 0L22-20M0 0L31 5M0 0L16 27M0 0L-9 31M0 0L-28 15M0 0L-29-11M0 0L-14-26" stroke="var(--verde)" stroke-width="1.8" fill="none"/><circle r="4.5" fill="var(--verde)"/></symbol>
+<symbol id="carro" viewBox="0 0 46 108"><rect x="1.5" y="1.5" width="43" height="105" rx="13" fill="var(--folha)" stroke="var(--tinta)" stroke-width="2.6"/><path d="M7 34Q23 25 39 34L36 47H10ZM10 84H36L39 94Q23 100 7 94ZM6 41V88M40 41V88" fill="none" stroke="var(--tinta)" stroke-width="1.8"/><path d="M1.5 36L-3 41M44.500 36L49 41" stroke="var(--tinta)" stroke-width="2"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+<symbol id="i-atencao" viewBox="0 0 24 24"><path d="M12 4L22 20H2ZM12 10v4M12 16.800v.4"/></symbol>
+<symbol id="i-ruim" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-falta" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</defs></svg>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Projeto Conforme, início"><svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="9"/><g class="traco"><rect x="9" y="7.5" width="22" height="25" rx="1.2" stroke-width="2.3"/><path d="M9 26.5h22" stroke-width="1.7" stroke-dasharray="2.4 2.1"/><path d="M14 15.8l4.2 4.2 7.6-8.3" stroke-width="3.2"/></g></svg><span>Projeto <b>Conforme</b></span></a>
+  <nav aria-label="Ferramentas">
+    <a href="#zona">Zona</a><a href="#calculadora">Índices</a><a href="#foto">Foto</a><a href="#documentos">Documentos</a><a href="#prazo">Prazos</a><a href="#erros">O que mais volta</a>
+  </nav>
+  <button type="button" class="tema" id="bTema" aria-label="Mudar para o tema escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="iTema" d=""/></svg></button>
+</header>
+
+<main>
+<section class="vista" id="v-inicio">
+  <div class="prancha">
+    <div class="planta" id="planta">
+      <svg viewBox="0 0 760 600" preserveAspectRatio="xMidYMax slice" aria-label="Implantação de uma casa em um lote de 12 metros de frente, com recuo de frente de 3 metros até a cobertura, área permeável, vaga e calçada" role="img">
+        <!-- vizinhos -->
+        <g fill="none" stroke="var(--fio)" stroke-width="2">
+          <path d="M-60 425H230M530 425H830M-60 -10V425M820 -10V425"/>
+          <path d="M18 70H176V300H92V262H18Z" fill="url(#hacc)"/><path d="M588 -20H742V236H642V190H588Z" fill="url(#hacc)"/>
+        </g>
+        <!-- rua e calçada -->
+        <rect x="-10" y="500" width="780" height="110" fill="var(--rua)"/>
+        <path d="M-10 578H770" stroke="var(--cinza)" stroke-width="3" stroke-dasharray="34 24"/>
+        <path d="M-10 481H770M-10 444H770" stroke="var(--fio)" stroke-width="1.6"/>
+        <path d="M-10 500H770" stroke="var(--tinta)" stroke-width="4"/>
+        <!-- lote -->
+        <rect x="230" y="-20" width="300" height="445" fill="var(--folha)"/>
+        <path d="M230 350H442V425H230ZM230-20H268V350H230Z" fill="url(#gra)"/>
+        <path d="M456 352V500M482 352V500M500 352V500M526 352V500" stroke="var(--fio)" stroke-width="2"/>
+        <!-- foto: campo de visão -->
+        <path d="M150 556L262 304L432 398Z" fill="var(--azul)" opacity=".13"/>
+        <path d="M150 556L262 304M150 556L432 398" stroke="var(--azul)" stroke-width="1.6" stroke-dasharray="7 6"/>
+        <!-- casa -->
+        <path d="M284-20H452V341H284Z" fill="var(--sombra)"/>
+        <rect x="268" y="-20" width="166" height="346" fill="var(--azul-f)"/><rect x="268" y="-20" width="166" height="346" fill="url(#hac)" stroke="var(--tinta)" stroke-width="5"/>
+        <path d="M351-20V150L268 233M351 150L434 233" stroke="var(--tinta)" stroke-width="2.2" fill="none"/>
+        <path d="M256-20V350H446V-20" fill="none" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="11 7"/>
+        <g class="claro" text-anchor="middle"><text x="351" y="92">Casa</text><text x="351" y="92" dy="1.15em">96,00 m²</text></g>
+        <!-- limites do lote -->
+        <path d="M230-20V425H530V-20" fill="none" stroke="var(--tinta)" stroke-width="3" stroke-dasharray="26 7 5 7"/>
+        <use href="#carro" x="468" y="226" width="46" height="108"/>
+        <use href="#arv" x="286" y="352" width="66" height="66"/><use href="#arv" x="32" y="318" width="96" height="96"/><use href="#arv" x="664" y="262" width="122" height="122"/>
+        <use href="#arv" x="176" y="456" width="54" height="54"/><use href="#arv" x="556" y="452" width="62" height="62"/>
+        <!-- cotas -->
+        <g stroke="var(--tinta)" stroke-width="1.5" fill="none">
+          <path d="M446 350H566M530 425H566M556 344V431M549 357L563 343M549 432L563 418"/>
+          <path d="M230 425V548M530 425V548M222 540H538M223 547L237 533M523 547L537 533"/>
+          <path d="M222 190H276M224 196L236 184M262 196L274 184"/>
+        </g>
+        <text x="572" y="388" dominant-baseline="central">3,00</text><text x="380" y="532" text-anchor="middle">12,00</text><text x="216" y="191" text-anchor="end" dominant-baseline="central">1,50</text>
+        <!-- câmera -->
+        <g transform="translate(150 556) rotate(-32)"><path d="M-17-11H-7L-3-18H7L11-11H19V13H-17Z" fill="var(--papel)" stroke="var(--azul)" stroke-width="3"/><circle cx="1" cy="1" r="7" fill="none" stroke="var(--azul)" stroke-width="3"/></g>
+      </svg>
+      <a class="chamada" href="#zona" style="left:3%;top:5%">Em que zona está?</a>
+      <a class="chamada" href="#calculadora" style="right:3%;top:8%">Quanto posso ocupar?</a>
+      <a class="chamada" href="#calculadora" style="right:3%;top:52%">Recuo até a cobertura</a>
+      <a class="chamada" href="#foto" style="left:3%;bottom:15%">A foto serve?</a>
+      <a class="chamada" href="#erros" style="right:3%;bottom:4%">Calçada: 1,50 m livre</a>
+    </div>
+    <div class="quadro">
+      <div class="titulo">
+        <h1>Confira seu projeto antes de protocolar em Cacoal</h1>
+        <p>Zona, índices, foto e documentos, com o artigo da lei ao lado. O que você digita fica só neste aparelho.</p>
+        <p class="peq">Versão de teste. É uma ferramenta de apoio, sem valor oficial.</p>
+      </div>
+      <nav class="campos" id="campos" aria-label="Escolha uma ferramenta"></nav>
+    </div>
+  </div>
+  <div class="faixa" id="maisVolta"></div>
+</section>
+
+<section class="vista" id="v-zona" hidden><div class="faixa">
+  <div class="abre"><h1>Em que zona está o lote</h1><p>Toque no lote dentro do mapa. Ou cole a coordenada, o link do Google Maps ou o nome da rua.</p></div>
+  <div class="duas">
+    <div class="mapa"><canvas id="mapa" tabindex="0" role="application" aria-label="Mapa de zonas de Cacoal. Setas movem, mais e menos aproximam, Enter marca o centro."></canvas>
+      <div class="zoom"><button type="button" id="mMais" aria-label="Aproximar">+</button><button type="button" id="mMenos" aria-label="Afastar">−</button></div>
+      <a class="fonte" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Ruas: © colaboradores do OpenStreetMap</a></div>
+    <div class="pilha">
+      <form id="fBusca"><label class="cp" for="busca">Coordenada, link do Google Maps ou rua</label><div class="junto" style="margin-top:6px"><input type="search" id="busca" autocomplete="off" enterkeyhint="search" placeholder="-11.4386, -61.4472"><button class="bot cheio">Procurar</button></div></form>
+      <div class="achadas" id="achadas" hidden></div>
+      <div class="zonaR" id="rZona" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="partilha" data-link="zona" data-t="Em que zona está o lote? Dá para ver pelo mapa, pela coordenada ou pela rua:"></div>
+</div></section>
+
+<section class="vista" id="v-calculadora" hidden><div class="faixa">
+  <div class="abre"><h1>Índices, recuos e vagas</h1><p>Preencha e a conta sai na hora, com a mesma regra usada na análise.</p><p class="peq" id="cExemplo" hidden></p></div>
+  <div class="duas">
+    <form class="pilha" id="fCalc" autocomplete="off"></form>
+    <div class="pilha" id="rCalc" aria-live="polite"></div>
+  </div>
+  <div class="partilha" data-link="calculadora" data-t="Calculadora de índices, recuos e vagas para projetos em Cacoal:"></div>
+</div></section>
+
+<section class="vista" id="v-foto" hidden><div class="faixa">
+  <div class="abre"><h1>A foto do lote serve?</h1><p>A lei pede foto da frente do lote com coordenadas geográficas e data. Escolha a foto e veja se ela traz as duas. Ela não sai do seu aparelho.</p></div>
+  <div class="duas">
+    <div class="pilha">
+      <label class="bot cheio" for="arqFoto" id="solta" style="min-height:92px;font-size:20px">Escolher a foto</label>
+      <input type="file" id="arqFoto" accept="image/*,.heic,.heif,application/octet-stream" style="position:absolute;opacity:0;width:1px;height:1px">
+      <div id="rFoto" class="pilha" aria-live="polite"></div>
+    </div>
+    <div class="pilha">
+      <h2>Por que a coordenada some</h2>
+      <dl>
+        <div><dt>Passou pelo WhatsApp</dt><dd>O envio normal apaga a coordenada. Peça a foto como documento ou por e-mail.</dd></div>
+        <div><dt>Android</dt><dd>Ao escolher pela galeria, o sistema pode esconder a localização. Na janela de escolha, toque em Procurar ou Arquivos e abra a pasta DCIM, Camera.</dd></div>
+        <div><dt>iPhone</dt><dd>Ao escolher a foto, toque em Opções e deixe Localização ligada.</dd></div>
+        <div><dt>Câmera sem permissão</dt><dd>Ligue a localização nas configurações da câmera antes de fotografar. Foto antiga não ganha coordenada depois.</dd></div>
+      </dl>
+      <p class="lei">Lei 5.586/2025 (Código de Obras), art. 45, VIII e §1º.</p>
+    </div>
+  </div>
+  <div class="partilha" data-link="foto" data-t="Foto do lote sem coordenada é o que mais faz projeto voltar. Confira a sua antes de protocolar:"></div>
+</div></section>
+
+<section class="vista" id="v-documentos" hidden><div class="faixa">
+  <div class="abre"><h1>Que documentos levar</h1><p>Responda e a lista se ajusta à obra. Marque o que já está pronto.</p></div>
+  <div class="duas">
+    <form class="pilha" id="fDoc"></form>
+    <div class="pilha" id="rDoc"></div>
+  </div>
+  <div class="partilha" data-link="documentos" data-t="Lista de documentos para alvará, regularização e Habite-se em Cacoal, ajustada à sua obra:"></div>
+</div></section>
+
+<section class="vista" id="v-prazo" hidden><div class="faixa">
+  <div class="abre"><h1>Até quando</h1><p>Ponha a data e veja o último dia. Os dias são corridos.</p></div>
+  <div id="prazos"></div>
+  <div class="prazo"><h2>E os prazos da Prefeitura?</h2><div class="pilha">
+    <p><b>Conferência dos documentos:</b> até 5 dias úteis.</p>
+    <p><b>Decisão do pedido:</b> 15 dias úteis para casa unifamiliar e 30 dias úteis para as demais obras. A contagem para enquanto houver pendência com o profissional.</p>
+    <p><b>Carta de Habite-se:</b> até 10 dias úteis.</p>
+    <p><b>Comunique-se:</b> no máximo 5 no mesmo pedido.</p>
+    <p class="lei">Lei 5.586/2025, arts. 37 a 39 e 95, §10.</p></div></div>
+  <div class="partilha" data-link="prazo" data-t="Quando vence o prazo do Comunique-se, do alvará e da certidão? Calcule aqui:"></div>
+</div></section>
+
+<section class="vista" id="v-erros" hidden><div class="faixa">
+  <div class="abre"><h1>O que mais faz o projeto voltar</h1><p>Contagem de 25 avisos de pendência de dezembro de 2026. Um aviso pode trazer mais de uma pendência.</p></div>
+  <div id="listaErros"></div>
+  <div class="duas" style="margin-top:34px">
+    <figure style="margin:0" class="pilha"><h2>Calçada que passa</h2>
+      <svg viewBox="0 0 560 300" id="calcada" role="img" aria-label="Corte da calçada: faixa de serviço de no mínimo 75 centímetros junto ao meio-fio, faixa livre de no mínimo 1 metro e 50 centímetros com 2 metros e 50 centímetros de altura livre, e faixa de acesso junto ao lote" style="display:block;width:100%;height:auto;border:1.5px solid var(--tinta)">
+        <rect width="560" height="300" fill="var(--folha)"/>
+        <rect x="0" y="246" width="110" height="54" fill="var(--rua)"/><path d="M0 246H110V232H470V300H110V246" fill="url(#hacc)" stroke="var(--tinta)" stroke-width="3"/>
+        <path d="M470 30V300H560V30Z" fill="url(#hac)" stroke="var(--tinta)" stroke-width="3"/>
+        <rect x="196" y="52" width="180" height="180" fill="var(--azul)" opacity=".13"/><path d="M196 52H376V232H196Z" fill="none" stroke="var(--azul)" stroke-width="2.4" stroke-dasharray="8 6"/>
+        <use href="#arv" x="112" y="36" width="84" height="84"/><path d="M154 118V232" stroke="var(--verde)" stroke-width="7"/>
+        <g fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="286" cy="122" r="11" fill="var(--folha)"/><path d="M286 134V184M286 184L274 230M286 184L300 230M286 146L268 170M286 146L304 168"/></g>
+        <g stroke="var(--tinta)" stroke-width="1.5"><path d="M110 262H470M103 269L117 255M189 269L203 255M369 269L383 255M463 269L477 255M196 236V268M376 236V268"/><path d="M392 52V232M385 59L399 45M385 239L399 225"/></g>
+        <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="600" font-size="19" fill="var(--tinta)" text-anchor="middle"><text x="153" y="288">0,75</text><text x="286" y="288">1,50</text><text x="423" y="288">acesso</text><text x="424" y="146">2,50</text></g>
+      </svg>
+      <figcaption class="dica">Faixa de serviço junto ao meio-fio: 0,75 m ou mais. Faixa livre: 1,50 m ou mais, com 2,50 m de altura sem obstáculo. Faixa de acesso só quando a calçada passa de 2,25 m. Piso antiderrapante, inclinação transversal de até 3%.</figcaption></figure>
+    <div class="pilha"><h2>Quando não precisa desenhar tudo</h2><p>Se a rua não tem guia, sarjeta e pavimentação, a obrigação de fazer a calçada ainda não vale para o lote.</p><p>Se o loteador já entregou a calçada, escreva na planta que ela foi executada pelo loteamento.</p><p class="lei">Lei 5.586/2025, arts. 46, parágrafo único, e 72. Lei 5.316/2024 (Plano Diretor), art. 139, §2º.</p></div>
+  </div>
+  <div class="partilha" data-link="erros" data-t="O que mais faz projeto voltar em Cacoal, e como evitar:"></div>
+</div></section>
+
+<section class="vista" id="v-resumo" hidden><div class="faixa">
+  <div class="abre"><h1>Resumo do projeto</h1><p>Tudo o que você preencheu, pronto para copiar.</p></div>
+  <div class="duas"><div class="pilha" id="rResumo"></div><div class="pilha"><h2>Antes de enviar</h2><div id="faltas"></div><div class="linha"><button type="button" class="bot fino" id="limpar">Apagar tudo e começar outro</button></div></div></div>
+</div></section>
+
+<section class="vista" id="v-setor" hidden></section>
+</main>
+
+<div class="barrac" id="barrac" hidden><div id="barracC"></div><a href="#resumo">Ver resumo</a></div>
+<footer><div class="faixa">
+  <p><b>Ferramenta de apoio, em teste.</b> Não é canal oficial da Prefeitura e não substitui a análise do processo. Em dúvida, vale o texto da lei.</p>
+  <p class="peq">Fontes: Lei 5.586/2025 (Código de Obras), Lei 5.313/2024 com a Lei 5.526/2025 (uso do solo), Lei 5.316/2024 (Plano Diretor) e Instruções Normativas 01, 02 e 03/2025 da SEMPLAN. Zonas: mapa do zoneamento de 2024. Quadras: mapa de quadras da Prefeitura (2027). Ruas: © colaboradores do OpenStreetMap (ODbL), dezembro de 2026.</p>
+  
+</div></footer>
+<div id="aviso" role="status" hidden></div>
+
+<script>
+// Botão de tema: alterna claro e escuro e lembra a escolha neste aparelho.
+{
+  const raiz = document.documentElement, b = document.getElementById('bTema'), ic = document.getElementById('iTema'), mq = matchMedia('(prefers-color-scheme:dark)');
+  const LUA = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z', SOL = 'M12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8';
+  const atual = () => raiz.dataset.theme === 'dark' || raiz.dataset.theme === 'light' ? raiz.dataset.theme : (mq.matches ? 'dark' : 'light');
+  const mostra = () => { const e = atual() === 'dark'; ic.setAttribute('d', e ? SOL : LUA); b.setAttribute('aria-label', e ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'); b.title = b.getAttribute('aria-label'); };
+  b.addEventListener('click', () => { const n = atual() === 'dark' ? 'light' : 'dark'; raiz.dataset.theme = n; try { localStorage.setItem('pc-tema', n); } catch (e) {} });
+  new MutationObserver(mostra).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] }); mq.addEventListener('change', mostra); mostra();
+}
+// Publicada, a página carrega tudo da própria pasta. No computador, os dados da lei vêm da pasta da calculadora, sem cópia.
+{
+  const lei = '';
+  for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
+    const e = document.createElement('script'); e.src = s + '?v=202612220950'; e.async = false; document.body.append(e);
+  }
+}
+</script>
+</body>
+</html>
