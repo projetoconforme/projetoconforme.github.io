@@ -38,6 +38,12 @@
   const conta = E => R.calcular({ zona: E.zona, uso: E.uso, esquina: E.esquina, obra: obraCalc(E), anterior: E.anterior, semEmbargo: E.semEmbargo, area: R.num(E.area) || 0, perm: R.num(E.perm), ht: R.num(E.ht) || 0,
     moradias: R.num(E.moradias) || 1, comercial: R.num(E.comercial), edifs: E.edifs });
   const usosOk = () => { const u = R.usosDaZona(P.zona); if (u.length && !u.includes(P.uso)) P.uso = u[0]; };
+  // Zona escolhida na caixa: o ponto do mapa continua se a zona for a dele; se não for, sai da tela e volta quando a zona dele for escolhida de novo.
+  let lote = null;
+  const mudaZona = z => {
+    const p = P.ponto || lote, L = p && z ? R.leituraZona(p.lat, p.lon) : null; P.zona = z; lote = p;
+    P.ponto = L && L.zona && (z === L.zona || (L.zona === L.corredor && z === L.base)) ? p : null; usosOk();
+  };
 
   // Redesenha em volta da caixa de escolha, sem apagar a caixa: recriada durante a escolha, ela abria de novo e só valia na segunda vez.
   const conserva = (el, html) => {
@@ -125,7 +131,7 @@
       s += tabelaZona(P.zona || L.zona);
       s += `<div class="linha">${P.zona ? `<a class="bot cheio" href="#calculadora">Fazer a conta com a ${h(P.zona)}</a>` : ''}<a class="bot" href="${gmaps(p)}" target="_blank" rel="noopener">Abrir no Google Maps</a></div><p class="peq">Ponto marcado: ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}</p>`;
     } else if (P.zona) {
-      s += cartaoZona(P.zona) + ((window.ZONAS_INFO[P.zona] || {}).semIndice ? nota('ruim', 'Esta zona não tem tabela de índices na lei. Consulte a SEMPLAN.') : tabelaZona(P.zona)) + `<div class="linha"><a class="bot cheio" href="#calculadora">Fazer a conta com a ${h(P.zona)}</a></div>`;
+      s += cartaoZona(P.zona) + ((window.ZONAS_INFO[P.zona] || {}).semIndice ? nota('ruim', 'Esta zona não tem tabela de índices na lei. Consulte a SEMPLAN.') : (/^CD/.test(P.zona) ? nota('atencao', 'Estes índices são para o lote de frente para a via do corredor (Lei 5.313/2024, art. 25). Se o seu lote não tem frente para ela, marque o lote no mapa para ver a zona dele.') : '') + tabelaZona(P.zona)) + `<div class="linha"><a class="bot cheio" href="#calculadora">Fazer a conta com a ${h(P.zona)}</a></div><p class="peq">Marque o lote no mapa para ver também o setor, a quadra e os avisos do local.</p>`;
     } else s += `<h2>Como pegar a coordenada</h2><p>No Google Maps do celular, toque e segure em cima do lote. Os números aparecem no campo de busca. Copie e cole aqui.</p>`;
     s += `<label class="cp" for="zSel">Já sabe a zona? Veja os índices dela<select id="zSel">${zonasOp(P.zona)}</select></label>`;
     if (p || P.zona) s += `<div><button type="button" class="bot fino" id="zLimpa">Limpar o ponto e a zona</button></div>`;
@@ -406,17 +412,17 @@
   $('#fBusca').addEventListener('submit', e => { e.preventDefault(); busca($('#busca').value); });
   $('#busca').addEventListener('paste', () => setTimeout(() => busca($('#busca').value), 0));
   $('#achadas').addEventListener('click', e => { const b = e.target.closest('[data-rua]'); if (!b) return; Mapa.rua(b.dataset.rua); aviso('Agora toque no lote dentro do mapa'); if (innerWidth < 861) $('.mapa').scrollIntoView({ block: 'center' }); });
-  $('#rZona').addEventListener('change', e => { if (e.target.name === 'qz') { P.zona = e.target.value; usosOk(); } else if (e.target.id === 'zSel') { P.zona = e.target.value; P.ponto = null; usosOk(); } else return; salvar(); zonaTela(); Mapa.pede(); });
-  $('#rZona').addEventListener('click', e => { if (e.target.id === 'zLimpa') { P.ponto = null; P.zona = ''; $('#busca').value = ''; salvar(); zonaTela(); Mapa.pede(); } });
+  $('#rZona').addEventListener('change', e => { if (e.target.name === 'qz') { P.zona = e.target.value; usosOk(); } else if (e.target.id === 'zSel') mudaZona(e.target.value); else return; salvar(); zonaTela(); Mapa.pede(); });
+  $('#rZona').addEventListener('click', e => { if (e.target.id === 'zLimpa') { P.ponto = lote = null; P.zona = ''; $('#busca').value = ''; salvar(); zonaTela(); Mapa.pede(); } });
   $('#fCalc').addEventListener('submit', e => e.preventDefault()); $('#fDoc').addEventListener('submit', e => e.preventDefault());
   $('#fCalc').addEventListener('input', e => {
     const c = e.target.dataset.c; if (!c) return; const era = vazio();
-    poe(c, e.target.type === 'checkbox' ? e.target.checked : e.target.value); if (c === 'zona') { P.ponto = null; usosOk(); } salvar();
+    if (c === 'zona') mudaZona(e.target.value); else poe(c, e.target.type === 'checkbox' ? e.target.checked : e.target.value); salvar();
     if (era !== vazio() || /^(zona|uso|obra|anterior)$/.test(c)) formCalc(); contaTela();
   });
   $('#fCalc').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (b.id === 'cLimpa') { P = { ...P, zona: P.ponto ? P.zona : '', area: '', perm: '', ht: '', moradias: '', comercial: '', esquina: false, anterior: false, semEmbargo: false, edifs: novo().edifs }; aviso('Índices apagados'); } else if (b.id === 'maisEdif') P.edifs.push({ nome: 'Construção ' + (P.edifs.length + 1), pav: [''], proj: '' }); else if (d.tira) P.edifs.splice(+d.tira, 1); else if (d.mais) P.edifs[+d.mais].pav.push(''); else if (d.menos) P.edifs[+d.menos].pav.pop(); else return;
+    if (b.id === 'cLimpa') { P = { ...P, zona: P.ponto ? P.zona : '', area: '', perm: '', ht: '', moradias: '', comercial: '', esquina: false, anterior: false, semEmbargo: false, edifs: novo().edifs }; lote = null; aviso('Índices apagados'); } else if (b.id === 'maisEdif') P.edifs.push({ nome: 'Construção ' + (P.edifs.length + 1), pav: [''], proj: '' }); else if (d.tira) P.edifs.splice(+d.tira, 1); else if (d.mais) P.edifs[+d.mais].pav.push(''); else if (d.menos) P.edifs[+d.menos].pav.pop(); else return;
     salvar(); formCalc(); contaTela();
   });
   $('#rCalc').addEventListener('click', e => { if (e.target.id === 'copiaCar') copiar($('#txtCarimbo').textContent, 'Carimbo copiado'); });
@@ -427,7 +433,7 @@
   $('#prazos').addEventListener('input', e => { const k = e.target.dataset.p; if (!k) return; P[k] = e.target.value; salvar(); PZ.forEach(prazoConta); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) copiar($('#' + b.dataset.copia).textContent, 'Nota copiada'); });
   $('#rResumo').addEventListener('click', e => { if (e.target.id === 'copiaRes') copiar(resumoTexto(), 'Resumo copiado'); });
-  let certeza = 0; $('#limpar').onclick = e => { if (!certeza) { certeza = setTimeout(() => { certeza = 0; e.target.textContent = 'Apagar tudo e começar outro'; }, 4000); e.target.textContent = 'Toque de novo para apagar'; return; } clearTimeout(certeza); certeza = 0; P = novo(); salvar(); location.hash = 'inicio'; aviso('Projeto apagado deste aparelho'); e.target.textContent = 'Apagar tudo e começar outro'; };
+  let certeza = 0; $('#limpar').onclick = e => { if (!certeza) { certeza = setTimeout(() => { certeza = 0; e.target.textContent = 'Apagar tudo e começar outro'; }, 4000); e.target.textContent = 'Toque de novo para apagar'; return; } clearTimeout(certeza); certeza = 0; P = novo(); lote = null; salvar(); location.hash = 'inicio'; aviso('Projeto apagado deste aparelho'); e.target.textContent = 'Apagar tudo e começar outro'; };
   for (const e of $$('.partilha')) { const u = LINK + '#' + e.dataset.link, t = e.dataset.t + ' ' + u; e.innerHTML = `<p>Ajudou? Mande para quem também protocola projeto em Cacoal.</p><a class="bot fino" href="${zap(t)}" target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" class="bot fino">Copiar o link</button>`; e.querySelector('button').onclick = () => copiar(u, 'Link copiado'); }
 
   // ---------- arquivos: links direto para o site da SEMPLAN (versão oficial); a procuração fica no site público ----------
