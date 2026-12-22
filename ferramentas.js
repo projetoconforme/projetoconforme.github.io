@@ -39,11 +39,24 @@
     moradias: R.num(E.moradias) || 1, comercial: R.num(E.comercial), edifs: E.edifs });
   const usosOk = () => { const u = R.usosDaZona(P.zona); if (u.length && !u.includes(P.uso)) P.uso = u[0]; };
 
+  // Redesenha em volta da caixa de escolha, sem apagar a caixa: recriada durante a escolha, ela abria de novo e só valia na segunda vez.
+  const conserva = (el, html) => {
+    const v = el.querySelector('select[id]'), t = document.createElement('template'); t.innerHTML = html;
+    const n = v && t.content.getElementById(v.id); if (!n || n.textContent !== v.textContent) return false;
+    const sobe = (x, fim) => { const l = []; for (; x !== fim; x = x.parentNode) l.push(x); return l; }, a = sobe(v, el), b = sobe(n, t.content);
+    if (a.length !== b.length || a.some((x, i) => x.tagName !== b[i].tagName || x.id !== b[i].id)) return false;
+    if (v.value !== n.value) v.value = n.value;
+    a.forEach((x, i) => {
+      while (x.previousSibling) x.previousSibling.remove(); while (x.nextSibling) x.nextSibling.remove();
+      const irmaos = [...b[i].parentNode.childNodes], k = irmaos.indexOf(b[i]); x.before(...irmaos.slice(0, k)); x.after(...irmaos.slice(k + 1));
+    });
+    return true;
+  };
   // Troca o conteúdo de um formulário sem perder o campo em que a pessoa está.
   const troca = (el, html) => {
     const a = document.activeElement, id = a && el.contains(a) ? a.id : ''; let s = null; try { s = a.selectionStart; } catch (e) { /* tipo sem seleção */ }
-    el.innerHTML = html;
-    if (id) { const n = el.querySelector('#' + CSS.escape(id)); if (n) { n.focus({ preventScroll: true }); try { if (s != null) n.setSelectionRange(s, s); } catch (e) { /* idem */ } } }
+    if (!conserva(el, html)) el.innerHTML = html;
+    if (id && !a.isConnected) { const n = el.querySelector('#' + CSS.escape(id)); if (n) { n.focus({ preventScroll: true }); try { if (s != null) n.setSelectionRange(s, s); } catch (e) { /* idem */ } } }
   };
   const seg = (nome, leg, ops, val) => `<fieldset><legend>${h(leg)}</legend><div class="seg">${ops.map(([v, t]) => `<label><input type="radio" name="${nome}" id="${nome}-${v}" value="${v}" data-c="${nome}"${val === v ? ' checked' : ''}><span>${h(t)}</span></label>`).join('')}</div></fieldset>`;
   const marca = (c, t, v, d = '') => `<label class="marcar"><input type="checkbox" id="m-${c}" data-c="${c}"${v ? ' checked' : ''}><span>${h(t)}${d ? `<br><small class="dica">${h(d)}</small>` : ''}</span></label>`;
@@ -116,7 +129,7 @@
     } else s += `<h2>Como pegar a coordenada</h2><p>No Google Maps do celular, toque e segure em cima do lote. Os números aparecem no campo de busca. Copie e cole aqui.</p>`;
     s += `<label class="cp" for="zSel">Já sabe a zona? Veja os índices dela<select id="zSel">${zonasOp(P.zona)}</select></label>`;
     if (p || P.zona) s += `<div><button type="button" class="bot fino" id="zLimpa">Limpar o ponto e a zona</button></div>`;
-    e.innerHTML = s;
+    troca(e, s);
   };
   const escolhe = (lat, lon, de, obs = '') => {
     P.ponto = { lat, lon, de, obs }; const L = R.leituraZona(lat, lon); if (L.zona) { P.zona = L.zona; usosOk(); }
@@ -293,7 +306,7 @@
       <div>${r.itens.map(x => `<div class="medida"><header><b>${h(x.nome)}</b>${sinal(x.t)}</header><header><span class="v">${h(x.texto)}</span><span>${h(x.limite)}</span></header>${G[x.id] ? G[x.id](x) : ''}<p>${h(x.msg)} <span class="lei">${h(x.lei)}</span></p></div>`).join('')}</div>
       ${loteSvg(r, E)}${r.avisos.map(x => nota('atencao', x)).join('')}
       <h2>Recuos e vagas</h2>
-      <dl>${r.recuos.map(x => `<div><dt>${h(x.n)}</dt><dd><b>${h(x.v)}</b>${x.x ? `<br><span class="dica">${h(x.x)}</span>` : ''}</dd></div>`).join('')}<div><dt>Vagas</dt><dd><b>${r.v.n == null ? (r.v.falta ? 'Falta informar' : 'Depende do RIT') : r.v.n}</b><br><span class="dica">${h(r.v.x)} ${h(r.v.lei)}</span></dd></div></dl>
+      <dl>${r.recuos.map(x => `<div><dt>${h(x.n)}</dt><dd><b>${h(x.v.charAt(0).toUpperCase() + x.v.slice(1))}</b>${x.x ? `<br><span class="dica">${h(x.x)}</span>` : ''}</dd></div>`).join('')}<div><dt>Vagas</dt><dd><b>${r.v.n == null ? (r.v.falta ? 'Falta informar' : 'Depende do RIT') : r.v.n}</b><br><span class="dica">${h(r.v.x)} ${h(r.v.lei)}</span></dd></div></dl>
       <h2>Para o carimbo</h2><pre class="carimbo-doc" id="txtCarimbo">${h(c)}</pre>
       <div class="linha"><button type="button" class="bot cheio" id="copiaCar">Copiar</button><a class="bot" href="${zap(c)}" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>
       <p class="peq">Conta de apoio feita com o que você digitou. Confira cada índice na lei: a aprovação depende da análise do projeto completo pela SEMPLAN.</p>`;
@@ -469,13 +482,12 @@
     for (const a of $$('.topo nav a')) { const s = a.hash === '#' + v; s ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (s && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40; }
     if (abre[v]) abre[v](); if (atual && atual !== v) scrollTo(0, 0); atual = v; barra();
   };
-  window.DP = { $, h, R, ic, sinal, nota, aviso, copiar, zap, LINK, ERROS, AVISOS };
+  window.DP = { $, troca, h, R, ic, sinal, nota, aviso, copiar, zap, LINK, ERROS, AVISOS };
   const comeca = d => {
     window.DP.S0 = d && d.S || null; if (d && d.b) $('#busca').value = d.b; let g = d && d.P; if (!g) try { g = JSON.parse(localStorage.getItem(CH) || 'null'); } catch (e) { /* guardado ilegível: começa vazio */ }
     if (g && typeof g === 'object') { P = { ...novo(), ...g }; if (!Array.isArray(P.edifs) || !P.edifs.length) P.edifs = novo().edifs; if (!P.feitos) P.feitos = {}; if (P.vCert === '30' && !P.dCert) P.vCert = ''; }   // o 30 vinha preenchido até 22/12/2026
     $('#maisVolta').innerHTML = `<div style="padding-block:clamp(26px,4vw,52px) 40px"><div class="abre"><h2>O que mais fez projeto voltar em dezembro</h2><p class="peq">Contagem de ${AVISOS} avisos de pendência de dezembro de 2026.</p></div>${errosHtml(ERROS.slice(0, 5))}<p style="padding-top:18px"><a class="bot" href="#erros">Ver a lista inteira e como evitar</a></p></div>`;
     $('#listaErros').innerHTML = errosHtml(ERROS);
-    const pl = $('#planta svg'), k = () => pl.style.setProperty('--k', Math.max(.8, 760 / pl.clientWidth).toFixed(3)), roP = new ResizeObserver(k); roP.observe(pl);
     addEventListener('hashchange', rota); rota();
   };
   const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ P, S: window.Setor ? window.Setor._.S : null, b: $('#busca').value })); if (hot && hot.ready) hot.ready(comeca); else comeca(hot && hot.data);
