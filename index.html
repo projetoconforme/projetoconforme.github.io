@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>Projeto Conforme</title>
@@ -945,7 +945,7 @@ body.nova .topo .prot .menu .seu{box-shadow:inset 5px 0 #ffc72c;background:color
 <div id="aviso" role="status" hidden></div>
 
 <script>
-// Botão de tema: alterna claro e escuro e lembra a escolha neste aparelho.
+// Botão de tema: a página abre sempre no claro (data-theme no <html>), mesmo com o aparelho em modo escuro. Quem troca pelo botão tem a escolha lembrada neste aparelho.
 {
   const raiz = document.documentElement, b = document.getElementById('bTema'), ic = document.getElementById('iTema'), mq = matchMedia('(prefers-color-scheme:dark)');
   const LUA = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z', SOL = 'M12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8';
@@ -963,7 +963,7 @@ body.nova .topo .prot .menu .seu{box-shadow:inset 5px 0 #ffc72c;background:color
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612231950'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612231955'; e.async = false; document.body.append(e);
   }
 }
 </script>
