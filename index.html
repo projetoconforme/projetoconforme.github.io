@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Projeto Conforme</title>
-<meta name="claude:search" content="Ferramentas para conferir projetos de construção em Cacoal, Rondônia, antes de protocolar. A pessoa acha a zona do lote no mapa, calcula ocupação, coeficiente, permeabilidade, recuos e vagas, confere se a foto tem coordenada, escolhe o tipo de processo (simplificado, normal, regularização, planta padrão ou Habite-se), vê o check list com o link do protocolo e se a atividade precisa de EIV, e calcula prazos. Visual de prancha de arquitetura, com planta cotada e carimbo. Também conhecido como calculadora de índices urbanísticos, consulta de zoneamento e checklist de alvará.">
+<meta name="claude:search" content="Do check list ao protocolo: o que precisa para abrir processo de construção em Cacoal, Rondônia. A pessoa escolhe o tipo de processo (simplificado, normal, regularização, planta padrão ou Habite-se), vê o check list com o link do protocolo e se a atividade precisa de EIV, acha a zona do lote no mapa, calcula ocupação, coeficiente, permeabilidade, recuos e vagas, vê como apresentar calçada, foto e carimbo, baixa os modelos e as leis, tira dúvidas, calcula prazos e acha o contato da SEMPLAN. Também conhecido como calculadora de índices urbanísticos, consulta de zoneamento e checklist de alvará.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Archivo:wdth,wght@112,500;112,800&display=swap">
@@ -240,7 +240,7 @@ dd{margin:0}dd b{font:600 17.5px/1.3 var(--fc)}
 .marcas li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:start;font-size:16px;line-height:1.42;counter-increment:m}
 .marcas li::before{content:counter(m);width:30px;height:30px;border-radius:50%;background:var(--azul);color:var(--sobre);font:700 16px/30px var(--fc);text-align:center}
 .marcas li.obr::before{background:var(--ruim)}
-.parte{margin-top:38px;padding-top:24px;border-top:1.5px solid var(--tinta)}#assinatura{scroll-margin-top:130px}
+.parte{margin-top:38px;padding-top:24px;border-top:1.5px solid var(--tinta)}
 .lista-ok{margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:16px;line-height:1.45}
 .rota{display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:0;list-style:none;font:500 16px/1.25 var(--fc)}
 .rota li{display:flex;align-items:center}
@@ -304,15 +304,12 @@ footer p{max-width:86ch}
   #v-processo .faixa>.peq{max-width:none}
 
   /* foto e calçada: os dois desenhos lado a lado, com a legenda embaixo */
-  #v-foto .duas,#v-calcada .duas{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  #v-foto .duas,#v-carimbo .duas,#v-calcada .duas{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   #v-foto .duas>.pilha:first-child{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
-  #v-foto #seloEx>.pilha:first-child{grid-template-columns:minmax(0,1fr)}#procuracao .lista-ok{grid-template-columns:1fr 1fr;gap:10px clamp(34px,3.4vw,60px)}
+  #procuracao .lista-ok{grid-template-columns:1fr 1fr;gap:10px clamp(34px,3.4vw,60px)}
   #v-calcada .duas>.pilha:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);align-items:end}
-  #v-foto .pilha>.exemplo,#v-calcada .pilha>.exemplo{max-width:none!important}
+  #v-foto .pilha>.exemplo,#v-carimbo .pilha>.exemplo,#v-calcada .pilha>.exemplo{max-width:none!important}
   #v-foto .pilha>.marcas,#v-calcada .pilha>.marcas{grid-column:1/-1;order:2;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
-
-  /* abertura de processo: check list em duas colunas */
-  .itens{columns:2;column-gap:clamp(24px,2.4vw,44px)}.item{break-inside:avoid}
 
   /* listas de pendências em duas colunas */
   #listaErros,#maisVolta>div{columns:2;column-gap:clamp(28px,3vw,56px)}
@@ -345,8 +342,233 @@ footer p{max-width:86ch}
 @media(max-width:570px){.topo{container-type:inline-size}.marca{font-size:min(17px,4.15cqw);gap:min(8px,1.6cqw);padding:0 1.2cqw 0 min(10px,2.4cqw)}.marca .selo{width:min(30px,6.6cqw);height:min(30px,6.6cqw)}.logos{gap:1.9cqw;padding:0 2.1cqw 0 1.6cqw}.logos img{width:13.2cqw;height:4.7cqw}.logos .s{width:17.8cqw;height:4.67cqw}.logos+.tema{width:min(52px,11.6cqw)}}
 </style>
 <!-- marca:fim -->
-</head>
-<body>
+<style>
+/* Tela inicial, barra e telas novas (23/12/2026) */
+#prop h1{font:500 clamp(40px,5.7vw,86px)/1 Archivo,var(--fc);font-stretch:112%;letter-spacing:-.03em;text-wrap:balance}
+#prop h1 em{font-style:normal;font-weight:800;color:var(--azul)}
+#prop .lead{font-size:clamp(18.5px,1.55vw,23px);line-height:1.42;color:var(--tinta);max-width:44ch;text-wrap:balance}
+#prop .selos-t{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+#prop .selos-t li{font-size:16px}
+#prop .bot{min-height:52px;padding-inline:24px;font-size:19px}
+.p-tx{display:grid;gap:clamp(16px,1.9vw,26px);align-content:center;padding:clamp(26px,4.2vw,64px) clamp(16px,2.4vw,44px)}
+.p1{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1.5px solid var(--tinta)}
+.p1 .planta{border-left:1.5px solid var(--tinta)}.p1 .chamada{display:none}
+.outras{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-size:16px}.outras a{padding:6px 0}
+@media(max-width:860px){.p1{grid-template-columns:minmax(0,1fr)}.p1 .planta{order:0;border:0;border-top:1.5px solid var(--tinta)}#prop .selos-t{display:grid}}
+#prop{--ouro:#ffc72c}
+#prop .p1 h1 em{background:linear-gradient(var(--ouro),var(--ouro)) 0 97%/100% .1em no-repeat;padding-bottom:.06em}
+.p1 .planta{border-top:0}
+.marco{position:absolute;transform:translate(-50%,calc(var(--r)*-1));display:grid;justify-items:center;gap:7px;color:var(--tinta);text-decoration:none;--r:20px;z-index:1}
+.marco i{width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;display:grid;place-items:center;background:var(--ouro);color:#14171c;box-shadow:0 0 0 3px var(--folha),0 0 0 4.5px var(--tinta);transition:background .15s,color .15s}
+.desenho .marco svg{position:static;width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.marco span{padding:3px 8px 4px;border-radius:3px;background:var(--papel);font:600 13.5px/1.15 var(--fc);white-space:nowrap;box-shadow:0 0 0 1px var(--fio)}
+.marco .lg{display:none}
+.marco:hover i,.marco:focus-visible i{background:var(--azul);color:var(--sobre)}.marco:hover span{background:var(--azul);color:var(--sobre);box-shadow:none}
+.marco:focus-visible{outline:none}.marco:focus-visible span{outline:3px solid var(--azul);outline-offset:2px}
+@container (min-width:520px){.marco{--r:28px;gap:9px}.marco span{font-size:16px}.marco .lg{display:inline}.marco .ct{display:none}}
+.guia-m{stroke:var(--tinta);stroke-width:1.6;fill:none}.guia-m circle{fill:var(--ouro);stroke:var(--tinta);stroke-width:2}
+@media(max-width:860px){.p1 .planta{height:auto!important;padding-top:44px}}
+#prop .p1 .lead b{display:block;font:600 clamp(25px,2.3vw,35px)/1.15 var(--fc);margin-bottom:8px}
+#prop .p1 .lead{max-width:46ch}
+.passos{padding:clamp(24px,3vw,44px) clamp(16px,2.4vw,44px) 22px;border-bottom:1.5px solid var(--tinta)}
+.passos h2{font-size:clamp(26px,2.3vw,34px);margin-bottom:20px}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--ouro)}
+.passos li{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:4px 14px;padding:18px 20px 16px 0}
+.passos li+li{border-left:1px solid var(--fio);padding-left:20px}
+.passos i{grid-row:span 3;font:800 46px/.9 Archivo,var(--fc);font-style:normal;color:var(--azul)}
+.passos b{font:600 22px/1.15 var(--fc)}.passos p{font-size:16px;line-height:1.4;color:var(--cinza)}
+.passos .ir{display:flex;flex-wrap:wrap;gap:2px 16px}.passos .ir a{padding:7px 0;font:600 16.5px/1.2 var(--fc)}
+.passos .outras{max-width:none;margin-top:8px;padding-top:12px;border-top:1px solid var(--fio)}
+@media(max-width:1130px){.passos ol{grid-template-columns:1fr 1fr}.passos li:nth-child(3){border-left:0;padding-left:0}.passos li:nth-child(n+3){border-top:1px solid var(--fio)}}
+@media(max-width:700px){.passos ol{grid-template-columns:1fr}.passos li+li{border-left:0;padding-left:0;border-top:1px solid var(--fio)}}
+.cor-f .topo,.cor-f .passos{background:#1f5196;--papel:#1f5196;--tinta:#fff;--cinza:#dfe9f7;--fio:#5b86c2;--azul:#ffc72c;--sobre:#1f5196;color:#fff}
+.cor-f .selo .fundo{fill:#fff}.cor-f .topo nav a:hover{color:#ffe08a}
+.cor-f .topo,.cor-f .marca,.cor-f .tema,.cor-f .topo nav{border-color:#5b86c2!important}
+.cor-f .logos .cl{display:none!important}.cor-f .logos .es{display:block!important;opacity:1}
+.cor-f .passos a{color:#fff}
+.fx-graf .topo,.fx-graf .passos{background:#27303b;--papel:#27303b;--sobre:#27303b;--fio:#4b5867;--cinza:#d3dae2}
+.fx-graf .topo,.fx-graf .marca,.fx-graf .tema,.fx-graf .topo nav{border-color:#4b5867!important}
+/* fim dos passos: links à esquerda, botão das pendências à direita */
+.fim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:8px;padding-top:16px;border-top:1px solid var(--fio)}
+.passos .fim .outras{margin:0;padding:0;border:0}
+#prop .passos .bot-p{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:3px;background:#ffc72c;color:#14171c;font:600 18.5px/1.15 var(--fc);text-decoration:none}
+#prop .passos .bot-p:hover{background:#ffd866}#prop .passos .bot-p:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bot-p svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.fim{display:grid;justify-items:stretch}#prop .passos .bot-p{justify-content:center}}
+body.nova .passos{border-bottom:0}
+:root[data-theme=dark] .fx-graf .topo,:root[data-theme=dark] .fx-graf .passos{background:#33404f;--papel:#33404f;--fio:#5a6a7c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fx-graf .topo,:root:not([data-theme=light]) .fx-graf .passos{background:#33404f;--papel:#33404f;--fio:#5a6a7c}}
+#prop .passos .bot-p{gap:14px;padding:11px 20px;text-align:left}
+#prop .passos .bot-p b{display:block;font:700 21px/1.15 var(--fc);color:inherit}
+#prop .passos .bot-p small{display:block;margin-top:2px;font:500 16px/1.25 var(--fc);color:inherit}
+#prop .passos .bot-p svg{width:28px;height:28px}#prop .passos .bot-p svg:last-child{width:24px;transition:transform .15s}
+#prop .passos .bot-p:hover svg:last-child{transform:translateX(4px)}
+@media(max-width:700px){#prop .passos .bot-p{justify-content:space-between}#prop .passos .bot-p span{flex:1}}
+/* dúvidas mais comuns */
+.pd{display:grid;gap:clamp(30px,3.6vw,64px);align-items:start}.pd>div{min-width:0}
+.pd h2{font-size:clamp(23px,1.9vw,29px);padding-bottom:10px;border-bottom:4px solid #ffc72c}
+.pd .peq{margin:10px 0 4px;color:var(--cinza)}#v-erros #listaErros{columns:auto}
+.pd .mais{margin-top:6px}.duv{border-bottom:1px solid var(--fio)}
+.duv summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:3px 14px;align-items:center;padding:15px 6px 15px 0;cursor:pointer;list-style:none}
+.duv summary::-webkit-details-marker{display:none}
+.duv summary b{font:600 20px/1.2 var(--fc)}.duv summary span{grid-column:1;font-size:16.5px;line-height:1.4;color:var(--cinza)}
+.duv summary svg{grid-column:2;grid-row:1/span 2;width:22px;fill:none;stroke:var(--azul);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.duv[open] summary svg{transform:rotate(180deg)}.duv summary:hover b{color:var(--azul)}
+.duv summary:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.duv>div{display:grid;gap:9px;padding:0 0 18px;max-width:64ch}.duv>div p{font-size:16.5px;line-height:1.48}.duv>div .lei{font-size:15px}
+.duv>div a{justify-self:start;padding:6px 0;font:600 16.5px/1.2 var(--fc)}
+.ir-duv{border:0;padding:6px 0;background:none;color:var(--azul);font:inherit;text-decoration:underline;cursor:pointer}
+@media(min-width:900px){.ir-duv{display:none}.pd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* sete abas: 4 em cima e 3 embaixo no celular */
+@media(max-width:700px){.topo nav{grid-template-columns:repeat(12,minmax(0,1fr))!important}.topo nav a{grid-column:span 3}.topo nav a:nth-child(n+5){grid-column:span 4}}
+/* barra superior no computador: abas mais soltas e linha mais grossa */
+@media(min-width:1131px){body.nova .topo .marca{border-right-width:3px}body.nova .topo nav{padding-left:8px}body.nova .topo nav a{padding:0 14px}}
+@media(min-width:1241px){body.nova .topo nav a{padding:0 19px}}
+@media(min-width:861px){.p1{grid-template-columns:repeat(2,minmax(0,1fr))}.p1 .desenho{width:100%;max-width:710px;margin-inline:auto}}
+/* frase até o fim de "protocolar" e rodapé mais estreito, no computador */
+@media(min-width:861px){#prop .p1 .lead{max-width:calc(clamp(40px,5.4vw,86px)*8.15);text-wrap:wrap}body.nova footer{padding-block:13px 15px;font-size:14.5px;line-height:1.4}}
+@media(min-width:1890px){#prop .p1 .lead{max-width:calc(86px*9.95)}}
+/* rodapé: texto de ponta a ponta, sem sobras */
+@media(min-width:861px){body.nova footer .faixa{width:100%;max-width:none;padding-inline:clamp(16px,2.4vw,44px);grid-template-columns:1fr 1fr;column-gap:clamp(24px,2.4vw,44px)}body.nova footer p{max-width:none;font-size:15px;text-align:justify;hyphens:auto}}
+#prop .p1 h1 em{white-space:nowrap}@media(min-width:861px){#prop .p1 h1{font-size:clamp(40px,5.4vw,86px)}#prop .p1 h1 span{display:block;white-space:nowrap}}
+#prop .cota-c text{dominant-baseline:central;font-weight:600;font-size:calc(var(--k)*14px)}
+@container (max-width:399px){.marco{--r:17px;gap:4px}#prop .cota-c text{font-size:calc(var(--k)*12.5px)}}
+/* aba Exemplos */
+body.nova .fim{justify-content:flex-end}
+.topo nav{overflow:visible}
+.topo .grupo{position:relative;display:flex}
+.topo .grupo>button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 13px;border:0;border-radius:0;background:none;color:var(--tinta);font:500 16.5px/1 var(--fc);cursor:pointer}
+.topo .grupo>button svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.topo .grupo.ab>button svg{transform:rotate(180deg)}
+.topo .grupo>button:hover,.topo .grupo.ab>button{color:#ffe08a}
+.topo .grupo.aqui>button{box-shadow:inset 0 -4px var(--azul);font-weight:600}
+.topo .menu{position:absolute;top:100%;left:0;z-index:30;display:none;width:330px;padding:6px 0;background:var(--papel);border:1px solid var(--fio);border-top:3px solid #ffc72c;box-shadow:0 14px 30px rgba(0,0,0,.32)}
+.topo .grupo.ab .menu{display:block}
+body.nova .topo nav .menu a{display:flex;gap:13px;align-items:center;justify-content:flex-start;min-height:58px;padding:8px 18px;border:0;line-height:1.25;color:var(--tinta)}
+body.nova .topo nav .menu a:hover,body.nova .topo nav .menu a:focus-visible{background:color-mix(in srgb,#fff 10%,var(--papel));color:var(--tinta)}
+.topo .menu a[aria-current]{box-shadow:inset 4px 0 #ffc72c!important}
+.topo .menu svg{width:26px;height:26px;flex:none;fill:none;stroke:#ffc72c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.topo .menu b{display:block;font:600 17px/1.2 var(--fc)}.topo .menu small{display:block;margin-top:2px;font:400 14.5px/1.3 var(--fc);color:var(--cinza)}
+@media(min-width:1131px){body.nova .topo .grupo>button{padding:0 14px}}@media(min-width:1241px){body.nova .topo .grupo>button{padding:0 19px}}
+@media(min-width:701px) and (max-width:1130px){.topo .grupo>button{min-height:42px}}
+@media(max-width:700px){body.nova .topo nav>*{grid-column:span 4!important;border-bottom:0}body.nova .topo nav>:nth-child(-n+3){border-bottom:1px solid var(--fio)}.topo .grupo{position:static}.topo .grupo>button{min-height:36px;padding:0 2px;font-size:14.5px}.topo .menu{left:0;right:0;width:auto}body.nova .topo nav .menu a{font-size:16px}}
+@media(max-width:380px){.topo .grupo>button{font-size:13.8px}}
+/* nomes inteiros na barra, menos no celular */
+@media(min-width:701px){body.nova .topo nav .so-pc{display:inline!important}body.nova .topo nav .so-cel{display:none!important}}
+@media(min-width:701px) and (max-width:1130px){body.nova .topo nav>a,body.nova .topo .grupo>button{padding:0 clamp(8px,1.6vw,18px)}}
+@media(min-width:1131px) and (max-width:1240px){body.nova .topo nav{padding-left:3px}body.nova .topo nav>a,body.nova .topo .grupo>button{padding:0 9px;font-size:15.5px}}
+@media(min-width:1131px) and (max-width:1168px){body.nova .topo nav>a,body.nova .topo .grupo>button{padding:0 6.5px}}
+@media(min-width:1241px) and (max-width:1350px){body.nova .topo nav>a,body.nova .topo .grupo>button{padding:0 12px}}
+@media(max-width:700px){body.nova .topo nav>a:nth-of-type(4),body.nova .topo nav>a:nth-of-type(5){grid-column:span 3!important}body.nova .topo nav>.grupo{grid-column:span 6!important}}
+#prop h1 b{font-weight:800}
+/* logos no centro da faixa do botao */
+body.nova .fim{display:grid;grid-template-columns:1fr auto 1fr;gap:16px}
+body.nova .logos-f{--e:1.4;grid-column:2;display:flex;align-items:center;gap:calc(16px*var(--e))}
+body.nova .logos-f img{display:block;flex:none;width:calc(84px*var(--e));height:calc(30px*var(--e))}
+body.nova .logos-f .s{width:calc(99px*var(--e));height:calc(26px*var(--e))}
+body.nova .fim .bot-p{grid-column:3;justify-self:end}
+@media(min-width:801px) and (max-width:1299px){body.nova .fim{grid-template-columns:1fr auto}body.nova .logos-f{grid-column:1;justify-self:center}body.nova .fim .bot-p{grid-column:2}}
+@media(max-width:800px){body.nova .fim{grid-template-columns:1fr;gap:20px}body.nova .logos-f,body.nova .fim .bot-p{grid-column:1}body.nova .logos-f{--e:1.15;order:2;justify-self:center}body.nova .fim .bot-p{justify-self:stretch}}
+/* checks maiores e aviso sublinhado no rodape */
+#prop .p1 .selos-t{gap:11px 28px}
+#prop .p1 .selos-t li{font-size:18px;gap:10px}
+#prop .p1 .selos-t svg{width:22px;height:22px}
+body.nova footer u{text-decoration:underline 2.5px #ffc72c;text-underline-offset:3px}
+@media(max-width:700px){#prop .p1 .selos-t li{font-size:min(17px,4.4vw);gap:8px}#prop .p1 .selos-t svg{width:20px;height:20px}}
+/* botao Protocolar processo */
+.topo .prot{flex:none}
+.topo .prot>button,.topo .prot>button:hover,.topo .prot.ab>button{background:#ffc72c;color:#14171c;font-weight:700}
+.topo .prot>button:hover,.topo .prot.ab>button{background:#ffd866}
+.topo .prot>button:focus-visible{outline:3px solid #14171c;outline-offset:-6px}
+.topo .prot .menu{left:auto;right:0;width:372px;padding:0 0 4px;max-height:calc(100dvh - 64px);overflow:auto}
+.topo .prot .menu p{max-width:none;margin:0}
+.topo .prot .tit{padding:11px 18px 9px;font:500 14.5px/1.3 var(--fc);color:var(--cinza)}
+.topo .prot .av{padding:10px 18px;background:#ffc72c;color:#14171c;font:600 15px/1.35 var(--fc)}
+body.nova .topo .prot .menu a,.topo .prot .nao{display:flex;gap:13px;align-items:center;justify-content:space-between;min-height:54px;padding:8px 18px;border-top:1px solid var(--fio);color:var(--tinta);font:400 16px/1.25 var(--fc);text-decoration:none}
+body.nova .topo .prot .menu a:hover,body.nova .topo .prot .menu a:focus-visible{background:color-mix(in srgb,#fff 10%,var(--papel));color:var(--tinta)}
+.topo .prot .menu a:focus-visible{outline:3px solid #ffc72c;outline-offset:-3px}
+.topo .prot .menu a svg{width:20px;height:20px}
+.topo .prot .nao{display:block;opacity:.72}.topo .prot .nao b{text-decoration:line-through}
+body.nova .topo .prot .menu .seu{box-shadow:inset 5px 0 #ffc72c;background:color-mix(in srgb,#ffc72c 14%,var(--papel))}
+.topo .prot .seu i{display:block;margin-bottom:2px;font:600 13.5px/1.2 var(--fc);color:#ffc72c}
+.topo .prot .nsei b{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1131px){body.nova .topo .prot>button{padding:0 20px}}
+@media(min-width:701px) and (max-width:1130px){body.nova .topo .prot>button{min-height:52px;padding:0 18px}}
+.topo .marca,.topo nav>.grupo>button{white-space:nowrap}
+@media(min-width:701px) and (max-width:860px){.topo .prot .pr-c{display:none}}
+@media(max-width:1350px) and (min-width:1131px){.topo .prot .pr-c{display:none}body.nova .topo .prot>button{padding:0 14px}}
+@media(max-width:700px){.topo .prot .pr-c{display:none}body.nova .topo nav>*{grid-column:span 3!important}body.nova .topo nav>:nth-child(-n+4){border-bottom:1px solid var(--fio)}body.nova .topo nav>.grupo.prot{grid-column:span 3!important}.topo .prot>button{gap:4px}.topo .prot>button svg{width:12px;height:12px}.topo .prot .menu{left:0;right:0;width:auto;max-height:calc(100dvh - 128px)}}
+/* com o botao Protocolar, as abas nunca sao espremidas: muda so o respiro entre elas */
+@media(min-width:701px){.topo nav>.grupo{flex:none}}
+@media(min-width:1351px) and (max-width:1439px){body.nova .topo nav>a,body.nova .topo nav>.grupo>button{padding:0 12px}}
+@media(min-width:1241px) and (max-width:1290px){body.nova .topo nav>a,body.nova .topo nav>.grupo>button{padding:0 9.5px}}
+@media(min-width:1169px) and (max-width:1200px){body.nova .topo nav>a,body.nova .topo nav>.grupo>button{padding:0 7.5px}}
+@media(min-width:1131px) and (max-width:1168px){.topo .logos{padding:0 9px;gap:10px}body.nova .topo .prot>button{padding:0 11px}}
+/* check list: uma coluna, direto para baixo; na tela larga, o nome fica à esquerda e a explicação à direita */
+@media screen and (min-width:900px){.item{padding-right:14px}.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:0 clamp(20px,2.4vw,44px);align-items:start}.it .forte-t{display:table;margin:6px 0 0}.it p{max-width:88ch}}
+/* pagamento das taxas: botao que ainda nao funciona */
+.taxa-b{margin:8px 0 4px;gap:8px 14px}.bot.breve{min-height:40px;padding:6px 12px;font-size:16px;border-style:dashed;border-color:var(--cinza);color:var(--cinza);cursor:not-allowed}.bot.breve:hover{background:var(--papel)}.bot.breve i{font:600 13px/1 var(--fc);padding:5px 8px;border-radius:999px;background:#ffc72c;color:#14171c}.taxa-b .peq{flex:1 1 240px;margin:0}
+/* check list em caixas que abrem no clique */
+.cxs{display:grid;gap:10px;margin:6px 0 4px}.cx{border:1.5px solid var(--fio);border-radius:4px;background:var(--papel)}.cx[open]{border-color:var(--tinta)}
+.cx summary{display:flex;align-items:center;gap:6px 14px;min-height:64px;padding:11px 16px;cursor:pointer;list-style:none}.cx summary::-webkit-details-marker{display:none}.cx summary:hover{background:var(--azul-f)}
+.cx summary>span{flex:1;min-width:0}.cx summary b{display:block;font:600 20px/1.25 var(--fc)}.cx summary small{display:block;margin-top:2px;font-size:15px;line-height:1.35;color:var(--cinza)}
+.cx summary em{flex:none;font:600 14.5px/1.3 var(--fc);color:var(--azul)}.cx summary .forte-t{flex:none;margin:0;font-style:normal}.cx summary svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.cx[open] summary svg{transform:rotate(180deg)}
+.cx .itens{border-top:1px solid var(--fio);padding:0 6px}.cx .item:last-child{border-bottom:0}
+@media(max-width:560px){.cx summary{flex-wrap:wrap;padding:11px 12px}.cx summary>span{flex:1 1 calc(100% - 40px)}.cx summary svg{order:1}.cx summary .forte-t,.cx summary em{order:2}}
+@media(prefers-reduced-motion:reduce){.cx summary svg{transition:none}}
+@media print{.cxs{display:block}.cx{border:0}.cx summary{min-height:0;padding:10px 0 2px;break-after:avoid}.cx summary :is(svg,em,small){display:none}}
+/* Zona e indices: uma aba, dois passos */
+@media(min-width:1131px) and (max-width:1168px){body.nova .topo nav>a,body.nova .topo nav>.grupo>button{padding:0 5.2px}}@media(min-width:1169px) and (max-width:1200px){body.nova .topo nav>a,body.nova .topo nav>.grupo>button{padding:0 6.2px}}
+.dois{display:grid;grid-template-columns:1fr 1fr;max-width:620px;margin:0 0 20px}
+.dois a{display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 16px;border:1.5px solid var(--cinza);color:var(--tinta);font:500 17.5px/1.15 var(--fc);text-decoration:none}
+.dois a+a{border-left:0}.dois a:hover{background:var(--azul-f)}
+.dois a i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--azul);color:var(--sobre);font:700 15px/1 var(--fc)}
+.dois a b{font-weight:700}.dois a b:not(:empty)::before{content:': '}
+.dois a[aria-current]{background:var(--azul);border-color:var(--azul);color:var(--sobre);font-weight:600}.dois a[aria-current] i{background:var(--sobre);color:var(--azul)}
+.dois a:focus-visible{outline:3px solid var(--azul);outline-offset:2px;z-index:1}
+@media(max-width:480px){.dois a{padding:6px 9px;gap:8px;font-size:15.5px}.dois a i{width:24px;height:24px;font-size:13.5px}}
+@media(max-width:700px){body.nova .topo nav>a[href="#documentos"],body.nova .topo nav>a[href="#zona"],body.nova .topo nav>.grupo.prot{grid-column:span 4!important}body.nova .topo nav>a[href="#processo"],body.nova .topo nav>a[href="#arquivos"]{grid-column:span 3!important}body.nova .topo nav>.grupo:not(.prot){grid-column:span 6!important;border-bottom:0}}
+/* rodape sempre no fim da janela, mesmo com pouco conteudo; em tela longa, no fim da pagina */
+@media screen{body.nova{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body.nova>*{flex:none}body.nova>main{flex:1 0 auto;min-width:0}}
+/* Como apresentar: calcada e foto com errado e certo, e um teste para o proprio lote */
+.ap{display:grid;gap:28px}.ap>.pilha{min-width:0;align-content:start}.ap-2{margin-top:30px}.ap-e h2{margin:0 0 12px}.ap-c{margin-bottom:14px}.ap-e .lei{max-width:none}
+.conf-ap{border:1.5px solid #dcb23a;background:color-mix(in srgb,#ffc72c 9%,var(--papel));padding:18px 18px 20px}
+.conf-ap .exemplo svg[role=img]{border-width:1.5px}.conf-ap .carimbo-doc{background:var(--papel)}
+.ap .par{align-items:start}.ap .par figcaption{align-items:flex-start}
+.ap-c .cx>p{margin:0;padding:12px 16px 14px;border-top:1px solid var(--fio);max-width:none;font-size:16px}
+.ap-c .cx summary b{font-size:18px}.ap-c{align-items:start}
+.onde{margin:0}.onde b{font-size:21px}
+@media(min-width:861px){.ap{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px clamp(26px,2.6vw,46px)}#v-calcada .ap{grid-template-rows:auto 1fr}#v-calcada .conf-ap{grid-column:2;grid-row:1/3}.ap-2{grid-template-columns:1fr 1fr}.ap-c{grid-template-columns:1fr 1fr}.ap .marcas{grid-template-columns:1fr 1fr;gap:12px 30px}}
+/* nota do GTP, na conta de índices */
+.medida{align-content:start}.gtp>div{display:grid;gap:7px;min-width:0;color:var(--tinta)}.gtp p,.gtp ul{margin:0}.gtp ul{padding-left:20px}.gtp li+li{margin-top:3px}
+/* limpar: canto superior direito de Zona, Índices e Check list. Sem nada preenchido, some mas guarda o lugar, para o título não pular */
+.abre.lp{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
+.abre.lp>p{grid-column:1/-1;max-width:none}
+.limpa-t{grid-area:1/2;align-self:start;gap:0;white-space:nowrap}
+.limpa-t svg{width:18px;height:18px;margin-right:7px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2}
+.limpa-t.off{visibility:hidden}
+@media(max-width:700px){.limpa-t span{display:none}.abre.lp{column-gap:10px}}
+@media print{.limpa-t{display:none}}
+/* contato */
+.contato{display:grid;gap:28px clamp(28px,4vw,64px);align-items:start}
+@media(min-width:861px){.contato{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ct-p{display:grid;gap:16px;padding:clamp(18px,2vw,28px);border:1.5px solid var(--tinta);border-top:6px solid #ffc72c;border-radius:3px}
+.ct-n{margin:0;font:700 clamp(32px,4vw,46px)/1 var(--fc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct-p dl{margin:4px 0 0}.ct-p dd{overflow-wrap:anywhere}
+.bot.zap{background:#147a41;border-color:#147a41;color:#fff}.bot.zap:hover{background:#0f6535}
+.bot.zap svg{width:22px;height:22px;flex:none;fill:currentColor}
+.ct-o ul{list-style:none;margin:12px 0 0;padding:0;border-top:1.5px solid var(--tinta)}
+.ct-o li{padding:13px 0;border-bottom:1px solid var(--fio)}
+.ct-o li b{font:600 18px/1.25 var(--fc)}.ct-o li p{margin:3px 0 0}
+.so-tela{margin:0}@media print{.so-tela{display:none}}
+/* barra com a aba Contato */
+@media(min-width:1131px) and (max-width:1350px){body.nova .topo nav .so-pc{display:none!important}body.nova .topo nav .so-cel{display:inline!important}}
+@media(max-width:700px){body.nova .topo nav{display:flex!important;flex-wrap:wrap}body.nova .topo nav>*{flex:1 1 auto;min-width:0}body.nova .topo nav>a[href="#documentos"],body.nova .topo nav>a[href="#zona"],body.nova .topo nav>.grupo.prot{flex:1 1 33%}body.nova .topo nav>a[href="#processo"]{border-bottom:0}}
+@media(min-width:1351px) and (max-width:1439px){body.nova .topo nav>a,body.nova .topo nav>.grupo>button{padding:0 8.5px}}
+@media(min-width:1440px) and (max-width:1535px){body.nova .topo nav>a,body.nova .topo nav>.grupo>button{padding:0 13px}}
+@media(min-width:701px) and (max-width:920px){body.nova .topo nav .so-pc{display:none!important}body.nova .topo nav .so-cel{display:inline!important}body.nova .topo nav>a,body.nova .topo nav>.grupo>button{padding:0 clamp(7px,1.2vw,12px)}}
+</style>
+</head><body class="nova cor-f fx-graf">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="hac" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--azul)" stroke-width="2.6"/></pattern>
 <pattern id="hacc" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--fio)" stroke-width="2.4"/></pattern>
@@ -363,86 +585,101 @@ footer p{max-width:86ch}
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Projeto Conforme, início"><svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="9"/><g class="traco"><rect x="9" y="7.5" width="22" height="25" rx="1.2" stroke-width="2.3"/><path d="M9 26.5h22" stroke-width="1.7" stroke-dasharray="2.4 2.1"/><path d="M14 15.8l4.2 4.2 7.6-8.3" stroke-width="3.2"/></g></svg><span>Projeto <b>Conforme</b></span></a>
   <nav aria-label="Ferramentas">
-    <a href="#documentos"><span class="so-pc">Abertura de processo</span><span class="so-cel">Abertura</span></a><a href="#processo"><span class="so-pc">Guia do processo</span><span class="so-cel">Guia</span></a><a href="#zona">Zona</a><a href="#calculadora">Índices</a><a href="#calcada">Calçada</a><a href="#foto"><span class="so-pc">Foto e carimbo</span><span class="so-cel">Foto</span></a><a href="#arquivos">Arquivos</a><a href="#erros"><span class="so-pc">O que mais volta</span><span class="so-cel">Mais volta</span></a>
+    <a href="#documentos">Check list</a><a href="#zona">Zona e índices</a><div class="grupo"><button type="button" aria-expanded="false" aria-controls="mExemplos">Como apresentar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="menu" id="mExemplos"><a href="#calcada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7"></path></svg><span><b>Calçada</b><small>As faixas, o piso tátil e a nota da prancha</small></span></a><a href="#foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7"></path></svg><span><b>Foto do lote</b><small>Com a coordenada e a data</small></span></a><a href="#carimbo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 14h18M12 14v6M6 17h3M15 17h3"></path></svg><span><b>Carimbo</b><small>Onde pode ir a assinatura digital</small></span></a></div></div><a href="#processo"><span class="so-pc">Guia do processo</span><span class="so-cel">Guia</span></a><a href="#arquivos">Arquivos</a><a href="#contato">Contato</a>
   </nav>
 <!-- marca:ini -->
   <div class="logos"><img class="p cl" src="marca/prefeitura.png" alt="Prefeitura de Cacoal" title="Prefeitura de Cacoal"><img class="p es" src="marca/prefeitura-claro.png" alt="Prefeitura de Cacoal" title="Prefeitura de Cacoal"><img class="s cl" src="marca/semplan.png" alt="SEMPLAN, Secretaria Municipal de Planejamento" title="SEMPLAN, Secretaria Municipal de Planejamento"><img class="s es" src="marca/semplan-claro.png" alt="SEMPLAN, Secretaria Municipal de Planejamento" title="SEMPLAN, Secretaria Municipal de Planejamento"></div>
 <!-- marca:fim -->
   <button type="button" class="tema" id="bTema" aria-label="Mudar para o tema escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="iTema" d=""/></svg></button>
+  <div class="grupo prot"><button type="button" aria-expanded="false" aria-controls="mProt"><span>Protocolar<span class="pr-c"> processo</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="menu" id="mProt"></div></div>
 </header>
+<script>
+// Menus da barra: abrem no clique, no toque, no teclado e ao passar o mouse. Os links do Protocolar vêm de ferramentas.js (menuProt).
+{
+  const nav = document.querySelector('.topo nav'), pr = document.querySelector('.topo .prot'), ex = nav.querySelector('.grupo'), cel = matchMedia('(max-width:700px)');
+  const suspenso = g => {
+    const b = g.querySelector('button'); let toque = false, espera;
+    const abrir = s => { clearTimeout(espera); g.classList.toggle('ab', s); b.setAttribute('aria-expanded', s); };
+    g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') abrir(true); });
+    g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') espera = setTimeout(() => abrir(false), 180); });
+    b.addEventListener('pointerdown', e => { toque = e.pointerType !== 'mouse'; });
+    b.addEventListener('click', e => { abrir(e.detail && !toque ? true : !g.classList.contains('ab')); });
+    g.addEventListener('keydown', e => { if (e.key === 'Escape') { abrir(false); b.focus(); } });
+    g.addEventListener('focusout', e => { if (e.relatedTarget && !g.contains(e.relatedTarget)) abrir(false); });
+    document.addEventListener('pointerdown', e => { if (!g.contains(e.target)) abrir(false); });
+    g.querySelector('.menu').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; abrir(false); if (a.hash === location.hash) scrollTo(0, 0); });
+    return abrir;
+  };
+  suspenso(ex); const abrirPr = suspenso(pr);
+  const marca = () => ex.classList.toggle('aqui', ['#calcada', '#foto', '#carimbo'].includes(location.hash)); addEventListener('hashchange', marca); marca();
+  // Protocolar: no computador fecha a barra, à direita; no celular entra na primeira linha das abas.
+  const poe = () => cel.matches ? nav.querySelector('a[href="#zona"]').after(pr) : document.querySelector('.topo').append(pr); cel.addEventListener('change', poe); poe();
+  document.addEventListener('click', e => { if (!e.target.closest('a[href="#protocolar"]')) return; e.preventDefault(); abrirPr(true); pr.querySelector('button').focus({ preventScroll: true }); });
+}
+</script>
 
 <main>
 <section class="vista" id="v-inicio">
-  <div class="prancha">
-    <div class="planta" id="planta"><div class="desenho">
+<div id="prop"><div class="p1"><div class="p-tx"><h1><span>Do <b>check list</b> ao</span> <span><b>protocolo</b>, tudo</span> <span>em <em>um só lugar</em></span></h1><p class="lead">O que precisa para cada tipo de projeto, os arquivos certos para baixar, as dúvidas mais comuns com o artigo da lei e o link direto para abrir o processo.</p><div class="acoes"><a class="bot cheio" href="#documentos">Ver o check list</a><a class="bot" href="#zona">Conferir zona e índices</a></div><ul class="selos-t"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"></path></svg>Sem cadastro e sem custo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"></path></svg>O que você digita não sai do seu aparelho</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"></path></svg>Código de Obras, Plano Diretor e&nbsp;Uso&nbsp;do&nbsp;Solo</li></ul></div><div class="planta"><div class="desenho">
       <!-- Em escala: 25 unidades = 1 m. Lote de 12 x 30 m; casa de 6,64 x 14,46 m (96 m²); recuo de frente de 3 m até a cobertura. O desenho continua para cima do quadro (telas altas). -->
-      <svg viewBox="0 0 760 600" aria-label="Implantação de uma casa em um lote de 12 metros de frente, com recuo de frente de 3 metros até a cobertura, área permeável, vaga e calçada" role="img">
-        <!-- vizinhos -->
-        <g fill="none" stroke="var(--fio)" stroke-width="2">
-          <path d="M-10 425H230M530 425H770M-10-325H230M530-325H770M230-325V-1200M530-325V-1200"/>
-          <path d="M8 70H150V300H84V262H8ZM-10-250H120V-90H-10ZM604-20H742V236H656V190H604ZM620-270H770V-130H620ZM266-420H446V-700H266ZM20-400H170V-640H20ZM590-390H730V-600H590ZM266-800H446V-1090H266ZM20-760H170V-1000H20ZM590-720H730V-1010H590Z" fill="url(#hacc)"/>
-        </g>
-        <!-- rua e calçada -->
-        <rect x="-10" y="500" width="780" height="110" fill="var(--rua)"/>
-        <path d="M-10 578H770" stroke="var(--cinza)" stroke-width="3" stroke-dasharray="34 24"/>
-        <path d="M-10 481H770M-10 444H770" stroke="var(--fio)" stroke-width="1.6"/>
-        <path d="M-10 500H770" stroke="var(--tinta)" stroke-width="4"/>
-        <!-- lote -->
-        <rect x="230" y="-325" width="300" height="750" fill="var(--folha)"/>
-        <path d="M230 350H442V425H230ZM230-325H530V-90H268V350H230Z" fill="url(#gra)"/>
-        <path d="M456 352V500M482 352V500M500 352V500M526 352V500" stroke="var(--fio)" stroke-width="2"/>
-        <!-- foto: campo de visão -->
-        <path d="M150 556L262 304L432 398Z" fill="var(--azul)" opacity=".13"/>
-        <path d="M150 556L262 304M150 556L432 398" stroke="var(--azul)" stroke-width="1.6" stroke-dasharray="7 6"/>
-        <!-- casa: telhado de quatro águas -->
-        <path d="M284-19H450V342H284Z" fill="var(--sombra)"/>
-        <rect x="268" y="-35" width="166" height="361" fill="var(--azul-f)"/><rect x="268" y="-35" width="166" height="361" fill="url(#hac)" stroke="var(--tinta)" stroke-width="5"/>
-        <path d="M268-35L351 48L434-35M351 48V243M268 326L351 243L434 326" stroke="var(--tinta)" stroke-width="2.2" fill="none"/>
-        <path d="M256-59H446V350H256Z" fill="none" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="11 7"/>
-        <g class="claro" text-anchor="middle"><text x="351" y="138">Casa</text><text class="l2" x="351" y="138">96,00 m²</text></g>
-        <!-- limites do lote -->
-        <rect x="230" y="-325" width="300" height="750" fill="none" stroke="var(--tinta)" stroke-width="3" stroke-dasharray="26 7 5 7"/>
-        <use href="#carro" x="468" y="226" width="46" height="108"/>
-        <use href="#arv" x="286" y="354" width="62" height="62"/><use href="#arv" x="40" y="322" width="92" height="92"/><use href="#arv" x="650" y="318" width="98" height="98"/>
-        <use href="#arv" x="404" y="-268" width="104" height="104"/><use href="#arv" x="256" y="-206" width="74" height="74"/>
-        <use href="#arv" x="252" y="459" width="36" height="36"/><use href="#arv" x="556" y="459" width="36" height="36"/>
-        <!-- cotas: o texto da cota vertical acompanha a linha, fora da divisa -->
-        <g stroke="var(--tinta)" stroke-width="1.5" fill="none">
-          <path d="M446 350H576M530 425H576M568 342V433M561 357L575 343M561 432L575 418"/>
-          <path d="M230 425V548M530 425V548M222 540H538M223 547L237 533M523 547L537 533"/>
-          <path d="M222 190H276M224 196L236 184M262 196L274 184"/>
-        </g>
-        <text transform="translate(549 387.500) rotate(-90)" text-anchor="middle" dominant-baseline="central">3,00</text><text x="380" y="532" text-anchor="middle">12,00</text><text x="216" y="191" text-anchor="end" dominant-baseline="central">1,50</text>
-        <!-- câmera -->
-        <g transform="translate(150 556) rotate(-32)"><path d="M-17-11H-7L-3-18H7L11-11H19V13H-17Z" fill="var(--papel)" stroke="var(--azul)" stroke-width="3"/><circle cx="1" cy="1" r="7" fill="none" stroke="var(--azul)" stroke-width="3"/></g>
-      </svg>
-      <a class="chamada" href="#zona" style="left:1.5%;top:4%">Em que zona está?</a>
-      <a class="chamada" href="#calculadora" style="right:3%;top:8%">Quanto posso ocupar?</a>
-      <a class="chamada" href="#calculadora" style="right:3%;top:42%" aria-label="Recuo até a cobertura"><span class="lg">Recuo até a cobertura</span><span class="ct">Recuos</span></a>
-      <a class="chamada" href="#foto" style="left:3%;bottom:15%">A foto serve?</a>
-      <a class="chamada" href="#calcada" style="right:3%;bottom:4%" aria-label="Calçada: 1,50 m livre"><span class="lg">Calçada: 1,50 m livre</span><span class="ct">Calçada</span></a>
-    </div></div>
-    <div class="quadro">
-      <div class="titulo">
-        <p class="sobre-t"><span>Cacoal · RO</span></p>
-        <h1 class="chave">Confira seu projeto antes de <em>protocolar</em></h1>
-        <p class="lead">Zona do lote, índices, recuos, foto e documentos conferidos em poucos minutos, com o artigo da lei ao lado.</p>
-        <div class="acoes"><a class="bot cheio" href="#documentos">Abrir um processo</a><a class="bot" href="#zona">Conferir a zona do lote</a></div>
-        <ul class="selos-t" aria-label="Como funciona">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>Sem cadastro e sem custo</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>O que você digita não sai do seu aparelho</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg>Código de Obras e Lei de Uso do Solo</li>
-        </ul>
-        <p class="peq">Ferramenta de apoio para agilizar o processo e evitar as pendências mais comuns. Não substitui a análise da SEMPLAN: em qualquer divergência, prevalece a legislação.</p>
-      </div>
-      <nav class="campos" id="campos" aria-label="Escolha uma ferramenta"></nav>
-    </div>
-  </div>
-  <div class="faixa" id="maisVolta"></div>
+      <svg viewBox="0 0 760 600" aria-label="Implantação de uma casa em lote de esquina: recuo de 3 metros na frente principal e de 1,50 metro na outra rua, calçada com piso tátil contínuo nas duas ruas, rampas de pedestre na esquina e entrada de carro longe dela" role="img">
+    <g fill="none" stroke="var(--fio)" stroke-width="2">
+      <path d="M-400 400H200M-400-350H500M-100 400V-1200M200-350V-1200"></path>
+      <path d="M-60 70H150V300H84V262H-60ZM-60-250H120V-90H-60ZM-340 40H-150V290H-340ZM-340-290H-170V-80H-340ZM240-400H440V-660H240ZM-60-400H150V-640H-60ZM240-760H440V-1050H240ZM-60-760H150V-1000H-60Z" fill="url(#hacc)"></path>
+    </g>
+    <path d="M-400 475H500A75 75 0 0 0 575 400V-1200H1400V900H-400Z" fill="var(--rua)"></path>
+    <path d="M1400 475H900A75 75 0 0 1 825 400V-1200H1400Z" fill="var(--folha)" stroke="var(--tinta)" stroke-width="4"></path>
+    <path d="M1400 400H900V-1200" fill="none" stroke="var(--fio)" stroke-width="2"></path>
+    <g stroke="var(--cinza)" stroke-width="3" stroke-dasharray="34 24"><path d="M405 578H-400M910 578H1400M700 284V-1200"></path></g>
+    <path d="M583 300H694" stroke="var(--papel)" stroke-width="9"></path>
+    <g fill="var(--papel)" stroke="var(--fio)" stroke-width="1"><rect x="425" y="486" width="75" height="11"></rect><rect x="425" y="507" width="75" height="11"></rect><rect x="425" y="528" width="75" height="11"></rect><rect x="425" y="549" width="75" height="11"></rect><rect x="425" y="570" width="75" height="11"></rect><rect x="425" y="591" width="75" height="11"></rect><rect x="425" y="612" width="75" height="11"></rect><rect x="425" y="633" width="75" height="11"></rect><rect x="587" y="325" width="11" height="75"></rect><rect x="608" y="325" width="11" height="75"></rect><rect x="629" y="325" width="11" height="75"></rect><rect x="650" y="325" width="11" height="75"></rect><rect x="671" y="325" width="11" height="75"></rect><rect x="692" y="325" width="11" height="75"></rect><rect x="713" y="325" width="11" height="75"></rect><rect x="734" y="325" width="11" height="75"></rect><rect x="755" y="325" width="11" height="75"></rect><rect x="776" y="325" width="11" height="75"></rect><rect x="797" y="325" width="11" height="75"></rect></g>
+    <g fill="none">
+      <path d="M-400 409.400H500A9.400 9.400 0 0 0 509.400 400V-1200" stroke="var(--folha)" stroke-width="19"></path>
+      <path d="M-400 437.500H500A37.500 37.500 0 0 0 537.500 400V-1200" stroke="color-mix(in srgb,var(--azul) 12%,var(--folha))" stroke-width="37.500"></path>
+      <path d="M-400 465.600H500A65.600 65.600 0 0 0 565.600 400V-1200" stroke="color-mix(in srgb,var(--verde) 26%,var(--folha))" stroke-width="18.800"></path>
+      <path d="M-400 418.800H500A18.800 18.800 0 0 0 518.800 400V-1200M-400 456.200H500A56.200 56.200 0 0 0 556.200 400V-1200" stroke="var(--fio)" stroke-width="1.500"></path>
+      <path d="M-400 475H500A75 75 0 0 0 575 400V-1200" stroke="var(--tinta)" stroke-width="4"></path>
+    </g>
+    <path d="M198 475L207 456H265L274 475Z" fill="var(--via)" stroke="var(--tinta)" stroke-width="1.600"></path><path d="M207 456V475M265 456V475" stroke="var(--tinta)" stroke-width="1.300"></path><path d="M200 475H272" stroke="var(--cinza)" stroke-width="4"></path>
+    <g fill="var(--folha)" stroke="var(--tinta)" stroke-width="1.600" stroke-linejoin="round"><path d="M431 475L443 441H481L493 475ZM443 441V475M481 441V475"></path><path d="M575 331L541 343V381L575 393ZM541 343H575M541 381H575"></path></g>
+    <path d="M432 475H492M575 332V392" stroke="var(--cinza)" stroke-width="4"></path>
+    <path d="M462 469V449M455 456L462 448L469 456M569 362H549M556 355L548 362L556 369" fill="none" stroke="var(--tinta)" stroke-width="1.800"></path>
+    <path d="M-400 430H500A30 30 0 0 0 530 400V-1200" fill="none" stroke="#f2c200" stroke-width="8"></path><path d="M-400 430H500A30 30 0 0 0 530 400V-1200" fill="none" stroke="#b58f00" stroke-width="1.500"></path>
+    <path d="M443 426H481V439H443ZM526 343H539V381H526Z" fill="#f2c200"></path><path d="M447 432.500H480M532.500 347V380" stroke="#8a6d00" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 7.500"></path>
+    <rect x="200" y="-350" width="300" height="750" fill="var(--folha)"></rect>
+    <path d="M200-350H500V400H412V325H376V400H272V170H200Z" fill="url(#gra)"></path>
+    <path d="M206 170H266V400H206Z" fill="var(--via)" opacity=".55"></path><path d="M206 400V170H266V400M206 400V418M266 400V418" fill="none" stroke="var(--fio)" stroke-width="2"></path>
+    <path d="M378 325V418M410 325V418M378 344H410M378 363H410M378 382H410M378 400H410" fill="none" stroke="var(--fio)" stroke-width="2"></path>
+    <path d="M100 495L296 294L462 325Z" fill="var(--azul)" opacity=".13"></path><path d="M100 495L296 294M100 495L462 325" stroke="var(--azul)" stroke-width="1.600" stroke-dasharray="7 6"></path>
+    <g transform="translate(12.500 24)"><path d="M300-44H466V317H300Z" fill="var(--sombra)"></path>
+    <rect x="284" y="-60" width="166" height="361" fill="var(--azul-f)"></rect><rect x="284" y="-60" width="166" height="361" fill="url(#hac)" stroke="var(--tinta)" stroke-width="5"></rect>
+    <path d="M284-60L367 23L450-60M367 23V218M284 301L367 218L450 301" stroke="var(--tinta)" stroke-width="2.200" fill="none"></path>
+    <path d="M272-84H462.500V325H272Z" fill="none" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="11 7"></path>
+    <g class="claro" text-anchor="middle"><text x="367" y="113">Casa</text><text class="l2" x="367" y="113">96,00 m²</text></g></g>
+    <rect x="200" y="-350" width="300" height="750" fill="none" stroke="var(--tinta)" stroke-width="3" stroke-dasharray="26 7 5 7"></rect>
+    <use href="#carro" x="213" y="212" width="46" height="108"></use>
+    <use href="#arv" x="450" y="353" width="42" height="42"></use><use href="#arv" x="376" y="-300" width="104" height="104"></use><use href="#arv" x="226" y="-240" width="78" height="78"></use><use href="#arv" x="212" y="60" width="46" height="46"></use>
+    <use href="#arv" x="312" y="447" width="36" height="36"></use><use href="#arv" x="-14" y="447" width="36" height="36"></use><use href="#arv" x="547" y="132" width="36" height="36"></use><use href="#arv" x="547" y="-150" width="36" height="36"></use><use href="#arv" x="547" y="-400" width="36" height="36"></use>
+    <use href="#arv" x="-20" y="306" width="86" height="86"></use>
+    <g stroke="var(--tinta)" stroke-width="1.500" fill="none"><path d="M306 317V408M299 332L313 318M299 407L313 393M454 262H508M456 268L468 256M494 268L506 256"></path></g>
+    <g class="claro"><text x="319" y="376" dominant-baseline="central">3,00</text><text transform="translate(488 252) rotate(-90)" dominant-baseline="central">1,50</text></g>
+    <path d="M492-30H583M495-25L505-35M513.800-25L523.800-35M551.200-25L561.200-35M570-25L580-35" stroke="var(--tinta)" stroke-width="1.500" fill="none"></path><g class="cota-c"><text transform="translate(509.400-38) rotate(-90)">0,75</text><text transform="translate(545-22) rotate(-90)" text-anchor="end">1,50</text><text transform="translate(566-38) rotate(-90)">0,75</text></g>
+    <g class="guia-m"><path d="M644 30H462M92 115H200M644 205H537"></path><circle cx="462" cy="30" r="5"></circle><circle cx="200" cy="115" r="5"></circle><circle cx="537" cy="205" r="5"></circle></g></svg>
+      
+      
+      
+      
+      
+    <a class="marco" href="#zona" aria-label="Zona do lote" style="left:12.11%;top:19.17%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13"></path></svg></i><span><b class="lg">Zona do lote</b><b class="ct">Zona</b></span></a><a class="marco" href="#calculadora" aria-label="Índices e recuos" style="left:84.74%;top:5.00%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8h9v13M1 21h22M18 8v13M15.500 8h5M8 12v5"></path></svg></i><span><b class="lg">Índices e recuos</b><b class="ct">Índices</b></span></a><a class="marco" href="#calcada" aria-label="Calçada" style="left:84.74%;top:34.17%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7"></path></svg></i><span><b class="lg">Calçada</b><b class="ct">Calçada</b></span></a><a class="marco" href="#foto" aria-label="Foto do lote" style="left:13.16%;top:82.50%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7"></path></svg></i><span><b class="lg">Foto do lote</b><b class="ct">Foto</b></span></a></div></div></div><section class="passos"><h2>Seu processo em 4 passos</h2><ol><li><i>1</i><b>Veja o que precisa</b><p>O check list do seu tipo de processo, e se a atividade precisa de EIV.</p><div class="ir"><a href="#documentos">Ver o check list</a></div></li><li><i>2</i><b>Baixe os arquivos certos</b><p>Requerimento, termo, laudo e outros modelos da SEMPLAN, além das leis.</p><div class="ir"><a href="#arquivos">Ir para os arquivos</a></div></li><li><i>3</i><b>Tire as dúvidas</b><p>A resposta pronta, com o artigo da lei ao lado.</p><div class="ir"><a href="#duvidas">Ver as dúvidas mais comuns</a></div></li><li><i>4</i><b>Abra o processo</b><p>Escolha o tipo e use o link direto para o sistema da Prefeitura.</p><div class="ir"><a href="#protocolar">Ir para o protocolo</a></div></li></ol><div class="fim">
+<!-- marca:ini -->
+<div class="logos-f" aria-hidden="true"><img src="marca/prefeitura-claro.png" alt=""><img class="s" src="marca/semplan-claro.png" alt=""></div>
+<!-- marca:fim -->
+<a class="bot-p" href="#erros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L22 20H2ZM12 10v4M12 16.800v.4"></path></svg><span><b>O que mais gera pendência?</b><small>Tire suas dúvidas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div></section></div>
 </section>
 
 <section class="vista" id="v-zona" hidden><div class="faixa">
-  <div class="abre"><h1>Em que zona está o lote</h1><p>Toque no lote dentro do mapa. Ou cole a coordenada, o link do Google Maps ou o nome da rua.</p></div>
+  <nav class="dois" aria-label="Zona e índices"><a href="#zona"><i>1</i><span>Ache a zona<b data-zona></b></span></a><a href="#calculadora"><i>2</i><span>Calcule os índices</span></a></nav>
+  <div class="abre lp"><h1>Em que zona está o lote</h1> <button type="button" class="bot fino limpa-t off" id="zLimpa" aria-label="Limpar a zona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500v5.500h5.500M5.400 10a7.600 7.600 0 1 1-.6 5"/></svg>Limpar<span>&nbsp;a zona</span></button><p>Toque no lote dentro do mapa. Ou cole a coordenada, o link do Google Maps ou o nome da rua.</p></div>
   <div class="duas">
     <div class="mapa"><canvas id="mapa" tabindex="0" role="application" aria-label="Mapa de zonas de Cacoal. Setas movem, mais e menos aproximam, Enter marca o centro."></canvas>
       <div class="zoom"><button type="button" id="mMais" aria-label="Aproximar">+</button><button type="button" id="mMenos" aria-label="Afastar">−</button></div>
@@ -457,7 +694,8 @@ footer p{max-width:86ch}
 </div></section>
 
 <section class="vista" id="v-calculadora" hidden><div class="faixa">
-  <div class="abre"><h1>Índices, recuos e vagas</h1><p>Preencha e a conta sai na hora, com o artigo da lei ao lado de cada resultado. É uma conta de apoio: confira sempre com a lei.</p></div>
+  <nav class="dois" aria-label="Zona e índices"><a href="#zona"><i>1</i><span>Ache a zona<b data-zona></b></span></a><a href="#calculadora"><i>2</i><span>Calcule os índices</span></a></nav>
+  <div class="abre lp"><h1>Índices, recuos e vagas</h1> <button type="button" class="bot fino limpa-t off" id="cLimpa" aria-label="Limpar os índices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500v5.500h5.500M5.400 10a7.600 7.600 0 1 1-.6 5"/></svg>Limpar<span>&nbsp;os índices</span></button><p>Preencha e a conta sai na hora, com o artigo da lei ao lado de cada resultado. É uma conta de apoio: confira sempre com a lei.</p></div>
   <div class="duas">
     <form class="pilha" id="fCalc" autocomplete="off"></form>
     <div class="pilha" id="rCalc" aria-live="polite"></div>
@@ -466,53 +704,63 @@ footer p{max-width:86ch}
 </div></section>
 
 <section class="vista" id="v-foto" hidden><div class="faixa">
-  <div class="abre"><h1>Foto e carimbo</h1><p>Como tem que ficar a foto do lote e onde pode ir o selo da assinatura digital.</p></div>
-  <div class="abre"><h2>A foto do lote</h2><p>A lei pede foto da frente do lote com coordenadas geográficas e data. Sem a coordenada, o projeto volta: é uma das pendências que mais aparecem.</p></div>
-  <div class="duas">
+  <div class="abre"><h1>Foto do lote</h1><p>A lei pede foto da frente do lote com coordenadas geográficas e data. É pela coordenada que a análise confirma em que zona o lote está. Sem ela, o projeto volta.</p></div>
+  <div class="ap">
     <div class="pilha">
-      <figure class="exemplo">
-        <svg viewBox="0 0 600 380" role="img" aria-label="Exemplo de foto que serve: a frente do lote vista da rua, com a coordenada e a data escritas no canto de baixo da foto">
+      <div class="exemplo"><div class="par">
+        <figure class="exemplo"><svg viewBox="0 0 600 380" role="img" aria-label="Exemplo de foto não conforme: a mesma frente do lote, sem coordenada e sem data"><use href="#cena"/><g stroke="#d92a2a" stroke-width="16" stroke-linecap="round"><path d="M200 110L400 270M400 110L200 270"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Não conforme: sem coordenada e sem data</figcaption></figure>
+        <figure class="exemplo"><svg viewBox="0 0 600 380" role="img" aria-label="Exemplo de foto conforme: a frente do lote vista da rua, com a coordenada e a data escritas no canto de baixo da foto">
           <defs><symbol id="cena" viewBox="0 0 600 380"><rect width="600" height="380" fill="#bcd9ef"/><path d="M0 150Q90 120 190 140T400 128T600 140V380H0Z" fill="#8bb174"/><path d="M0 300H600V380H0Z" fill="#7d7f82"/><path d="M0 292H600V304H0Z" fill="#c9c6bd"/><path d="M0 340H600" stroke="#f2f2f2" stroke-width="4" stroke-dasharray="34 26"/><path d="M118 292L150 170H450L482 292Z" fill="#a7c48a"/><g stroke="#6b5a45" stroke-width="5"><path d="M150 170V292M450 170V292M118 292V250M482 292V250"/></g><path d="M150 186H450" stroke="#6b5a45" stroke-width="2.5" stroke-dasharray="7 5"/><g fill="#d9d2c3" stroke="#8a8170" stroke-width="2"><path d="M30 178H110V292H30Z"/><path d="M490 166H590V292H490Z"/></g><path d="M22 180L70 140L118 180Z" fill="#b5654a"/><path d="M482 168L540 124L598 168Z" fill="#b5654a"/><circle cx="535" cy="62" r="26" fill="#fff4c2"/></symbol></defs><use href="#cena"/>
           <rect x="14" y="244" width="352" height="122" rx="6" fill="#000" opacity=".66"/>
           <g fill="#fff" font-family="Segoe UI,Arial,sans-serif"><text x="30" y="282" font-size="27" font-weight="700">-11,438612, -61,447215</text><text x="30" y="318" font-size="25">22/12/2026  09:41</text><text x="30" y="350" font-size="20" opacity=".85">Cacoal - RO</text></g>
           <g fill="none" stroke="#d92a2a" stroke-width="4"><rect x="22" y="254" width="336" height="38" rx="5"/></g>
           <g font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><circle cx="390" cy="272" r="19" fill="#d92a2a"/><text x="390" y="280" fill="#fff">2</text><circle cx="390" cy="315" r="19" fill="var(--azul)"/><text x="390" y="323" fill="var(--sobre)">3</text><circle cx="300" cy="226" r="19" fill="var(--azul)"/><text x="300" y="234" fill="var(--sobre)">1</text></g>
           <path d="M371 273H360" stroke="#d92a2a" stroke-width="4"/><path d="M371 314H262" stroke="var(--azul)" stroke-width="3"/>
-        </svg>
-        <figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Assim serve</figcaption>
-      </figure>
+        </svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Conforme: os dados escritos na foto</figcaption></figure>
+      </div></div>
       <ol class="marcas">
         <li><span><b>Frente do lote</b>, tirada da rua, mostrando o terreno inteiro.</span></li>
         <li class="obr"><span><b>Coordenada geográfica escrita na foto.</b> É um dos itens que mais faltam. Sem ela, o projeto volta.</span></li>
         <li><span><b>Data</b> em que a foto foi tirada.</span></li>
       </ol>
-      <figure class="exemplo" style="max-width:300px">
-        <svg viewBox="0 0 600 380" role="img" aria-label="Exemplo de foto que volta: a mesma frente do lote, sem coordenada e sem data"><use href="#cena"/><g stroke="#d92a2a" stroke-width="16" stroke-linecap="round"><path d="M200 110L400 270M400 110L200 270"/></g></svg>
-        <figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Sem coordenada e data: volta</figcaption>
-      </figure>
     </div>
+    <div class="pilha conf-ap">
+      <h2>A coordenada cai no seu lote?</h2>
+      <form id="fCoord"><label class="cp" for="coordF">Copie os números que aparecem na foto</label><div class="junto" style="margin-top:6px"><input type="text" id="coordF" autocomplete="off" enterkeyhint="go" placeholder="-11,438612, -61,447215"><button class="bot cheio">Conferir</button></div></form>
+      <div class="pilha" id="rCoord" aria-live="polite"><p class="dica" style="margin:0">Mostra a zona, o setor e a quadra daquele ponto, para você comparar com a matrícula antes de protocolar.</p></div>
+    </div>
+  </div>
+  <div class="ap ap-2">
     <div class="pilha">
-      <h2>Como pôr a coordenada na foto</h2>
+      <h2>Como tirar a foto</h2>
       <ol class="lista-ok">
         <li>Use um aplicativo de câmera que escreve a coordenada e a data na própria foto. Na loja do celular, procure por <b>câmera GPS</b> ou <b>timestamp</b>.</li>
         <li>Fotografe na frente do lote, com a localização do celular ligada.</li>
         <li>Confira se os números aparecem na foto antes de juntar ao processo.</li>
       </ol>
-      <h2 style="padding-top:10px">Por que a coordenada some</h2>
+    </div>
+    <div class="pilha">
+      <h2>Bom saber</h2>
       <dl>
+        <div><dt>Onde anexar</dt><dd>No campo &ldquo;Outros documentos&rdquo;. Pode ir em arquivo separado: não precisa estar na prancha.</dd></div>
         <div><dt>Passou pelo WhatsApp</dt><dd>O envio normal apaga a coordenada guardada no arquivo. Com ela escrita na foto, não se perde.</dd></div>
         <div><dt>Câmera sem permissão</dt><dd>Ligue a localização antes de fotografar. Foto antiga não ganha coordenada depois.</dd></div>
       </dl>
       <p class="lei">Lei 5.586/2025 (Código de Obras), art. 45, VIII e §1º.</p>
     </div>
   </div>
-  <div class="abre parte" id="assinatura"><h2>O carimbo e a assinatura digital</h2><p>O selo da assinatura não pode ficar em cima dos dados da prancha.</p></div>
+  <div class="partilha" data-link="foto" data-t="Foto do lote sem coordenada e data faz o projeto voltar. Veja como tem que ser:"></div>
+</div></section>
+
+<section class="vista" id="v-carimbo" hidden><div class="faixa">
+  <div class="abre"><h1>Carimbo e assinatura digital</h1><p>O selo da assinatura não pode ficar em cima dos dados da prancha.</p></div>
   <div class="duas" id="seloEx">
     <div class="pilha">
       <figure class="exemplo"><div class="par">
-        <figure class="exemplo"><svg viewBox="0 0 300 260" role="img" aria-label="Errado: o selo da assinatura digital está em cima do nome e do CPF no carimbo"><use href="#carimbo"/><g transform="translate(62 38) scale(.8)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Volta</figcaption></figure>
-        <figure class="exemplo"><svg viewBox="0 0 300 260" role="img" aria-label="Certo: o mesmo selo, do mesmo tamanho, está no espaço em branco das assinaturas, sem cobrir dados"><use href="#carimbo"/><g transform="translate(138 191.500) scale(.8)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Serve</figcaption></figure>
+        <figure class="exemplo"><svg viewBox="0 0 300 260" role="img" aria-label="Não conforme: o selo do gov.br, que tem fundo branco, está em cima do nome e do CPF e apaga os dados do carimbo"><use href="#desCarimbo"/><g transform="translate(50 36) scale(.3103)"><use href="#selo"/></g><rect x="50" y="36" width="180" height="54.300" fill="none" stroke="#d92a2a" stroke-width="2"/></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Não conforme</figcaption></figure>
+        <figure class="exemplo"><svg viewBox="0 0 300 260" role="img" aria-label="Conforme: o mesmo selo, do mesmo tamanho, está no espaço em branco das assinaturas, sem cobrir dados"><use href="#desCarimbo"/><g transform="translate(108 194) scale(.3103)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Conforme</figcaption></figure>
       </div></figure>
+      <p class="peq" style="margin:0">Nome, CPF e assinatura são fictícios.</p><p style="margin:0"><a class="bot cheio" href="https://projetoconforme.github.io/arquivos/modelo-carimbo-semplan.dwg" download><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar o modelo de carimbo (DWG)</a></p>
     </div>
     <div class="pilha">
       <ul class="lista-ok">
@@ -526,14 +774,14 @@ footer p{max-width:86ch}
     </div>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <symbol id="carimbo" viewBox="0 0 300 260"><rect width="300" height="260" fill="#fff"/><g fill="none" stroke="#222" stroke-width="2"><rect x="8" y="8" width="284" height="244"/><path d="M8 56H292M8 98H292M8 140H292M8 182H292M150 98V140"/></g><g font-family="Arial,sans-serif" fill="#222"><text x="16" y="25" font-size="12">PROPRIETÁRIO</text><text x="16" y="46" font-size="17" font-weight="700">JOSÉ DA SILVA</text><text x="16" y="72" font-size="12">CPF</text><text x="16" y="91" font-size="17" font-weight="700">000.000.000-00</text><text x="16" y="114" font-size="12">ZONA · LOTE</text><text x="16" y="133" font-size="17" font-weight="700">ZH3 · 12</text><text x="158" y="114" font-size="12">ÁREA</text><text x="158" y="133" font-size="17" font-weight="700">96,00 m²</text><text x="16" y="156" font-size="12">RESP. TÉCNICO</text><text x="16" y="175" font-size="17" font-weight="700">CAU A000000-0</text><text x="16" y="199" font-size="12">ASSINATURAS</text></g></symbol>
-    <symbol id="selo" viewBox="0 0 180 64" width="180" height="64"><rect x="1" y="1" width="178" height="62" rx="6" fill="#e9f0fb" stroke="#1351b4" stroke-width="2"/><text x="12" y="25" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#1351b4">gov.br</text><text x="12" y="44" font-family="Arial,sans-serif" font-size="10.5" fill="#1351b4">Documento assinado</text><text x="12" y="57" font-family="Arial,sans-serif" font-size="10.5" fill="#1351b4">digitalmente</text></symbol>
+    <symbol id="desCarimbo" viewBox="0 0 300 260"><rect width="300" height="260" fill="#fff"/><g fill="none" stroke="#222" stroke-width="2"><rect x="8" y="8" width="284" height="244"/><path d="M8 56H292M8 98H292M8 140H292M8 182H292M150 98V140"/></g><g font-family="Arial,sans-serif" fill="#222"><text x="16" y="25" font-size="12">PROPRIETÁRIO</text><text x="16" y="46" font-size="17" font-weight="700">JOSÉ DA SILVA</text><text x="16" y="72" font-size="12">CPF</text><text x="16" y="91" font-size="17" font-weight="700">000.000.000-00</text><text x="16" y="114" font-size="12">ZONA · LOTE</text><text x="16" y="133" font-size="17" font-weight="700">ZH3 · 12</text><text x="158" y="114" font-size="12">ÁREA</text><text x="158" y="133" font-size="17" font-weight="700">96,00 m²</text><text x="16" y="156" font-size="12">RESP. TÉCNICO</text><text x="16" y="175" font-size="17" font-weight="700">CAU A000000-0</text><text x="16" y="199" font-size="12">ASSINATURAS</text></g></symbol>
+    <symbol id="selo" viewBox="0 0 580 175" width="580" height="175"><rect width="580" height="175" fill="#fff"/><image x="3" y="40" width="172" height="84" href="data:image/png;base64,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"/><g font-family="'Source Sans 3','Source Sans Pro','Noto Sans','Open Sans','Segoe UI',Arial,sans-serif" font-size="24" fill="#2b2b2b"><text x="186" y="32" textLength="352" lengthAdjust="spacingAndGlyphs">Documento assinado digitalmente</text><text x="186" y="75" font-weight="700" fill="#111">JOSÉ DA SILVA</text><text x="186" y="103" textLength="320" lengthAdjust="spacingAndGlyphs">Data: 22/12/2026 09:41:12-0300</text><text x="186" y="131.500" textLength="372" lengthAdjust="spacingAndGlyphs">Verifique em https://validar.iti.gov.br</text></g></symbol>
   </defs></svg>
-  <div class="partilha" data-link="foto" data-t="Foto sem coordenada e selo da assinatura em cima dos dados fazem o projeto voltar. Veja como tem que ser:"></div>
+  <div class="partilha" data-link="carimbo" data-t="Selo da assinatura digital em cima dos dados do carimbo faz o projeto voltar. Veja onde ele pode ficar:"></div>
 </div></section>
 
 <section class="vista" id="v-documentos" hidden><div class="faixa">
-  <div class="abre"><h1>Guia de abertura de processo</h1><p>Escolha o tipo, veja o que juntar e vá direto para o protocolo.</p></div>
+  <div class="abre lp"><h1>Check list para abrir o processo</h1> <button type="button" class="bot fino limpa-t off" id="dLimpa" aria-label="Limpar o check list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500v5.500h5.500M5.400 10a7.600 7.600 0 1 1-.6 5"/></svg>Limpar<span>&nbsp;o check list</span></button><p>Escolha o tipo, veja o que juntar e vá direto para o protocolo.</p></div>
   <fieldset id="tipos"></fieldset>
   <details class="mais" id="reparo"><summary>É só reparo, pintura ou reforma simples? Veja se precisa de alvará</summary><div id="rReparo"></div></details>
   <form id="fDoc" autocomplete="off" hidden></form>
@@ -549,7 +797,7 @@ footer p{max-width:86ch}
       </ul>
       <p class="lei">Regra de análise da SEMPLAN.</p>
     </div>
-  <div class="partilha" data-link="documentos" data-t="Guia de abertura de processo em Cacoal: o que juntar em cada tipo, se precisa de EIV e o link do protocolo:"></div>
+  <div class="partilha" data-link="documentos" data-t="Check list para abrir processo em Cacoal: o que juntar em cada tipo, se precisa de EIV e o link do protocolo:"></div>
 </div></section>
 
 <section class="vista" id="v-processo" hidden><div class="faixa">
@@ -558,9 +806,9 @@ footer p{max-width:86ch}
   <p class="peq" style="margin:10px 0 0">Simplificado: construção ou regularização residencial ou comercial de até 750 m² e até 2 pavimentos (sem contar o subsolo), sem análise de outro órgão e sem EIV. Acima de 750 m² ou de 2 pavimentos, ou com EIV: convencional, que no protocolo se chama Normal. Área pública, de preservação, sem zoneamento ou imóvel protegido: especial (Lei 5.586/2025, art. 32; Lei 5.502/2024, arts. 6º e 10). O fluxo mostra o caminho mais comum; cada caso segue o Código de Obras.</p><p class="legenda-f"><span><span class="bola v"></span> Você faz</span><span><span class="bola p"></span> A Prefeitura faz</span></p>
   <div class="duas">
     <div>
-      <ol class="fluxo" data-f="nova"><li class="v"><h3>Protocolo eletrônico <span class="quem v">Você</span></h3><p>Abra o processo no sistema da Prefeitura com o requerimento e todos os documentos da lista.</p><p><a href="#documentos">Ver o check list e o link do protocolo</a></p><p class="lei">Lei 5.586/2025, arts. 44 e 45.</p></li><li class="p"><h3>Conferência dos documentos <span class="quem p">Prefeitura</span></h3><p><span class="chip">Até 5 dias úteis</span></p><div class="desvio para"><b>Faltou documento da lista?</b> O pedido é indeferido e arquivado, e é preciso abrir outro processo.</div><p class="lei">Lei 5.586/2025, art. 37, caput e §1º.</p></li><li class="v"><h3>Taxas <span class="quem v">Você</span></h3><p>Pague as guias das taxas emitidas pela Prefeitura e junte o comprovante no processo. O processo só segue com as taxas recolhidas.</p><p class="lei">Lei 5.586/2025, art. 41.</p></li><li class="p"><h3>Alvará de Construção <span class="quem p">Prefeitura</span></h3><p>No simplificado o alvará sai <b>antes</b> da análise do projeto. Se a análise pedir correção, a obra segue o projeto corrigido. Vale 2 anos. Sem alvará a obra não pode começar.</p><p class="lei">Lei 5.586/2025, arts. 40, 41 e 47.</p></li><li class="p"><h3>Análise do projeto <span class="quem p">Prefeitura</span></h3><p>Zona, recuos, ocupação, permeabilidade, coeficiente, vagas, esgoto e calçada.</p><div class="desvio volta"><b>Comunique-se:</b> a SEMPLAN lista o que corrigir. Responda em até 30 dias corridos, contados da data da análise; dá para pedir prorrogação por igual período, com justificativa, sujeita à aceitação do técnico. Sem resposta no prazo, o pedido é indeferido. O limite é de 5 Comunique-se por processo: atingido o limite, o pedido é indeferido e arquivado, e é preciso abrir outro processo, com novas taxas.</div><p><span class="chip">Respondido o Comunique-se: a Prefeitura se manifesta em até 15 dias úteis (casa unifamiliar) ou 30 (demais obras)</span></p><div class="desvio volta"><b>A área aumentou?</b> Apresente projeto substitutivo com novo requerimento, o comprovante das taxas complementares e as demais peças técnicas.</div><p class="lei">Lei 5.586/2025, arts. 37, §§2º, 3º e 5º, 38, 39 e 46.</p></li><li class="p"><h3>Projeto aprovado <span class="quem p">Prefeitura</span></h3><p>Sai o parecer de aprovação e o processo vai para a Fiscalização de Obras e Posturas. Se algum dado do alvará mudou, ele é corrigido antes.</p></li><li class="v"><h3>Obra <span class="quem v">Você</span></h3><p>Mantenha o alvará na obra (pode ser no celular) e construa conforme o projeto aprovado. Mudou o projeto? Aprove o novo antes.</p><p class="lei">Lei 5.586/2025, arts. 28 e 90.</p></li><li class="entre"><div class="desvio"><b>Alterou o projeto aprovado?</b> Em caso de alteração do projeto aprovado, deverá ser apresentada a documentação necessária (requerimento, ART ou RRT, projeto, memorial descritivo e demais documentos pertinentes em que conste a alteração), para que seja emitida a taxa de reanálise e reconduzido o processo.</div></li><li class="v"><h3>Pedido de Habite-se <span class="quem v">Você</span></h3><p>Com a obra concluída, as instalações funcionando e a calçada pronta e acessível, junte o Laudo de Habite-se com o relatório fotográfico, a declaração conjunta do proprietário e do responsável técnico e a ART, RRT ou TRT do laudo.</p><p><a href="#arquivos">Modelo do laudo em Arquivos</a></p><p class="lei">Lei 5.586/2025, art. 95, §§1º, 2º, 4º e 5º.</p></li><li class="p fim"><h3>Vistoria e Carta de Habite-se <span class="quem p">Prefeitura</span></h3><p>A Fiscalização vistoria, emite o Termo de Conclusão de Obra e atualiza o cadastro do IPTU.</p><p><span class="chip">Habite-se até 10 dias úteis após o laudo</span></p><p class="lei">Lei 5.586/2025, art. 95, §§3º e 10.</p></li></ol>
-      <ol class="fluxo" data-f="conv" hidden><li class="v"><h3>Protocolo eletrônico <span class="quem v">Você</span></h3><p>Abra o processo no sistema da Prefeitura com o requerimento e todos os documentos da lista.</p><p><a href="#documentos">Ver o check list e o link do protocolo</a></p><p class="lei">Lei 5.586/2025, arts. 44 e 45.</p></li><li class="p"><h3>Conferência dos documentos <span class="quem p">Prefeitura</span></h3><p><span class="chip">Até 5 dias úteis</span></p><div class="desvio para"><b>Faltou documento da lista?</b> O pedido é indeferido e arquivado, e é preciso abrir outro processo.</div><p class="lei">Lei 5.586/2025, art. 37, caput e §1º.</p></li><li class="v"><h3>Taxas <span class="quem v">Você</span></h3><p>Pague as guias das taxas emitidas pela Prefeitura e junte o comprovante no processo. O processo só segue com as taxas recolhidas.</p><p class="lei">Lei 5.586/2025, arts. 41 a 43.</p></li><li class="p"><h3>Análise do projeto <span class="quem p">Prefeitura</span></h3><p>Projeto arquitetônico: zona, recuos, ocupação, permeabilidade, coeficiente, vagas, esgoto e calçada.</p><p>Com EIV, também o estudo, analisado pelo Grupo Técnico Permanente e/ou pelo CONCIDADE. No especial, também as autorizações dos órgãos (Bombeiros, Agevisa, Sedam e outros).</p><div class="desvio volta"><b>Comunique-se:</b> a SEMPLAN lista o que corrigir. Responda em até 30 dias corridos, contados da data da análise; dá para pedir prorrogação por igual período, com justificativa, sujeita à aceitação do técnico. Sem resposta no prazo, o pedido é indeferido. O limite é de 5 Comunique-se por processo: atingido o limite, o pedido é indeferido e arquivado, e é preciso abrir outro processo, com novas taxas.</div><p><span class="chip">Respondido o Comunique-se: a Prefeitura se manifesta em até 15 dias úteis (casa unifamiliar) ou 30 (demais obras)</span></p><div class="desvio volta"><b>A área aumentou?</b> Apresente projeto substitutivo com novo requerimento, o comprovante das taxas complementares e as demais peças técnicas.</div><p class="lei">Lei 5.586/2025, arts. 37, §§2º, 3º e 5º, 38, 39 e 46.</p></li><li class="p"><h3>Projeto aprovado <span class="quem p">Prefeitura</span></h3><p>Sai o parecer de aprovação.</p></li><li class="p"><h3>Alvará e Fiscalização <span class="quem p">Prefeitura</span></h3><p>Emitido o alvará, o processo vai para a Fiscalização de Obras e Posturas. Vale 2 anos; a obra só começa com ele.</p><p class="lei">Lei 5.586/2025, arts. 40, 42, 43 e 47.</p></li><li class="v"><h3>Obra <span class="quem v">Você</span></h3><p>Mantenha o alvará na obra (pode ser no celular) e construa conforme o projeto aprovado. Mudou o projeto? Aprove o novo antes.</p><p class="lei">Lei 5.586/2025, arts. 28 e 90.</p></li><li class="entre"><div class="desvio"><b>Alterou o projeto aprovado?</b> Em caso de alteração do projeto aprovado, deverá ser apresentada a documentação necessária (requerimento, ART ou RRT, projeto, memorial descritivo e demais documentos pertinentes em que conste a alteração), para que seja emitida a taxa de reanálise e reconduzido o processo.</div></li><li class="v"><h3>Pedido de Habite-se <span class="quem v">Você</span></h3><p>Com a obra concluída, as instalações funcionando e a calçada pronta e acessível, junte o Laudo de Habite-se com o relatório fotográfico, a declaração conjunta do proprietário e do responsável técnico e a ART, RRT ou TRT do laudo.</p><p><a href="#arquivos">Modelo do laudo em Arquivos</a></p><p class="lei">Lei 5.586/2025, art. 95, §§1º, 2º, 4º e 5º.</p></li><li class="p fim"><h3>Vistoria e Carta de Habite-se <span class="quem p">Prefeitura</span></h3><p>A Fiscalização vistoria, emite o Termo de Conclusão de Obra e atualiza o cadastro do IPTU.</p><p><span class="chip">Habite-se até 10 dias úteis após o laudo</span></p><p class="lei">Lei 5.586/2025, art. 95, §§3º e 10.</p></li></ol>
-      <ol class="fluxo" data-f="reg" hidden><li class="v"><h3>Protocolo eletrônico <span class="quem v">Você</span></h3><p>Abra o processo no sistema da Prefeitura com o requerimento, os documentos da lista e o projeto da obra como ela está. <b>O Laudo de Habite-se e a ART ou RRT do laudo já vão no protocolo</b>: alvará e Habite-se são pedidos juntos.</p><p><a href="#documentos">Ver o check list e o link do protocolo</a></p><p class="lei">Lei 5.586/2025, arts. 36, parágrafo único, 44 e 45.</p></li><li class="p"><h3>Conferência dos documentos <span class="quem p">Prefeitura</span></h3><p><span class="chip">Até 5 dias úteis</span></p><div class="desvio para"><b>Faltou documento da lista?</b> O pedido é indeferido e arquivado, e é preciso abrir outro processo.</div><p class="lei">Lei 5.586/2025, art. 37, caput e §1º.</p></li><li class="v"><h3>Taxas <span class="quem v">Você</span></h3><p>Pague as guias das taxas emitidas pela Prefeitura e junte o comprovante no processo. O processo só segue com as taxas recolhidas.</p><p class="lei">Lei 5.586/2025, arts. 41 a 43.</p></li><li class="p"><h3>Análise do projeto <span class="quem p">Prefeitura</span></h3><p>Os mesmos parâmetros da obra nova, com duas exceções: construção principal anterior às leis de 2024 não precisa cumprir a permeabilidade (IN 01/2025), e obra pronta sem embargo nem pedido de licença anterior ou negado não precisa do coeficiente mínimo (IN 03/2025). Casa pronta, sem reforma nem ampliação: a calçada como está não impede a aprovação (orientação da SEMPLAN).</p><div class="desvio volta"><b>Comunique-se:</b> a SEMPLAN lista o que corrigir. Responda em até 30 dias corridos, contados da data da análise; dá para pedir prorrogação por igual período, com justificativa, sujeita à aceitação do técnico. Sem resposta no prazo, o pedido é indeferido. O limite é de 5 Comunique-se por processo: atingido o limite, o pedido é indeferido e arquivado, e é preciso abrir outro processo, com novas taxas.</div><p><span class="chip">Respondido o Comunique-se: a Prefeitura se manifesta em até 15 dias úteis (casa unifamiliar) ou 30 (demais obras)</span></p><div class="desvio volta"><b>A área aumentou?</b> Apresente projeto substitutivo com novo requerimento, o comprovante das taxas complementares e as demais peças técnicas.</div><p class="lei">Lei 5.586/2025, arts. 37, §§2º, 3º e 5º, 38, 39 e 46.</p></li><li class="p fim"><h3>Alvará, vistoria e Habite-se <span class="quem p">Prefeitura</span></h3><p>Alvará e Carta de Habite-se são pedidos juntos e saem no mesmo processo. Para o Habite-se, a Fiscalização vistoria a obra, emite o Termo de Conclusão e atualiza o cadastro do IPTU.</p><p><span class="chip">Habite-se até 10 dias úteis após o laudo</span></p><p class="lei">Lei 5.586/2025, arts. 36, parágrafo único, e 95.</p></li></ol>
+      <ol class="fluxo" data-f="nova"><li class="v"><h3>Protocolo eletrônico <span class="quem v">Você</span></h3><p>Abra o processo no sistema da Prefeitura com o requerimento e todos os documentos da lista.</p><p><a href="#documentos">Ver o check list e o link do protocolo</a></p><p>O sistema pede cadastro, com login e senha. <a href="https://cacoal.oxy.elotech.com.br/governo-digital/" target="_blank" rel="noopener">Abrir o sistema da Prefeitura</a></p><div data-taxa></div><p class="lei">Lei 5.586/2025, arts. 41, 44 e 45.</p></li><li class="p"><h3>Conferência dos documentos <span class="quem p">Prefeitura</span></h3><p><span class="chip">Até 5 dias úteis</span></p><div class="desvio para"><b>Faltou documento da lista?</b> O pedido é indeferido e arquivado, e é preciso abrir outro processo.</div><p class="lei">Lei 5.586/2025, art. 37, caput e §1º.</p></li><li class="p"><h3>Alvará de Construção <span class="quem p">Prefeitura</span></h3><p>No simplificado o alvará sai <b>antes</b> da análise do projeto. Se a análise pedir correção, a obra segue o projeto corrigido. Vale 2 anos. Sem alvará a obra não pode começar.</p><p class="lei">Lei 5.586/2025, arts. 40, 41 e 47.</p></li><li class="p"><h3>Análise do projeto <span class="quem p">Prefeitura</span></h3><p>Zona, recuos, ocupação, permeabilidade, coeficiente, vagas, esgoto e calçada.</p><div class="desvio volta"><b>Comunique-se:</b> a SEMPLAN lista o que corrigir. Responda em até 30 dias corridos, contados da data da análise; dá para pedir prorrogação por igual período, com justificativa, sujeita à aceitação do técnico. Sem resposta no prazo, o pedido é indeferido. O limite é de 5 Comunique-se por processo: atingido o limite, o pedido é indeferido e arquivado, e é preciso abrir outro processo, com novas taxas.</div><p><span class="chip">Respondido o Comunique-se: a Prefeitura se manifesta em até 15 dias úteis (casa unifamiliar) ou 30 (demais obras)</span></p><div class="desvio volta"><b>A área aumentou?</b> Apresente projeto substitutivo com novo requerimento, o comprovante das taxas complementares e as demais peças técnicas.</div><p class="lei">Lei 5.586/2025, arts. 37, §§2º, 3º e 5º, 38, 39 e 46.</p></li><li class="p"><h3>Projeto aprovado <span class="quem p">Prefeitura</span></h3><p>Sai o parecer de aprovação e o processo vai para a Fiscalização de Obras e Posturas. Se algum dado do alvará mudou, ele é corrigido antes.</p></li><li class="v"><h3>Obra <span class="quem v">Você</span></h3><p>Mantenha o alvará na obra (pode ser no celular) e construa conforme o projeto aprovado. Mudou o projeto? Aprove o novo antes.</p><p class="lei">Lei 5.586/2025, arts. 28 e 90.</p></li><li class="entre"><div class="desvio"><b>Alterou o projeto aprovado?</b> Em caso de alteração do projeto aprovado, deverá ser apresentada a documentação necessária (requerimento, ART ou RRT, projeto, memorial descritivo e demais documentos pertinentes em que conste a alteração), para que seja emitida a taxa de reanálise e reconduzido o processo.</div></li><li class="v"><h3>Pedido de Habite-se <span class="quem v">Você</span></h3><p>Com a obra concluída, as instalações funcionando e a calçada pronta e acessível, junte o Laudo de Habite-se com o relatório fotográfico, a declaração conjunta do proprietário e do responsável técnico e a ART, RRT ou TRT do laudo.</p><p><a href="#arquivos">Modelo do laudo em Arquivos</a></p><p class="lei">Lei 5.586/2025, art. 95, §§1º, 2º, 4º e 5º.</p></li><li class="p fim"><h3>Vistoria e Carta de Habite-se <span class="quem p">Prefeitura</span></h3><p>A Fiscalização vistoria, emite o Termo de Conclusão de Obra e atualiza o cadastro do IPTU.</p><p><span class="chip">Habite-se até 10 dias úteis após o laudo</span></p><p class="lei">Lei 5.586/2025, art. 95, §§3º e 10.</p></li></ol>
+      <ol class="fluxo" data-f="conv" hidden><li class="v"><h3>Protocolo eletrônico <span class="quem v">Você</span></h3><p>Abra o processo no sistema da Prefeitura com o requerimento e todos os documentos da lista.</p><p><a href="#documentos">Ver o check list e o link do protocolo</a></p><p>O sistema pede cadastro, com login e senha. <a href="https://cacoal.oxy.elotech.com.br/governo-digital/" target="_blank" rel="noopener">Abrir o sistema da Prefeitura</a></p><div data-taxa></div><p class="lei">Lei 5.586/2025, arts. 41 a 45.</p></li><li class="p"><h3>Conferência dos documentos <span class="quem p">Prefeitura</span></h3><p><span class="chip">Até 5 dias úteis</span></p><div class="desvio para"><b>Faltou documento da lista?</b> O pedido é indeferido e arquivado, e é preciso abrir outro processo.</div><p class="lei">Lei 5.586/2025, art. 37, caput e §1º.</p></li><li class="p"><h3>Análise do projeto <span class="quem p">Prefeitura</span></h3><p>Projeto arquitetônico: zona, recuos, ocupação, permeabilidade, coeficiente, vagas, esgoto e calçada.</p><p>Com EIV, também o estudo, analisado pelo Grupo Técnico Permanente e/ou pelo CONCIDADE. No especial, também as autorizações dos órgãos (Bombeiros, Agevisa, Sedam e outros).</p><div class="desvio volta"><b>Comunique-se:</b> a SEMPLAN lista o que corrigir. Responda em até 30 dias corridos, contados da data da análise; dá para pedir prorrogação por igual período, com justificativa, sujeita à aceitação do técnico. Sem resposta no prazo, o pedido é indeferido. O limite é de 5 Comunique-se por processo: atingido o limite, o pedido é indeferido e arquivado, e é preciso abrir outro processo, com novas taxas.</div><p><span class="chip">Respondido o Comunique-se: a Prefeitura se manifesta em até 15 dias úteis (casa unifamiliar) ou 30 (demais obras)</span></p><div class="desvio volta"><b>A área aumentou?</b> Apresente projeto substitutivo com novo requerimento, o comprovante das taxas complementares e as demais peças técnicas.</div><p class="lei">Lei 5.586/2025, arts. 37, §§2º, 3º e 5º, 38, 39 e 46.</p></li><li class="p"><h3>Projeto aprovado <span class="quem p">Prefeitura</span></h3><p>Sai o parecer de aprovação.</p></li><li class="p"><h3>Alvará e Fiscalização <span class="quem p">Prefeitura</span></h3><p>Emitido o alvará, o processo vai para a Fiscalização de Obras e Posturas. Vale 2 anos; a obra só começa com ele.</p><p class="lei">Lei 5.586/2025, arts. 40, 42, 43 e 47.</p></li><li class="v"><h3>Obra <span class="quem v">Você</span></h3><p>Mantenha o alvará na obra (pode ser no celular) e construa conforme o projeto aprovado. Mudou o projeto? Aprove o novo antes.</p><p class="lei">Lei 5.586/2025, arts. 28 e 90.</p></li><li class="entre"><div class="desvio"><b>Alterou o projeto aprovado?</b> Em caso de alteração do projeto aprovado, deverá ser apresentada a documentação necessária (requerimento, ART ou RRT, projeto, memorial descritivo e demais documentos pertinentes em que conste a alteração), para que seja emitida a taxa de reanálise e reconduzido o processo.</div></li><li class="v"><h3>Pedido de Habite-se <span class="quem v">Você</span></h3><p>Com a obra concluída, as instalações funcionando e a calçada pronta e acessível, junte o Laudo de Habite-se com o relatório fotográfico, a declaração conjunta do proprietário e do responsável técnico e a ART, RRT ou TRT do laudo.</p><p><a href="#arquivos">Modelo do laudo em Arquivos</a></p><p class="lei">Lei 5.586/2025, art. 95, §§1º, 2º, 4º e 5º.</p></li><li class="p fim"><h3>Vistoria e Carta de Habite-se <span class="quem p">Prefeitura</span></h3><p>A Fiscalização vistoria, emite o Termo de Conclusão de Obra e atualiza o cadastro do IPTU.</p><p><span class="chip">Habite-se até 10 dias úteis após o laudo</span></p><p class="lei">Lei 5.586/2025, art. 95, §§3º e 10.</p></li></ol>
+      <ol class="fluxo" data-f="reg" hidden><li class="v"><h3>Protocolo eletrônico <span class="quem v">Você</span></h3><p>Abra o processo no sistema da Prefeitura com o requerimento, os documentos da lista e o projeto da obra como ela está. <b>O Laudo de Habite-se e a ART ou RRT do laudo já vão no protocolo</b>: alvará e Habite-se são pedidos juntos.</p><p><a href="#documentos">Ver o check list e o link do protocolo</a></p><p>O sistema pede cadastro, com login e senha. <a href="https://cacoal.oxy.elotech.com.br/governo-digital/" target="_blank" rel="noopener">Abrir o sistema da Prefeitura</a></p><div data-taxa></div><p class="lei">Lei 5.586/2025, arts. 36, parágrafo único, e 41 a 45.</p></li><li class="p"><h3>Conferência dos documentos <span class="quem p">Prefeitura</span></h3><p><span class="chip">Até 5 dias úteis</span></p><div class="desvio para"><b>Faltou documento da lista?</b> O pedido é indeferido e arquivado, e é preciso abrir outro processo.</div><p class="lei">Lei 5.586/2025, art. 37, caput e §1º.</p></li><li class="p"><h3>Análise do projeto <span class="quem p">Prefeitura</span></h3><p>Os mesmos parâmetros da obra nova, com duas exceções: construção principal anterior às leis de 2024 não precisa cumprir a permeabilidade (IN 01/2025), e obra pronta sem embargo nem pedido de licença anterior ou negado não precisa do coeficiente mínimo (IN 03/2025). Casa pronta, sem reforma nem ampliação: a calçada como está não impede a aprovação (orientação da SEMPLAN).</p><div class="desvio volta"><b>Comunique-se:</b> a SEMPLAN lista o que corrigir. Responda em até 30 dias corridos, contados da data da análise; dá para pedir prorrogação por igual período, com justificativa, sujeita à aceitação do técnico. Sem resposta no prazo, o pedido é indeferido. O limite é de 5 Comunique-se por processo: atingido o limite, o pedido é indeferido e arquivado, e é preciso abrir outro processo, com novas taxas.</div><p><span class="chip">Respondido o Comunique-se: a Prefeitura se manifesta em até 15 dias úteis (casa unifamiliar) ou 30 (demais obras)</span></p><div class="desvio volta"><b>A área aumentou?</b> Apresente projeto substitutivo com novo requerimento, o comprovante das taxas complementares e as demais peças técnicas.</div><p class="lei">Lei 5.586/2025, arts. 37, §§2º, 3º e 5º, 38, 39 e 46.</p></li><li class="p fim"><h3>Alvará, vistoria e Habite-se <span class="quem p">Prefeitura</span></h3><p>Alvará e Carta de Habite-se são pedidos juntos e saem no mesmo processo. Para o Habite-se, a Fiscalização vistoria a obra, emite o Termo de Conclusão e atualiza o cadastro do IPTU.</p><p><span class="chip">Habite-se até 10 dias úteis após o laudo</span></p><p class="lei">Lei 5.586/2025, arts. 36, parágrafo único, e 95.</p></li></ol>
     </div>
     <div class="pilha" style="position:sticky;top:90px">
       <div class="prazo-box"><h2>Prazos da Prefeitura</h2>
@@ -587,10 +835,20 @@ footer p{max-width:86ch}
 
 <section class="vista" id="v-calcada" hidden><div class="faixa">
   <div class="abre"><h1>A calçada no projeto</h1><p>O projeto, também o simplificado, tem que mostrar a calçada em frente ao lote, com as faixas cotadas. É uma das pendências que mais aparecem.</p></div>
-  <div class="duas">
+  <div class="ap">
     <div class="pilha">
-      <figure class="exemplo">
-        <svg viewBox="0 0 640 430" role="img" aria-label="Planta da calçada em frente ao lote: junto ao lote a faixa livre de 1,50 metro com o piso tátil direcional contínuo em toda a frente, depois a faixa de serviço de 0,75 metro com árvore e o rebaixo da entrada de carro, depois o meio-fio e a rua">
+      <div class="exemplo"><div class="par">
+        <figure class="exemplo"><svg viewBox="0 0 640 430" role="img" aria-label="Exemplo não conforme: a calçada aparece como uma faixa vazia, sem as faixas, sem cotas e sem piso tátil">
+          <rect width="640" height="430" fill="var(--folha)"/>
+          <path d="M90 0H560V196H90Z" fill="url(#hacc)" stroke="none"/>
+          <path d="M150 0V150H330V0" fill="var(--azul-f)" stroke="var(--tinta)" stroke-width="4"/>
+          <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="600" text-anchor="middle"><text x="240" y="90" font-size="24" fill="var(--tinta)">Casa</text><text x="470" y="60" font-size="22" fill="var(--cinza)">LOTE</text><text x="325" y="266" font-size="24" fill="var(--cinza)">CALÇADA</text></g>
+          <rect x="0" y="322" width="640" height="108" fill="var(--rua)"/><path d="M0 390H640" stroke="var(--cinza)" stroke-width="3" stroke-dasharray="30 22"/>
+          <path d="M0 196H640" stroke="var(--tinta)" stroke-width="3" stroke-dasharray="24 7 5 7"/><path d="M0 319H640" stroke="var(--tinta)" stroke-width="6"/>
+          <rect x="82" y="204" width="486" height="106" rx="4" fill="none" stroke="#d92a2a" stroke-width="4"/>
+          <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="600" font-size="16" fill="var(--cinza)"><text x="632" y="188" text-anchor="end">ALINHAMENTO</text><text x="632" y="344" text-anchor="end">MEIO-FIO</text><text x="20" y="372">RUA</text></g>
+        </svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Não conforme: sem faixas e sem cotas</figcaption></figure>
+        <figure class="exemplo"><svg viewBox="0 0 640 430" role="img" aria-label="Planta da calçada em frente ao lote: junto ao lote a faixa livre de 1,50 metro com o piso tátil direcional contínuo em toda a frente, depois a faixa de serviço de 0,75 metro com árvore e o rebaixo da entrada de carro, depois o meio-fio e a rua">
           <rect width="640" height="430" fill="var(--folha)"/>
           <path d="M90 0H560V196H90Z" fill="url(#hacc)" stroke="none"/>
           <path d="M150 0V150H330V0" fill="var(--azul-f)" stroke="var(--tinta)" stroke-width="4"/>
@@ -598,7 +856,7 @@ footer p{max-width:86ch}
           <text x="470" y="60" text-anchor="middle" font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-size="22" font-weight="600" fill="var(--cinza)">LOTE</text>
           <rect x="90" y="196" width="470" height="80" fill="color-mix(in srgb,var(--azul) 10%,var(--folha))"/>
           <rect x="90" y="276" width="470" height="40" fill="color-mix(in srgb,var(--verde) 22%,var(--folha))"/>
-          <rect x="90" y="228" width="470" height="17" fill="#f2c200"/><path d="M90 233H560M90 240H560" stroke="#b58f00" stroke-width="2"/><rect x="430" y="276" width="90" height="40" fill="var(--via)"/><path d="M430 276L444 316M506 316L520 276" stroke="var(--tinta)" stroke-width="2"/>
+          <rect x="90" y="228" width="470" height="17" fill="#f2c200"/><path d="M90 233H560M90 240H560" stroke="#b58f00" stroke-width="2"/><rect x="430" y="276" width="90" height="40" fill="var(--via)"/><path d="M430 276L444 316M506 316L520 276" stroke="var(--tinta)" stroke-width="2"/><path d="M90 276H560" stroke="var(--tinta)" stroke-width="3"/>
           <rect x="0" y="322" width="640" height="108" fill="var(--rua)"/><path d="M0 390H640" stroke="var(--cinza)" stroke-width="3" stroke-dasharray="30 22"/>
           <path d="M0 196H640" stroke="var(--tinta)" stroke-width="3" stroke-dasharray="24 7 5 7"/>
           <path d="M0 319H640" stroke="var(--tinta)" stroke-width="6"/>
@@ -607,48 +865,45 @@ footer p{max-width:86ch}
           <g stroke="var(--tinta)" stroke-width="1.6" fill="none"><path d="M58 196V316M50 196H66M50 276H66M50 316H66M52 202L64 190M52 282L64 270M52 322L64 310"/></g>
           <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="700" font-size="22" fill="var(--tinta)" text-anchor="end"><text x="44" y="243">1,50</text><text x="44" y="303">0,75</text></g>
           <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="600" font-size="16" fill="var(--cinza)"><text x="632" y="188" text-anchor="end">ALINHAMENTO</text><text x="632" y="344" text-anchor="end">MEIO-FIO</text><text x="20" y="372">RUA</text></g>
-          <g font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="var(--sobre)"><circle cx="120" cy="260" r="15" fill="var(--azul)"/><text x="120" y="267.500">1</text><circle cx="292" cy="236.500" r="15" fill="var(--azul)"/><text x="292" y="244">4</text><circle cx="120" cy="296" r="15" fill="var(--azul)"/><text x="120" y="303.500">2</text><circle cx="475" cy="296" r="15" fill="var(--azul)"/><text x="475" y="303.500">3</text></g>
-        </svg>
-        <figcaption>Planta: como a calçada aparece no projeto</figcaption>
-      </figure>
+          <g font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="var(--sobre)"><circle cx="120" cy="260" r="15" fill="var(--azul)"/><text x="120" y="267.500">1</text><circle cx="292" cy="236.500" r="15" fill="var(--azul)"/><text x="292" y="244">3</text><circle cx="120" cy="296" r="15" fill="var(--azul)"/><text x="120" y="303.500">2</text></g>
+        </svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Conforme: faixas, cotas e piso tátil</figcaption></figure>
+      </div></div>
       <ol class="marcas">
-        <li><span><b>Faixa livre</b>, junto ao lote: 1,50 m ou mais, sem nenhum obstáculo, piso antiderrapante sem revestimento cerâmico e inclinação transversal de até 3%.</span></li>
+        <li><span><b>Faixa livre</b>, junto ao lote: 1,50 m ou mais de largura e 2,50 m de altura, sem nenhum obstáculo, piso antiderrapante sem revestimento cerâmico e inclinação transversal de até 3%.</span></li>
         <li><span><b>Faixa de serviço</b>, junto ao meio-fio: 0,75 m ou mais. É onde ficam árvore, poste, lixeira e placa.</span></li>
-        <li><span><b>Entrada de carro</b>: o rebaixo fica na faixa de serviço. A faixa livre continua plana, sem degrau nem rampa.</span></li>
-        <li><span><b>Piso tátil direcional</b> na faixa livre, contínuo em toda a frente do lote, inclusive na entrada de carro. Desenhe e escreva na planta.</span></li>
+        <li><span><b>Piso tátil direcional</b> no meio da faixa livre, contínuo em toda a frente do lote, inclusive na entrada de carro.</span></li>
       </ol>
-      <figure class="exemplo"><svg viewBox="0 0 560 300" role="img" aria-label="Corte da calçada: faixa de serviço de no mínimo 75 centímetros junto ao meio-fio, faixa livre de no mínimo 1 metro e 50 centímetros, sem obstáculos, e faixa de acesso junto ao lote" >
-        <rect width="560" height="300" fill="var(--folha)"/>
-        <rect x="0" y="246" width="110" height="54" fill="var(--rua)"/><path d="M0 246H110V232H470V300H110V246" fill="url(#hacc)" stroke="var(--tinta)" stroke-width="3"/>
-        <path d="M470 30V300H560V30Z" fill="url(#hac)" stroke="var(--tinta)" stroke-width="3"/>
-        <rect x="196" y="52" width="180" height="180" fill="var(--azul)" opacity=".13"/><path d="M196 52H376V232H196Z" fill="none" stroke="var(--azul)" stroke-width="2.4" stroke-dasharray="8 6"/>
-        <use href="#arv" x="112" y="36" width="84" height="84"/><path d="M154 118V232" stroke="var(--verde)" stroke-width="7"/>
-        <g fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="286" cy="122" r="11" fill="var(--folha)"/><path d="M286 134V184M286 184L274 230M286 184L300 230M286 146L268 170M286 146L304 168"/></g>
-        <g stroke="var(--tinta)" stroke-width="1.5"><path d="M110 262H470M103 269L117 255M189 269L203 255M369 269L383 255M463 269L477 255M196 236V268M376 236V268"/></g>
-        <g font-family="Barlow Semi Condensed,Bahnschrift,sans-serif" font-weight="600" font-size="19" fill="var(--tinta)" text-anchor="middle"><text x="153" y="288">0,75</text><text x="286" y="288">1,50</text><text x="423" y="288">acesso</text></g>
-      </svg><figcaption>Corte: as mesmas faixas, com a faixa livre sem obstáculos</figcaption></figure>
     </div>
-    <div class="pilha">
-      <h2>O que escrever na prancha</h2>
-      <pre class="carimbo-doc" id="notaCalcada">CALÇADA: faixa de serviço de 0,75 m e faixa livre de 1,50 m com piso tátil direcional contínuo em toda a testada, piso antiderrapante sem revestimento cerâmico, inclinação transversal máxima de 3%, conforme a Lei 5.586/2025, art. 72, a Lei 5.316/2024, art. 139, §2º, e as normas ABNT NBR 9050 e NBR 16537.</pre>
-      <div class="linha"><button type="button" class="bot fino" data-copia="notaCalcada">Copiar a nota</button></div>
-      <h2 style="padding-top:12px">Casos especiais</h2>
-      <dl>
-        <div><dt>Calçada entregue pelo loteador</dt><dd>Nos loteamentos em que a calçada já foi entregue pronta (Park dos Buritis, no bairro Prosperidade, e Santa Clara), basta escrever na planta: <b>“Calçada executada conforme o padrão do loteador.”</b></dd></div>
-        <div><dt>Regularização de obra pronta</dt><dd>Casa já concluída, sem reforma, ampliação nem mudança de uso: desenhe a calçada como ela está. Ela não impede a aprovação; se estiver fora da norma, a Fiscalização notifica o proprietário à parte. Com obra nova, ampliação, reforma ou uso coletivo, a calçada tem que seguir a norma.</dd></div>
-        <div><dt>Rua sem pavimentação</dt><dd>Sem guia, sarjeta e pavimentação, o art. 72 ainda não obriga a executar a calçada. Indique na planta a calçada prevista.</dd></div>
-        <div><dt>Calçada estreita</dt><dd>Se não cabem as faixas, apresente projeto da calçada para análise técnica; o caso vai ao Grupo Técnico Permanente.</dd></div>
-        <div><dt>Habite-se</dt><dd>Em obra nova, o Habite-se só sai com a calçada pronta e acessível.</dd></div>
-      </dl>
-      <p class="lei">Lei 5.586/2025 (Código de Obras), arts. 46, parágrafo único, 72 e 95, §5º. Lei 5.316/2024 (Plano Diretor), art. 139, §2º. Piso tátil: exigência da SEMPLAN com base nas normas de acessibilidade a que o art. 72 remete (ABNT NBR 9050 e NBR 16537). Desenho da calçada no projeto simplificado, regularização, rua sem pavimentação e loteador: orientação da SEMPLAN.</p>
+    <div class="pilha conf-ap">
+      <h2>Monte a calçada do seu lote</h2>
+      <label class="cp" for="calL">Largura da calçada, do lote até o meio-fio (m)<input type="text" class="num" inputmode="decimal" id="calL" autocomplete="off" placeholder="Ex.: 3,00"></label>
+      <div class="pilha" id="rCal" aria-live="polite"></div>
     </div>
+    <div class="ap-e"><h2>Casos especiais</h2>
+  <div class="cxs ap-c">
+    <details class="cx"><summary><span><b>Calçada entregue pelo loteador</b><small>Park dos Buritis e Santa Clara</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Nos loteamentos em que a calçada já foi entregue pronta (Park dos Buritis, no bairro Prosperidade, e Santa Clara), basta escrever na planta: <b>&ldquo;Calçada executada conforme o padrão do loteador.&rdquo;</b></p></details>
+    <details class="cx"><summary><span><b>Regularização de obra pronta</b><small>Desenhe a calçada como ela está</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Casa já concluída, sem reforma, ampliação nem mudança de uso: desenhe a calçada como ela está. Ela não impede a aprovação; se estiver fora da norma, a Fiscalização notifica o proprietário à parte. Com obra nova, ampliação, reforma ou uso coletivo, a calçada tem que seguir a norma.</p></details>
+    <details class="cx"><summary><span><b>Rua sem pavimentação</b><small>Indique a calçada prevista</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Sem guia, sarjeta e pavimentação, o art. 72 ainda não obriga a executar a calçada. Indique na planta a calçada prevista.</p></details>
+    <details class="cx"><summary><span><b>Habite-se de obra nova</b><small>Só sai com a calçada pronta</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Em obra nova, o Habite-se só sai com a calçada pronta e acessível.</p></details>
+  </div>
+  <p class="lei">Lei 5.586/2025 (Código de Obras), arts. 12, 46, parágrafo único, 72 e 95, §5º. Lei 5.316/2024 (Plano Diretor), art. 139, §2º. Piso tátil: ABNT NBR 16537:2024, itens 7.8.1 e 7.8.2, aplicada pelo art. 72, que manda seguir as normas de acessibilidade e suas atualizações. Desenho da calçada no projeto simplificado, regularização, rua sem pavimentação e loteador: orientação da SEMPLAN.</p></div>
   </div>
   <div class="partilha" data-link="calcada" data-t="Como desenhar a calçada no projeto para aprovar em Cacoal:"></div>
 </div></section>
 <section class="vista" id="v-erros" hidden><div class="faixa">
-  <div class="abre"><h1>O que mais faz o projeto voltar</h1><p>Contagem de 25 avisos de pendência de dezembro de 2026. Um aviso pode trazer mais de uma pendência.</p></div>
-  <div id="listaErros"></div>
-
+  <div class="abre"><h1>Dúvidas e pendências</h1><p>Confira antes de protocolar. <button type="button" class="ir-duv">Ir para as pendências</button></p></div>
+  <div class="pd">
+    <div id="duvidas"><h2>Dúvidas mais comuns</h2><p class="peq">Toque na pergunta para ver o detalhe e o artigo da lei.</p><div id="listaDuv"><details class="duv"><summary><b>Preciso de alvará para reformar?</b><span>Para reparo e reforma simples, não. Para ampliar ou mexer na estrutura, sim.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>Não precisam: pintura, piso, forro, revestimento, instalações, muro, calçada e reparo no telhado sem aumentar a altura.</p><p>A reforma simples também é dispensada, desde que não mexa na estrutura, não crie parede, não aumente a área e não mude o uso. O imóvel precisa respeitar as regras da zona e não pode ser protegido nem depender de licença ambiental.</p><p class="lei">Lei 5.586/2025 (Código de Obras), arts. 27 e 31</p><a href="#processo">Ver o guia do processo</a></div></details>
+<details class="duv"><summary><b>Qual é o recuo de frente?</b><span>Casa: 3,00 m, no mínimo. Comércio: depende da zona.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>Meça até a projeção da cobertura, com varanda coberta. Só o beiral de até 1,20 m, desenhado à parte, pode avançar, até metade do recuo.</p><p>No comércio e no uso misto, a zona pode pedir 1,50 m, 3,00 m ou 4,00 m, ou deixar livre. Se houver moradia, o Código de Obras não aceita menos de 3,00 m.</p><p>Lote de esquina tem duas frentes: confira as duas em Zona e índices antes de fechar a implantação.</p><p class="lei">Lei 5.586/2025 (Código de Obras), arts. 54 e 58; Lei 5.313/2024 (Uso do Solo), art. 36 e Anexo II</p><a href="#calculadora">Ver o recuo da minha zona</a></div></details>
+<details class="duv"><summary><b>Posso construir encostado na divisa?</b><span>Na maioria das zonas, sim, com parede sem abertura.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>Porta, janela ou outra abertura só a partir de 1,50 m da divisa.</p><p>Isso vale para os lados e os fundos, até 4 pavimentos. As zonas industriais têm regra própria, e na esquina o lado da rua não é divisa.</p><p class="lei">Lei 5.586/2025 (Código de Obras), art. 53; Lei 5.313/2024 (Uso do Solo), Anexo II</p><a href="#calculadora">Conferir os recuos</a></div></details>
+<details class="duv"><summary><b>Quantas vagas de garagem eu preciso?</b><span>Casa de até 100 m²: nenhuma. Acima disso: no mínimo 1.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>Mais de uma moradia no lote: 1 vaga por moradia.</p><p>Comércio: até 100 m², nenhuma. De 100 a 500 m², 1 vaga a cada 200 m² ou fração. Acima de 500 m², quem define é o Relatório de Impacto de Trânsito.</p><p class="lei">Lei 5.586/2025 (Código de Obras), arts. 65 e 68 e Anexo I</p><a href="#calculadora">Calcular as vagas</a></div></details>
+<details class="duv"><summary><b>Quanto do lote eu posso ocupar?</b><span>De 70% a 80%, com 10% a 15% de área permeável.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>O valor certo depende da zona e do uso. Área permeável é a que fica descoberta e deixa a água entrar no solo; ela pode ficar dentro dos recuos.</p><p>Só regularização, reforma ou ampliação, com a construção principal anterior às leis de 2024: a área permeável não é exigida.</p><p class="lei">Lei 5.313/2024 (Uso do Solo), arts. 33 e 40 e Anexo II; Instrução Normativa 01/2025, art. 2º</p><a href="#calculadora">Fazer a conta do meu lote</a></div></details>
+<details class="duv"><summary><b>Como a calçada tem que ser?</b><span>1,50 m livre para o pedestre e 0,75 m de faixa de serviço.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>Piso antiderrapante, sem revestimento cerâmico, com caimento de até 3% e nada no caminho do pedestre.</p><p>Em obra nova, o Habite-se só sai com a calçada pronta.</p><p class="lei">Lei 5.316/2024 (Plano Diretor), art. 139, § 2º; Lei 5.586/2025 (Código de Obras), arts. 72 e 95, § 5º</p><a href="#calcada">Ver o desenho da calçada</a></div></details>
+<details class="duv"><summary><b>Posso mudar o projeto depois de aprovado?</b><span>Pode, mas a mudança precisa ser aprovada antes.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>Apresente um novo projeto com as modificações e espere a aprovação para executar.</p><p>Se a área aumentar com o processo ainda em análise, junte novo requerimento, o recibo das taxas complementares e as demais peças técnicas.</p><p class="lei">Lei 5.586/2025 (Código de Obras), arts. 28 e 37, § 5º</p><a href="#processo">Ver como funciona a reanálise</a></div></details>
+<details class="duv"><summary><b>A obra já está pronta e não tem alvará. E agora?</b><span>Peça a regularização, com o Habite-se junto.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>Na obra concluída, o alvará de regularização e o Habite-se são pedidos juntos. Entra também o Laudo de Habite-se, com fotos e ART, RRT ou TRT.</p><p>Construir sem alvará pode gerar multa, calculada pela área.</p><p class="lei">Lei 5.586/2025 (Código de Obras), arts. 36, parágrafo único, 94 e 95 e Anexo I</p><a href="#documentos">Ver os documentos da regularização</a></div></details>
+<details class="duv"><summary><b>Recebi um Comunique-se. Quanto tempo eu tenho?</b><span>30 dias corridos para responder.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div><p>Dá para pedir mais 30 dias, com justificativa, e o técnico decide. Sem resposta no prazo, o pedido é indeferido.</p><p>Cada processo aceita no máximo 5 Comunique-se. Por isso, responda a todos os itens de uma vez.</p><p class="lei">Lei 5.586/2025 (Código de Obras), art. 37, §§ 2º e 3º</p><a href="#processo">Calcular o prazo</a></div></details></div></div>
+    <div id="pendencias"><h2>O que mais gera pendência</h2><p class="peq">Contagem de 25 avisos de dezembro de 2026. Um aviso pode ter várias.</p><div id="listaErros"></div></div>
+  </div>
   <div class="partilha" data-link="erros" data-t="O que mais faz projeto voltar em Cacoal, e como evitar:"></div>
 </div></section>
 
@@ -657,11 +912,34 @@ footer p{max-width:86ch}
   <div class="duas"><div class="pilha" id="rResumo"></div><div class="pilha"><h2>Antes de enviar</h2><div id="faltas"></div><div class="linha"><button type="button" class="bot fino" id="limpar">Apagar tudo e começar outro</button></div></div></div>
 </div></section>
 
+<section class="vista" id="v-contato" hidden><div class="faixa">
+  <div class="abre"><h1>Contato</h1><p>Secretaria Municipal de Planejamento de Cacoal (SEMPLAN).</p></div>
+  <div class="contato">
+    <div class="ct-p">
+      <p class="ct-n">(69) 3443-8045</p>
+      <div class="linha"><a class="bot zap" href="https://wa.me/556934438045" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chamar no WhatsApp</a><a class="bot" href="tel:+556934438045">Ligar</a></div>
+      <dl>
+        <div><dt>Horário</dt><dd>Segunda a sexta, das 7h30 às 13h30</dd></div>
+        <div><dt>Endereço</dt><dd>Palácio do Café<br>Rua Anísio Serrão, 2100, Centro, Cacoal - RO, 76963-804<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20An%C3%ADsio%20Serr%C3%A3o%2C%202100%2C%20Centro%2C%20Cacoal%20-%20RO%2C%2076963-804" target="_blank" rel="noopener">Ver no mapa</a></dd></div>
+        <div><dt>Secretário</dt><dd>Jose Lucas Borghi</dd></div>
+        <div><dt>Site</dt><dd><a href="https://cacoal.ro.gov.br/semplan.php" target="_blank" rel="noopener">cacoal.ro.gov.br/semplan.php</a></dd></div>
+      </dl>
+    </div>
+    <div class="ct-o"><h2>Onde resolver cada coisa</h2>
+      <ul>
+        <li><b>Abrir e acompanhar o processo</b><p>No sistema da Prefeitura, pela internet. Ele pede cadastro, com login e senha.</p><a href="https://cacoal.oxy.elotech.com.br/governo-digital/" target="_blank" rel="noopener">Abrir o sistema</a></li>
+        <li><b>Taxas</b><p data-taxa-c></p></li>
+        <li><b>Certidão de inteiro teor</b><p>No Cartório de Registro de Imóveis responsável pela região do terreno.</p></li>
+        <li><b>Certidão negativa do imóvel</b><p>No Portal do Contribuinte, pela internet.</p><a href="https://tributos.cacoal.ro.gov.br/portal-contribuinte/inicio" target="_blank" rel="noopener">Abrir o portal</a></li>
+        <li><b>Dúvida sobre a lei ou o projeto</b><p>Veja antes se a resposta já está pronta.</p><a href="#erros">Dúvidas mais comuns</a></li>
+      </ul></div>
+  </div>
+</div></section>
 </main>
 
 <div class="barrac" id="barrac" hidden><div id="barracC"></div><a href="#resumo">Ver resumo</a></div>
 <footer><div class="faixa">
-  <p><b>Ferramenta de apoio.</b> Serve para dar mais agilidade ao processo, ajudando a montar o projeto e os documentos sem as pendências mais comuns. Não substitui a análise da SEMPLAN nem a legislação: em qualquer divergência, prevalece o texto da lei. A responsabilidade pelo projeto e pela obra continua sendo do profissional (Lei 5.586/2025, arts. 22 a 24).</p>
+  <p><b><u>Ferramenta de apoio</u>.</b> Serve para dar mais agilidade ao processo, ajudando a montar o projeto e os documentos sem as pendências mais comuns. Não substitui a análise do setor competente nem a legislação: em qualquer divergência, prevalece o texto da lei. A responsabilidade pelo projeto e pela obra continua sendo do profissional (Lei 5.586/2025, arts. 22 a 24).</p>
   <p class="peq">Fontes: Lei 5.586/2025 (Código de Obras), Lei 5.313/2024 com a Lei 5.526/2025 (uso do solo), Lei 5.316/2024 (Plano Diretor), Lei 5.502/2024 (EIV) e Instruções Normativas 01, 02 e 03/2025 da SEMPLAN. Zonas: mapa do zoneamento de 2024. Quadras: mapa de quadras da Prefeitura (2027). Ruas: © colaboradores do OpenStreetMap (ODbL), dezembro de 2026.</p>
 </div></footer>
 <div id="aviso" role="status" hidden></div>
@@ -676,11 +954,16 @@ footer p{max-width:86ch}
   b.addEventListener('click', () => { const n = atual() === 'dark' ? 'light' : 'dark'; raiz.dataset.theme = n; try { localStorage.setItem('pc-tema', n); } catch (e) {} });
   new MutationObserver(mostra).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] }); mq.addEventListener('change', mostra); mostra();
 }
+// Quem chega por um link direto já vê a tela pedida, sem passar pela inicial. O resto do caminho é a função rota, em ferramentas.js.
+{
+  const v = location.hash.slice(1), e = v && document.getElementById('v-' + ({ duvidas: 'erros', prazo: 'processo' }[v] || v));
+  if (e && e.classList.contains('vista')) { document.getElementById('v-inicio').hidden = true; e.hidden = false; }
+}
 // Publicada, a página carrega tudo da própria pasta. No computador, os dados da lei vêm da pasta da calculadora, sem cópia.
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612231540'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612231950'; e.async = false; document.body.append(e);
   }
 }
 </script>

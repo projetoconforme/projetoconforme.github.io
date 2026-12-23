@@ -183,7 +183,11 @@
     else if (r.CA > p.caBas + EPS) item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'atencao', 'Acima do básico: só com outorga onerosa, que depende de lei específica. Fale com a SEMPLAN antes de protocolar.', 'Lei 5.313/2024, art. 32, §1º, e Anexo II');
     else if (r.CA + EPS < p.caMin) {
       if (e.obra === 'reg' && e.semEmbargo) item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), 'mínimo não exigido', 'na', 'Regularização de obra já executada, sem embargo nem pedido de licença anterior ou negado.', 'IN 03/2025, art. 1º');
-      else item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'ruim', 'Abaixo do mínimo, que é obrigatório: precisaria de ' + R.m2(Math.max(0, p.caMin * A - r.total)) + ' a mais. Fale com a SEMPLAN antes de protocolar.', leiCA);
+      else {
+        const casa = e.uso === 'Residencial';   // só moradia pode ser do Minha Casa, Minha Vida, Faixa 1: a tela mostra a nota do GTP
+        item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'ruim', 'Abaixo do mínimo, que é obrigatório: precisaria de ' + R.m2(Math.max(0, p.caMin * A - r.total)) + ' a mais.' + (casa ? '' : ' Fale com a SEMPLAN antes de protocolar.'), leiCA);
+        r.itens[r.itens.length - 1].gtp = casa;
+      }
     } else item('ca', 'Coeficiente de aproveitamento', R.fmt(r.CA), lim, 'ok', 'Vai no carimbo com duas casas, sem arredondar.', leiCA);
 
     if (r.nPav > 0 && p.pavBas != null) {
@@ -277,98 +281,97 @@
     return { id: 'simpl', nome: 'Licenciamento simplificado', x: 'Residencial ou comercial de até 750 m² e até 2 pavimentos (sem contar o subsolo), sem análise de outro órgão e sem EIV. Pede projeto simplificado.', rota: ['Conferência dos documentos', 'Emissão do alvará', 'Análise do projeto', 'Fiscalização'], lei: 'Lei 5.586/2025, arts. 32, §1º, e 41', docs: true, reg };
   };
 
-  // Lista do que vai no protocolo. "dica" é o erro que mais faz o documento voltar.
-  R.documentos = ({ lic, pj, area, terceiro, procuracao, obra, eiv }) => {
+  // Lista do que vai no protocolo, na ordem dos campos do sistema da Prefeitura (formulários dos 5 serviços, conferidos em 23/12/2026).
+  // Só entra o que a lei exige (Lei 5.586/2025, arts. 45 e 95) ou o que o formulário pede; "lei" diz de onde vem. "dica" é o erro que mais faz o documento voltar.
+  R.documentos = ({ lic, area, obra, eiv, orgao }) => {
     if (!lic || !lic.docs) return [];
-    const CO = a => 'Lei 5.586/2025, ' + a, D = [], P = [], C = [];
-    const d = (id, n, dica, lei, link) => D.push({ id, n, dica, lei, link }), p = (id, n, dica, lei, link) => P.push({ id, n, dica, lei, link });
-    const trt = !(area > 80);
-    if (lic.id === 'habite') {
-      d('req', 'Requerimento padrão (Anexo III), assinado', 'Marque Habite-se total ou parcial. O número do alvará tem que ser o do documento emitido.', CO('art. 45, I'));
-      d('laudo', 'Laudo de Habite-se no modelo da SEMPLAN', 'Confira setor, quadra, lote, rua e bairro: laudo com dado de outro imóvel volta.', CO('art. 95, §1º'));
-      d('decl', 'Declaração conjunta de proprietário e responsável técnico', 'De que a obra foi feita conforme a licença, está concluída e tem condição de uso.', CO('art. 95, §1º'));
-      d('rel', 'Relatório fotográfico da obra pronta', 'Fachada, calçada, recuos e ambientes.', CO('art. 95, §2º'));
-      d('artl', (trt ? 'ART, RRT ou TRT' : 'ART ou RRT') + ' de laudo técnico', 'A atividade precisa ser laudo, não só projeto ou execução.', CO('art. 95, §2º'));
-      d('calcada', 'Calçada executada (obra nova)', 'O Habite-se de obra nova só sai com a calçada pronta e acessível.', CO('art. 95, §5º'), 'calcada');
-      return [{ g: 'Documentos', itens: D }];
+    const CO = a => 'Lei 5.586/2025, ' + a, FORM = 'Formulário da Prefeitura', F = [], O = [], S = [], P = [];
+    const em = l => (id, n, dica, lei, link) => { const x = { id, n, dica, lei, link }; l.push(x); return x; };
+    const d = em(F), o = em(O), s = em(S), p = em(P), trt = !(area > 80), hab = lic.id === 'habite', padrao = lic.id === 'padrao';
+    const FOTO = 'CPF e RG, ou CNH, carteira profissional, passaporte ou outro documento oficial com foto e CPF.';
+    // itens que se repetem nos formulários
+    const ender = () => d('end', 'Comprovante de endereço de até 3 meses', 'Última conta de água ou energia, ou declaração assinada pela Fazenda Municipal.', hab ? FORM : CO('art. 45, II') + '; prazo: formulário da Prefeitura');
+    const cnd = () => { d('cnd', 'Certidão negativa de débitos do imóvel', 'Válida no dia do protocolo. Positiva com efeito de negativa também serve; com a positiva, o processo ' + (hab ? 'pode ser arquivado.' : 'é devolvido.'), hab ? FORM : CO('art. 45, IV') + '; formulário da Prefeitura').url = ['Emitir no Portal do Contribuinte', 'https://tributos.cacoal.ro.gov.br/portal-contribuinte/inicio']; };
+    const proc = () => s('proc', 'Se não é o dono quem abre o processo ou assina: procuração', 'Para abrir o processo, o sistema aceita procuração ou autorização. Para assinar no lugar do dono, só procuração com poder expresso para isso. Veja o quadro abaixo da lista.', 'Formulário da Prefeitura e regra de análise da SEMPLAN');
+    const grupos = () => [{ g: 'Documentos principais', x: 'Cada um tem o seu campo no sistema da Prefeitura, nesta ordem.', itens: F }, { g: 'Outros documentos', x: 'Também são obrigatórios. Vão juntos no campo “Outros documentos” do sistema.', itens: O }, { g: 'Casos especiais', x: hab ? 'Obra que mudou na execução e procuração.' : padrao ? 'Procuração.' : 'Dono é empresa, matrícula de outra pessoa, procuração' + (obra !== 'amp' || lic.reg ? ', construção existente' : '') + (orgao ? '.' : ', Bombeiros.'), itens: S }, { g: 'Na prancha', x: 'O que conferir no desenho antes de protocolar.', itens: P }].filter(x => x.itens.length);
+
+    // Taxas: hoje a Fazenda emite a guia depois do protocolo. Pela regra nova, a taxa é paga antes. Quem decide qual texto aparece é R.taxaAntes, em ferramentas.js.
+    const TX = R.taxaAntes ? 'Guia e comprovante de pagamento, já na abertura do processo.' : 'Hoje a guia sai depois que você abre o processo: o setor de Fazenda emite e anexa no sistema. Você paga e envia o comprovante por lá.', TXQ = R.taxaAntes ? '' : ' (depois de abrir o processo)', TXF = ' Profissional de fora do município: a lei prevê também o ISSQN do projeto.';
+    if (hab) {
+      d('req', 'Requerimento padrão (Anexo III), assinado', 'Marque Habite-se total ou parcial. O número do alvará tem que ser o do documento emitido. Baixe o modelo no próprio campo do sistema.', FORM);
+      ender(); cnd();
+      d('alv', 'Cópia do alvará de construção', 'O da obra que está sendo entregue.', FORM);
+      o('laudo', 'Laudo de Habite-se no modelo da SEMPLAN', 'Confira setor, quadra, lote, rua e bairro: laudo com dado de outro imóvel volta.', CO('art. 95, caput e §1º'));
+      o('decl', 'Declaração conjunta de proprietário e responsável técnico', 'De que a obra foi feita conforme a licença, está concluída e tem condição de uso.', CO('art. 95, §1º'));
+      o('rel', 'Relatório fotográfico da obra pronta', 'Fachada, calçada, recuos e ambientes.', CO('art. 95, §2º'));
+      o('artl', (trt ? 'ART, RRT ou TRT' : 'ART ou RRT') + ' de laudo técnico', 'A atividade precisa ser laudo, não só projeto ou execução.', CO('art. 95, §2º'));
+      s('asb', 'Se a obra mudou durante a execução: projeto “as built” (como construído)', 'A área construída não pode mudar.', FORM + '; ' + CO('art. 37, §6º'));
+      proc();
+      return [...grupos(), { g: 'Antes da vistoria', x: 'O que precisa estar pronto na obra.', itens: [{ id: 'calcada', n: 'Calçada executada (obra nova)', dica: 'O Habite-se de obra nova só sai com a calçada pronta e acessível.', lei: CO('art. 95, §5º'), link: 'calcada' }] }];
     }
+    if (padrao) {
+      d('req', 'Requerimento padrão (Anexo III), assinado', 'Peça o alvará da planta padrão e informe o número do modelo escolhido, o CPF e o telefone. Assina o proprietário ou o profissional.', CO('art. 45, I') + '; formulário da Prefeitura');
+      d('taxa', 'Taxa de abertura de processo', TX, FORM);
+      d('pf', 'Documento oficial com foto e CPF do proprietário', FOTO + ' Empresa, igreja ou associação: junte também o CNPJ e a ata de nomeação de quem representa.', CO('art. 45, I') + '; formulário da Prefeitura');
+      ender();
+      d('renda', 'Comprovante de renda familiar', '', FORM);
+      cnd();
+      d('teor', 'Certidão de inteiro teor atualizada', 'Peça no Cartório de Registro de Imóveis responsável pela região do terreno. Dentro da validade, livre e desembaraçada. Medidas, área, setor, quadra e lote saem dela.', CO('art. 45, III') + '; formulário da Prefeitura').forte = 'Documento principal do lote';
+      d('mapa', 'Mapa da quadra', 'Peça no setor de Cadastro da Prefeitura.', FORM);
+      d('art', 'ART, RRT ou TRT de execução', 'Do profissional responsável pela execução da obra.', CO('art. 45, V') + '; formulário da Prefeitura');
+      o('kit', 'Projeto, RRT de projeto e memorial descritivo do modelo', 'A Prefeitura fornece. Junte com os demais documentos.', 'Check list da SEMPLAN');
+      proc();
+      return grupos();
+    }
+
     const alvo = lic.reg ? 'regularização' : obra === 'amp' ? 'ampliação' : 'construção';
-    d('req', 'Requerimento padrão (Anexo III), assinado', 'Marque o objeto certo (' + alvo + ') e a modalidade' + (lic.id === 'simpl' ? ' simplificada' : lic.id === 'conv' ? ' convencional' : '') + '.', CO('art. 45, I'));
-    if (pj) d('pj', 'Contrato social, cartão CNPJ e documento do administrador', 'Quem assina tem que estar no contrato social como administrador. Igreja ou associação: junte também a ata e o estatuto.', CO('art. 45, I, b') + '; ata e estatuto: check list da SEMPLAN');
-    else d('pf', 'Documento oficial com CPF', 'O CPF do carimbo tem que ser igual ao do documento.', CO('art. 45, I, a'));
-    d('end', 'Comprovante de endereço', 'Recente e legível.', CO('art. 45, II'));
-    d('teor', 'Certidão de inteiro teor dentro da validade', 'É o documento que vale para o lote. Medidas, área, setor, quadra, lote e proprietário saem dela; se o projeto ou outro papel disser diferente, vale o inteiro teor. Tem que estar válida no dia do protocolo.', CO('art. 45, III')); D[D.length - 1].forte = 'Documento principal do lote';
-    if (terceiro) d('tit', 'Contrato que liga você ao lote', 'Se a matrícula está no nome de outra pessoa: contrato de compromisso ou cessão de compra e venda, registrado ou com firma reconhecida, ou outro documento listado no art. 21.', CO('arts. 18 e 21'));
-    d('cnd', 'Certidão negativa de débitos do imóvel', 'Confira a validade: também conta a data do protocolo.', CO('art. 45, IV'));
-    d('art', (trt ? 'ART, RRT ou TRT' : 'ART ou RRT') + (lic.reg ? ' de projeto e de laudo' : ' de projeto e de execução'), (lic.reg ? 'Precisa das duas atividades: projeto arquitetônico e laudo.' : 'Precisa das duas atividades: projeto arquitetônico e execução.') + (trt ? ' TRT só para obra de até 80 m².' : ' Acima de 80 m², TRT não serve.'), CO('art. 45, V'));
-    d('nf', 'Nota fiscal da prestação do serviço', 'Do serviço técnico contratado.', CO('art. 45, VI'));
-    d('termo', 'Termo de compromisso assinado', 'Pelo proprietário e pelo responsável técnico.', CO('art. 45, VII'));
-    d('foto', 'Foto da frente do lote com coordenadas e data', 'É um dos itens que mais faltam. A coordenada e a data têm que aparecer na foto.', CO('art. 45, VIII e §1º'), 'foto');
-    d('proj', lic.id === 'simpl' ? 'Projeto simplificado' : 'Projeto arquitetônico', 'Sem colagem nem rasura, com todas as assinaturas.', CO('art. 45, IX e §2º'));
-    if (procuracao) d('proc', 'Procuração', 'Com poder expresso para assinar o projeto e o termo. Autorização só para acompanhar o processo não serve. Veja o quadro abaixo da lista.', 'Regra de análise da SEMPLAN');
+    d('req', 'Requerimento padrão (Anexo III), assinado', 'Marque o objeto certo (' + alvo + ') e a modalidade' + (lic.id === 'simpl' ? ' simplificada' : lic.id === 'conv' ? ' convencional' : '') + '. Preencha nome do interessado, nome e telefone do responsável técnico, e-mail, setor, quadra e lote.', CO('art. 45, I'));
+    d('pf', 'Documento oficial com foto e CPF do proprietário', FOTO + ' O CPF do carimbo tem que ser igual ao do documento.', CO('art. 45, I, a') + '; formulário da Prefeitura');
+    ender();
+    d('teor', 'Certidão de inteiro teor dentro da validade', 'Peça no Cartório de Registro de Imóveis responsável pela região do terreno. Vai no campo “Comprovação da titularidade”. É o documento que vale para o lote: medidas, área, setor, quadra, lote e proprietário saem dela. Tem que estar válida no dia do protocolo.', CO('art. 45, III')).forte = 'Documento principal do lote';
+    cnd();
+    d('proj', lic.id === 'simpl' ? 'Projeto simplificado' : 'Projeto arquitetônico', 'Vai no campo “Projeto arquitetônico completo”. Sem colagem nem rasura, com todas as assinaturas.' + (lic.id === 'simpl' ? ' No simplificado, a lei pede o projeto simplificado.' : ''), CO('arts. 37, §4º, e 45, IX e §2º'));
+    const ja = ['ja', (obra === 'amp' && !lic.reg ? 'Projeto' : 'Se já existe construção no lote: projeto') + ' aprovado e Habite-se do que já está construído', 'Vão no campo do projeto. Informe na prancha a área existente e a taxa de ocupação.', FORM];
+    if (obra === 'amp' && !lic.reg) d(...ja);
+    if (lic.reg) d('laudo', 'Laudo de Habite-se no modelo da SEMPLAN', 'Vai no campo “Memorial descritivo ou laudo técnico”. Na regularização, alvará e Habite-se são pedidos juntos.', CO('arts. 36, parágrafo único, e 95'));
+    else d('memo', 'Memorial descritivo', 'Da construção nova. O campo é obrigatório no sistema.', FORM + '; não consta do art. 45 da Lei 5.586/2025');
+    d('art', (trt ? 'ART, RRT ou TRT' : 'ART ou RRT') + (lic.reg ? ' de projeto e de laudo' : ' de projeto e de execução'), (lic.reg ? 'Precisa das duas atividades: projeto arquitetônico e laudo.' : 'Precisa das duas atividades: projeto arquitetônico e execução.') + ' Se forem dois profissionais, junte a dos dois.' + (trt ? ' TRT só para obra de até 80 m².' : ' Acima de 80 m², TRT não serve.'), CO('art. 45, V'));
+    d('nf', 'Nota fiscal do profissional do projeto', 'Se o projeto está incluído no valor da obra, junte a declaração do profissional dizendo isso.', CO('art. 45, VI') + '; declaração: formulário da Prefeitura');
+    const artTaxa = CO('arts. 22, §2º, e ' + (lic.id === 'conv' ? '42' : lic.id === 'especial' ? '43' : '41'));
+    const termo = l => l('termo', 'Termo de compromisso assinado', 'O modelo se chama “Termo de responsabilidade”. Assinam o proprietário e o responsável técnico.', CO('art. 45, VII'));
+    if (lic.reg) termo(d); else { d('taxa', 'Taxa de licença de construção/ISS' + TXQ, TX + TXF, artTaxa + '; formulário da Prefeitura'); termo(o); }
+    o('foto', 'Foto da frente do lote com coordenadas e data', 'É um dos itens que mais faltam. A coordenada e a data têm que aparecer na foto.', CO('art. 45, VIII e §1º'), 'foto');
     if (lic.reg) {
-      d('laudo', 'Laudo de Habite-se no modelo da SEMPLAN', 'Na regularização, alvará e Habite-se são pedidos juntos.', CO('arts. 36, parágrafo único, e 95'));
-      d('decl', 'Declaração conjunta e relatório fotográfico', 'Acompanham o laudo.', CO('art. 95, §§1º e 2º'));
+      o('decl', 'Declaração conjunta de proprietário e responsável técnico', 'De que a obra está concluída e tem condição de uso. Acompanha o laudo.', CO('art. 95, §1º'));
+      o('rel', 'Relatório fotográfico da obra', 'Fachada, calçada, recuos e ambientes. Acompanha o laudo.', CO('art. 95, §2º'));
+      o('taxa', (R.taxaAntes ? 'Taxas pagas' : 'Taxas') + TXQ, TX + TXF, artTaxa);
     }
-    if (eiv) { d('eiv', 'Estudo de Impacto de Vizinhança (EIV), com ART ou RRT', 'Assinado pelo responsável pelo empreendimento e pelos responsáveis técnicos. Quem analisa e aprova é o Grupo Técnico Permanente (GTP) e/ou o CONCIDADE. Se pedirem ajuste, o prazo é de 30 dias corridos.', 'Lei 5.502/2024, arts. 6º, 9º, 10, 13 e 15'); D[D.length - 1].forte = 'Obrigatório para esta atividade'; }
-    d('taxa', 'Taxas pagas', 'Guia e comprovante.', CO(lic.id === 'conv' ? 'art. 42' : lic.id === 'especial' ? 'art. 43' : 'art. 41'));
+    if (eiv) o('eiv', 'Estudo de Impacto de Vizinhança (EIV), com ART ou RRT', 'Assinado pelo responsável pelo empreendimento e pelos responsáveis técnicos. Quem analisa e aprova é o Grupo Técnico Permanente (GTP) e/ou o CONCIDADE. Se pedirem ajuste, o prazo é de 30 dias corridos.', 'Lei 5.502/2024, arts. 6º, 9º, 10, 13 e 15').forte = 'Obrigatório para esta atividade';
+    if (orgao) o('org', 'Aprovação dos Bombeiros, da Agevisa ou da Sedam', 'Do órgão que a sua obra exige. A dos Bombeiros vai no campo do projeto.', CO('art. 32, §1º') + '; formulário da Prefeitura');
+    s('pj', 'Se o dono é empresa: contrato social, cartão CNPJ e documento do administrador', 'No lugar do documento pessoal, com a última alteração do contrato social. Quem assina tem que estar nele como administrador. Igreja ou associação: a ata de nomeação de quem representa e o estatuto.', CO('art. 45, I, b') + '; ata: formulário da Prefeitura; estatuto: check list da SEMPLAN');
+    s('tit', 'Se a matrícula está no nome de outra pessoa: contrato que liga você ao lote', 'Vai junto com o inteiro teor. Contrato de compromisso ou cessão de compra e venda, registrado ou com firma reconhecida, ou outro documento listado no art. 21.', CO('arts. 18 e 21'));
+    proc();
+    if (obra !== 'amp' || lic.reg) s(...ja);
+    if (!orgao) s('bomb', 'Certificado dos Bombeiros, de aprovação ou de isenção', 'O formulário cita no campo do projeto. Confirme com a SEMPLAN se vale para a sua obra.', FORM);
 
     p('medidas', 'Medidas do lote iguais às do inteiro teor', 'Frente, fundos, as duas laterais, área, setor, quadra e lote. O projeto considera o lote inteiro.', CO('arts. 45, III, e 46, I'));
     p('zona', 'Zona certa no carimbo e em todos os papéis', 'Confira pela coordenada, não pelo projeto do vizinho.', CO('art. 46, II'), 'zona');
     p('indices', 'Ocupação, coeficiente e permeabilidade conferidos', 'O coeficiente vai com duas casas, sem arredondar.', 'Lei 5.313/2024, arts. 31 a 40', 'calculadora');
     p('quadro', 'Quadro de áreas com cada construção em uma linha', 'Existente, a construir e a regularizar, separadas. Cobertura também entra. O número tem que bater com as cotas.', CO('art. 62') + ' e regra de análise da SEMPLAN');
-    p('recuo', 'Recuos cotados até a projeção da cobertura', 'Varanda coberta também conta.', CO('arts. 46, I, e 54'));
+    p('recuo', 'Recuos cotados até a projeção da cobertura', 'Varanda coberta também conta. Só o beiral de até 1,20 m, desenhado à parte, pode avançar, até metade do recuo.', CO('arts. 46, I, e 54'));
     p('passeio', 'Calçada desenhada, com as faixas cotadas e o piso tátil', 'Faixa livre de 1,50 m com piso tátil direcional contínuo e faixa de serviço de 0,75 m. Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72') + '; Lei 5.316/2024, art. 139, §2º', 'calcada');
     p('esgoto', 'Rede de esgoto ou fossa e sumidouro indicados', '', CO('art. 46, VIII'));
     p('vaga', 'Vaga desenhada, quando exigida', 'Casa acima de 100 m² precisa de 1.', CO('art. 65 e Anexo I'), 'calculadora');
     p('assina', 'Assinaturas que não cobrem nada', 'O selo do gov.br não pode ficar sobre nome, CPF, cotas ou quadro de áreas.', 'Regra de análise da SEMPLAN', 'carimbo');
-    const c = (id, n, dica) => C.push({ id, n, dica, lei: 'Check list da SEMPLAN; não consta do art. 45 da Lei 5.586/2025' });
-    c('mapa', 'Mapa da quadra registrada', ''); if (!lic.reg) c('memo', 'Memorial descritivo', '');
-    return [{ g: 'Documentos', itens: D }, { g: 'Também no check list da SEMPLAN', itens: C }, { g: 'Na prancha', itens: P }];
+    return grupos();
   };
 
   // ---------- datas ----------
-  R.dia = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+  R.dia = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m && +m[1] >= 2000 ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
   R.mais = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   R.maisAnos = (d, n) => new Date(d.getFullYear() + n, d.getMonth(), d.getDate());
   R.dif = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
   R.data = d => d.toLocaleDateString('pt-BR');
   R.semana = d => d.toLocaleDateString('pt-BR', { weekday: 'long' });
 
-  // ---------- foto: coordenada e data gravadas pela câmera (EXIF) ----------
-  R.exif = buf => {
-    const v = new DataView(buf), n = v.byteLength, r = { tipo: '', lat: null, lon: null, data: '', rumo: null, giro: 1 };
-    if (n < 16) return r;
-    const s4 = (o, k = 4) => { let t = ''; for (let i = 0; i < k && o + i < n; i++) t += String.fromCharCode(v.getUint8(o + i)); return t; };
-    r.tipo = v.getUint16(0) === 0xFFD8 ? 'jpeg' : s4(4) === 'ftyp' ? 'heic' : v.getUint32(0) === 0x89504E47 ? 'png' : s4(8) === 'WEBP' ? 'webp' : '';
-    let t0 = -1;
-    if (r.tipo === 'jpeg') {
-      for (let o = 2; o + 4 < n;) {
-        if (v.getUint8(o) !== 0xFF) { o++; continue; }
-        const m = v.getUint8(o + 1); if (m === 0xDA || m === 0xD9) break; if (m === 0xFF || (m >= 0xD0 && m <= 0xD8)) { o += m === 0xFF ? 1 : 2; continue; }
-        if (m === 0xE1 && s4(o + 4, 6) === 'Exif\0\0') { t0 = o + 10; break; }
-        o += 2 + v.getUint16(o + 2);
-      }
-    } else {                                                             // HEIC, WEBP e PNG: procura o bloco Exif
-      const u = new Uint8Array(buf), fim = Math.min(n - 10, 4e6);
-      for (let i = 0; i < fim; i++) if (u[i] === 0x45 && u[i + 1] === 0x78 && u[i + 2] === 0x69 && u[i + 3] === 0x66 && u[i + 4] === 0 && u[i + 5] === 0 && (u[i + 6] === 0x4D || u[i + 6] === 0x49)) { t0 = i + 6; break; }
-    }
-    if (t0 < 0) return r;
-    try {
-      const le = v.getUint16(t0) === 0x4949, U2 = o => v.getUint16(o, le), U4 = o => v.getUint32(o, le);
-      const dir = o => { const d = {}, k = U2(t0 + o); for (let i = 0; i < k && i < 200; i++) { const e = t0 + o + 2 + i * 12; d[U2(e)] = e; } return d; };
-      const pos = e => t0 + U4(e + 8), rac = o => { const b = U4(o + 4); return b ? U4(o) / b : NaN; };
-      const txt = e => { const k = U4(e + 4); return s4(k > 4 ? pos(e) : e + 8, k).replace(/\0.*$/, ''); };
-      const d0 = dir(U4(t0 + 4)); if (d0[0x112]) r.giro = U2(d0[0x112] + 8) || 1;
-      if (d0[0x8769]) { const x = dir(U4(d0[0x8769] + 8)), q = x[0x9003] || x[0x9004]; if (q) { const m = /^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/.exec(txt(q)); if (m && m[1] !== '0000') r.data = m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5]; } }
-      if (d0[0x8825]) {
-        const g = dir(U4(d0[0x8825] + 8)), gms = e => { const o = pos(e); return rac(o) + (rac(o + 8) || 0) / 60 + (rac(o + 16) || 0) / 3600; };
-        if (g[2] && g[4]) { const a = gms(g[2]) * (g[1] && /S/i.test(txt(g[1])) ? -1 : 1), b = gms(g[4]) * (g[3] && /W/i.test(txt(g[3])) ? -1 : 1); if (isFinite(a) && isFinite(b) && (a || b)) { r.lat = a; r.lon = b; } }
-        if (g[17]) { const q = rac(pos(g[17])); if (isFinite(q)) r.rumo = q; }
-      }
-    } catch (e) { r.quebrado = true; }
-    return r;
-  };
-  // Rumo da câmera por extenso, de grau em grau de 45.
-  R.rumo = g => ['norte', 'nordeste', 'leste', 'sudeste', 'sul', 'sudoeste', 'oeste', 'noroeste'][Math.round(g / 45) % 8];
 })();
