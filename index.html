@@ -212,6 +212,7 @@ dd{margin:0}dd b{font:600 17.5px/1.3 var(--fc)}
 .marcas li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:start;font-size:16px;line-height:1.42;counter-increment:m}
 .marcas li::before{content:counter(m);width:30px;height:30px;border-radius:50%;background:var(--azul);color:var(--sobre);font:700 16px/30px var(--fc);text-align:center}
 .marcas li.obr::before{background:var(--ruim)}
+.parte{margin-top:38px;padding-top:24px;border-top:1.5px solid var(--tinta)}#assinatura{scroll-margin-top:130px}
 .lista-ok{margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:16px;line-height:1.45}
 .item input:checked~b{color:var(--ok)}
 .item.forte{background:color-mix(in srgb,var(--azul) 6%,transparent);box-shadow:inset 4px 0 var(--azul);padding-left:12px;margin-left:-12px}
@@ -280,6 +281,7 @@ footer p{max-width:86ch}
   /* foto e calçada: os dois desenhos lado a lado, com a legenda embaixo */
   #v-foto .duas,#v-calcada .duas{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   #v-foto .duas>.pilha:first-child{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+  #v-foto #seloEx>.pilha:first-child{grid-template-columns:minmax(0,1fr)}#procuracao .lista-ok{grid-template-columns:1fr 1fr;gap:10px clamp(34px,3.4vw,60px)}
   #v-calcada .duas>.pilha:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);align-items:end}
   #v-foto .pilha>.exemplo,#v-calcada .pilha>.exemplo{max-width:none!important}
   #v-foto .pilha>.marcas,#v-calcada .pilha>.marcas{grid-column:1/-1;order:2;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
@@ -336,7 +338,7 @@ footer p{max-width:86ch}
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Projeto Conforme, início"><svg class="selo" viewBox="0 0 40 40" aria-hidden="true"><rect class="fundo" width="40" height="40" rx="9"/><g class="traco"><rect x="9" y="7.5" width="22" height="25" rx="1.2" stroke-width="2.3"/><path d="M9 26.5h22" stroke-width="1.7" stroke-dasharray="2.4 2.1"/><path d="M14 15.8l4.2 4.2 7.6-8.3" stroke-width="3.2"/></g></svg><span>Projeto <b>Conforme</b></span></a>
   <nav aria-label="Ferramentas">
-    <a href="#processo"><span class="so-pc">Guia do processo</span><span class="so-cel">Guia</span></a><a href="#zona">Zona</a><a href="#calculadora">Índices</a><a href="#calcada">Calçada</a><a href="#foto">Foto</a><a href="#documentos">Documentos</a><a href="#arquivos">Arquivos</a><a href="#erros"><span class="so-pc">O que mais volta</span><span class="so-cel">Mais volta</span></a>
+    <a href="#processo"><span class="so-pc">Guia do processo</span><span class="so-cel">Guia</span></a><a href="#zona">Zona</a><a href="#calculadora">Índices</a><a href="#calcada">Calçada</a><a href="#foto"><span class="so-pc">Foto e carimbo</span><span class="so-cel">Foto</span></a><a href="#documentos">Documentos</a><a href="#arquivos">Arquivos</a><a href="#erros"><span class="so-pc">O que mais volta</span><span class="so-cel">Mais volta</span></a>
   </nav>
 <!-- marca:ini -->
   <div class="logos"><img class="p cl" src="marca/prefeitura.png" alt="Prefeitura de Cacoal" title="Prefeitura de Cacoal"><img class="p es" src="marca/prefeitura-claro.png" alt="Prefeitura de Cacoal" title="Prefeitura de Cacoal"><img class="s cl" src="marca/semplan.png" alt="SEMPLAN, Secretaria Municipal de Planejamento" title="SEMPLAN, Secretaria Municipal de Planejamento"><img class="s es" src="marca/semplan-claro.png" alt="SEMPLAN, Secretaria Municipal de Planejamento" title="SEMPLAN, Secretaria Municipal de Planejamento"></div>
@@ -439,7 +441,8 @@ footer p{max-width:86ch}
 </div></section>
 
 <section class="vista" id="v-foto" hidden><div class="faixa">
-  <div class="abre"><h1>A foto do lote</h1><p>A lei pede foto da frente do lote com coordenadas geográficas e data. Sem a coordenada, o projeto volta: é uma das pendências que mais aparecem.</p></div>
+  <div class="abre"><h1>Foto e carimbo</h1><p>Como tem que ficar a foto do lote e onde pode ir o selo da assinatura digital.</p></div>
+  <div class="abre"><h2>A foto do lote</h2><p>A lei pede foto da frente do lote com coordenadas geográficas e data. Sem a coordenada, o projeto volta: é uma das pendências que mais aparecem.</p></div>
   <div class="duas">
     <div class="pilha">
       <figure class="exemplo">
@@ -478,33 +481,15 @@ footer p{max-width:86ch}
       <p class="lei">Lei 5.586/2025 (Código de Obras), art. 45, VIII e §1º.</p>
     </div>
   </div>
-  <div class="partilha" data-link="foto" data-t="Foto do lote sem coordenada é o que mais faz projeto voltar. Veja como tem que ser:"></div>
-</div></section>
-
-<section class="vista" id="v-documentos" hidden><div class="faixa">
-  <div class="abre"><h1>Documentação necessária</h1><p>Responda e a lista se ajusta à obra. Marque o que já está pronto.</p></div>
-  <div class="duas">
-    <form class="pilha" id="fDoc" autocomplete="off"></form>
-    <div class="pilha" id="rDoc"></div>
-  </div>
-  <div class="duas" style="margin-top:34px">
-    <div class="pilha" id="procuracao">
-      <h2>Procuração: quando outra pessoa assina pelo dono</h2>
-      <ul class="lista-ok">
-        <li>O dono assina a prancha, no campo do proprietário, e o termo de compromisso.</li>
-        <li>Se outra pessoa vai assinar no lugar dele (o profissional, a construtora, um parente), junte a <b>procuração</b>.</li>
-        <li>Ela tem que dar poder expresso para <b>assinar o projeto</b> e o termo. Leia os poderes, não só o título: autorização só para acompanhar ou protocolar o processo não serve para assinar.</li>
-        <li>Dono é empresa: assina quem é administrador no contrato social.</li>
-        <li><a href="https://projetoconforme.github.io/arquivos/procuracao-modelo-semplan.docx" target="_blank" rel="noopener">Baixe o modelo da SEMPLAN</a> (Word). Os outros formulários estão em <a href="#arquivos">Arquivos</a>.</li>
-      </ul>
-      <p class="lei">Regra de análise da SEMPLAN.</p>
-    </div>
-    <div class="pilha" id="assinatura">
-      <h2>Assinatura digital: o selo não pode cobrir nada</h2>
+  <div class="abre parte" id="assinatura"><h2>O carimbo e a assinatura digital</h2><p>O selo da assinatura não pode ficar em cima dos dados da prancha.</p></div>
+  <div class="duas" id="seloEx">
+    <div class="pilha">
       <figure class="exemplo"><div class="par">
         <figure class="exemplo"><svg viewBox="0 0 300 260" role="img" aria-label="Errado: o selo da assinatura digital está em cima do nome e do CPF no carimbo"><use href="#carimbo"/><g transform="translate(62 38) scale(.8)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="var(--ruim)" stroke-width="3"/></svg>Volta</figcaption></figure>
         <figure class="exemplo"><svg viewBox="0 0 300 260" role="img" aria-label="Certo: o mesmo selo, do mesmo tamanho, está no espaço em branco das assinaturas, sem cobrir dados"><use href="#carimbo"/><g transform="translate(138 191.500) scale(.8)"><use href="#selo"/></g></svg><figcaption><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11" fill="none" stroke="var(--ok)" stroke-width="3"/></svg>Serve</figcaption></figure>
       </div></figure>
+    </div>
+    <div class="pilha">
       <ul class="lista-ok">
         <li>Vale a assinatura pelo gov.br ou com certificado digital.</li>
         <li>O selo pode ficar em qualquer lugar da prancha, desde que <b>não cubra</b> nome, CPF, registro profissional, número da ART ou RRT, zona, lote, cotas ou quadro de áreas.</li>
@@ -518,7 +503,28 @@ footer p{max-width:86ch}
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="carimbo" viewBox="0 0 300 260"><rect width="300" height="260" fill="#fff"/><g fill="none" stroke="#222" stroke-width="2"><rect x="8" y="8" width="284" height="244"/><path d="M8 56H292M8 98H292M8 140H292M8 182H292M150 98V140"/></g><g font-family="Arial,sans-serif" fill="#222"><text x="16" y="25" font-size="12">PROPRIETÁRIO</text><text x="16" y="46" font-size="17" font-weight="700">JOSÉ DA SILVA</text><text x="16" y="72" font-size="12">CPF</text><text x="16" y="91" font-size="17" font-weight="700">000.000.000-00</text><text x="16" y="114" font-size="12">ZONA · LOTE</text><text x="16" y="133" font-size="17" font-weight="700">ZH3 · 12</text><text x="158" y="114" font-size="12">ÁREA</text><text x="158" y="133" font-size="17" font-weight="700">96,00 m²</text><text x="16" y="156" font-size="12">RESP. TÉCNICO</text><text x="16" y="175" font-size="17" font-weight="700">CAU A000000-0</text><text x="16" y="199" font-size="12">ASSINATURAS</text></g></symbol>
     <symbol id="selo" viewBox="0 0 180 64" width="180" height="64"><rect x="1" y="1" width="178" height="62" rx="6" fill="#e9f0fb" stroke="#1351b4" stroke-width="2"/><text x="12" y="25" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#1351b4">gov.br</text><text x="12" y="44" font-family="Arial,sans-serif" font-size="10.5" fill="#1351b4">Documento assinado</text><text x="12" y="57" font-family="Arial,sans-serif" font-size="10.5" fill="#1351b4">digitalmente</text></symbol>
-  </defs></svg>  <div class="partilha" data-link="documentos" data-t="Lista de documentos para alvará, regularização e Habite-se em Cacoal, ajustada à sua obra:"></div>
+  </defs></svg>
+  <div class="partilha" data-link="foto" data-t="Foto sem coordenada e selo da assinatura em cima dos dados fazem o projeto voltar. Veja como tem que ser:"></div>
+</div></section>
+
+<section class="vista" id="v-documentos" hidden><div class="faixa">
+  <div class="abre"><h1>Documentação necessária</h1><p>Responda e a lista se ajusta à obra. Marque o que já está pronto.</p></div>
+  <div class="duas">
+    <form class="pilha" id="fDoc" autocomplete="off"></form>
+    <div class="pilha" id="rDoc"></div>
+  </div>
+    <div class="pilha parte" id="procuracao">
+      <h2>Procuração: quando outra pessoa assina pelo dono</h2>
+      <ul class="lista-ok">
+        <li>O dono assina a prancha, no campo do proprietário, e o termo de compromisso.</li>
+        <li>Se outra pessoa vai assinar no lugar dele (o profissional, a construtora, um parente), junte a <b>procuração</b>.</li>
+        <li>Ela tem que dar poder expresso para <b>assinar o projeto</b> e o termo. Leia os poderes, não só o título: autorização só para acompanhar ou protocolar o processo não serve para assinar.</li>
+        <li>Dono é empresa: assina quem é administrador no contrato social.</li>
+        <li><a href="https://projetoconforme.github.io/arquivos/procuracao-modelo-semplan.docx" target="_blank" rel="noopener">Baixe o modelo da SEMPLAN</a> (Word). Os outros formulários estão em <a href="#arquivos">Arquivos</a>.</li>
+      </ul>
+      <p class="lei">Regra de análise da SEMPLAN.</p>
+    </div>
+  <div class="partilha" data-link="documentos" data-t="Lista de documentos para alvará, regularização e Habite-se em Cacoal, ajustada à sua obra:"></div>
 </div></section>
 
 <section class="vista" id="v-processo" hidden><div class="faixa">
@@ -548,9 +554,9 @@ footer p{max-width:86ch}
 </div></section>
 
 <section class="vista" id="v-arquivos" hidden><div class="faixa">
-  <div class="abre"><h1>Arquivos e modelos</h1><p>Formulários, check lists, leis e mapas. Quase todos abrem direto do site da SEMPLAN, na versão publicada pela Prefeitura. Os modelos de projeto simplificado, procuração e carimbo são cópias dos modelos da SEMPLAN guardadas neste site.</p></div>
+  <div class="abre"><h1>Arquivos e modelos</h1><p>Formulários, check lists, leis e mapas. Quase todos abrem direto do site da SEMPLAN, na versão publicada pela Prefeitura. Os modelos de projeto simplificado, procuração e carimbo e o zoneamento em KMZ são cópias dos arquivos da SEMPLAN guardadas neste site.</p></div>
   <div class="arqs" id="listaArq"></div>
-  <p class="peq" style="margin-top:26px">Arquivos .rar e .zip abrem com o 7-Zip ou o WinRAR. Os estudos da revisão do Plano Diretor (arquivos grandes, até 99 MB) estão na <a href="https://cacoal.ro.gov.br/semplan.php#documentosSemplan" target="_blank" rel="noopener">página da SEMPLAN</a>.</p>
+  <p class="peq" style="margin-top:26px">Arquivos .rar e .zip abrem com o 7-Zip ou o WinRAR. O .kmz abre no Google Earth. Os estudos da revisão do Plano Diretor (arquivos grandes, até 99 MB) estão na <a href="https://cacoal.ro.gov.br/semplan.php#documentosSemplan" target="_blank" rel="noopener">página da SEMPLAN</a>.</p>
   <div class="partilha" data-link="arquivos" data-t="Formulários, leis e mapas para protocolar projeto em Cacoal:"></div>
 </div></section>
 
@@ -651,7 +657,7 @@ footer p{max-width:86ch}
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612221957'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612222006'; e.async = false; document.body.append(e);
   }
 }
 </script>
