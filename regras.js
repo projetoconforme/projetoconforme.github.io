@@ -293,7 +293,7 @@
     p('passeio', 'Calçada desenhada, com as faixas cotadas e o piso tátil', 'Faixa livre de 1,50 m com piso tátil direcional contínuo e faixa de serviço de 0,75 m. Se o loteador já entregou a calçada, escreva isso na planta.', CO('arts. 46, parágrafo único, e 72') + '; Lei 5.316/2024, art. 139, §2º', 'calcada');
     p('esgoto', 'Rede de esgoto ou fossa e sumidouro indicados', '', CO('art. 46, VIII'));
     p('vaga', 'Vaga desenhada, quando exigida', 'Casa acima de 100 m² precisa de 1.', CO('art. 65 e Anexo I'), 'calculadora');
-    p('assina', 'Assinaturas que não cobrem nada', 'O selo do gov.br não pode ficar sobre nome, CPF, cotas ou quadro de áreas. Veja o exemplo abaixo da lista.', 'Regra de análise da SEMPLAN');
+    p('assina', 'Assinaturas que não cobrem nada', 'O selo do gov.br não pode ficar sobre nome, CPF, cotas ou quadro de áreas.', 'Regra de análise da SEMPLAN', 'carimbo');
     return [{ g: 'Documentos', itens: D }, { g: 'Na prancha', itens: P }];
   };
 

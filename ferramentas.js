@@ -82,7 +82,7 @@
       ['zona', 'Zona do lote', 'Pelo mapa, pela coordenada ou pela rua', P.zona],
       ['calculadora', 'Índices, recuos e vagas', 'A conta para o carimbo', r && r.CA != null ? R.pct(r.TO) + ' e ' + R.fmt(r.CA) : ''],
       ['calcada', 'Calçada', 'Como desenhar no projeto', ''],
-      ['foto', 'Foto do lote', 'Veja como tem que ser', ''],
+      ['foto', 'Foto e carimbo', 'Veja como tem que ser', ''],
       ['documentos', 'Documentos', 'A lista para a sua obra', f ? f + ' de ' + L.length + ' prontos' : ''],
       ['arquivos', 'Arquivos e modelos', 'Leis, mapas e formulários', ''],
       ['erros', 'O que mais volta', 'Confira antes de enviar', '']
@@ -101,7 +101,7 @@
     [3, 'Dado do lote diferente do inteiro teor', 'Copie da certidão o setor, a quadra, o lote, as medidas e a área, e desenhe o lote inteiro.', 'documentos', 'Ver a lista'],
     [3, 'Falta o papel que liga o dono ao lote', 'Se a matrícula está no nome de outra pessoa, junte o contrato de compra e venda ou de cessão, registrado ou com firma reconhecida.', 'documentos', 'Ver a lista'],
     [3, 'Laudo de Habite-se faltando ou com dado de outro lote', 'Na regularização o laudo entra junto com o pedido. Confira setor, quadra e lote.', 'documentos', 'Ver a lista'],
-    [2, 'Assinatura faltando ou cobrindo o texto', 'Assinam o proprietário e o responsável técnico. O selo do gov.br não pode ficar sobre nome, CPF, cota ou quadro.', 'documentos', 'Ver como'],
+    [2, 'Assinatura faltando ou cobrindo o texto', 'Assinam o proprietário e o responsável técnico. O selo do gov.br não pode ficar sobre nome, CPF, cota ou quadro.', 'carimbo', 'Ver como'],
     [2, 'Certidão vencida no dia do protocolo', 'A validade conta na data em que o pedido entra. Tire a certidão perto do dia.', 'processo', 'Calcular'],
     [2, 'Requerimento com o objeto errado', 'Marque construção, ampliação ou regularização conforme a obra, e a modalidade certa.', 'documentos', 'Ver a lista'],
     [1, 'ART ou RRT sem a atividade certa', 'Obra nova: projeto e execução. Regularização: projeto e laudo. TRT só até 80 m².', 'documentos', 'Ver a lista'],
@@ -466,6 +466,7 @@
       ['3. INSTRUÇÕES NORMATIVAS COMPLEMENTARES AO CODIGO DE OBRAS/3.3 Instrução Normativa 03 COEFICIENTE DE APROVEITAMENTO MINIMO.pdf', 'IN 03: coeficiente de aproveitamento mínimo', 'PDF', '108 KB'],
       ['8. CHECK LIST/10. LEI 3100-12 - DEFINE O PERIMETRO URBANO DE CACOAL.pdf', 'Lei 3.100/2012 (perímetro urbano)', 'PDF', '87 KB']]],
     ['Mapas', [
+      [NOSSO + 'zoneamento-cacoal-2027.kmz', 'Zoneamento e quadras (abre no Google Earth)', 'KMZ', '483 KB'],
       ['7. MAPAS/7.1 Mapa de Bairros A0 - 2025.pdf', 'Mapa de bairros (A0, 2025)', 'PDF', '13 MB'],
       ['7. MAPAS/7.2 Mapa de Setores A0 - online.pdf', 'Mapa de setores (A0)', 'PDF', '15 MB'],
       ['7. MAPAS/7.4 MAPA DE PERÍMETRO URBANO CONFORME LEI.pdf', 'Perímetro urbano conforme a lei', 'PDF', '152 KB'],
@@ -484,10 +485,10 @@
   };
   let atual = '';
   const rota = () => {
-    let v = location.hash.slice(1); if (v === 'prazo') { history.replaceState(null, '', '#processo'); v = 'processo'; } if (!VISTAS.includes(v)) v = 'inicio';   // #prazo: endereço antigo da aba Processo
+    let v = location.hash.slice(1); if (v === 'prazo') { history.replaceState(null, '', '#processo'); v = 'processo'; } const selo = v === 'carimbo'; if (selo) { history.replaceState(null, '', '#foto'); v = 'foto'; } if (!VISTAS.includes(v)) v = 'inicio';   // #prazo: endereço antigo da aba Processo; #carimbo: parte de baixo da aba Foto e carimbo
     for (const x of VISTAS) $('#v-' + x).hidden = x !== v;
     for (const a of $$('.topo nav a')) { const s = a.hash === '#' + v; s ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (s && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40; }
-    if (abre[v]) abre[v](); if (atual && atual !== v) scrollTo(0, 0); atual = v; barra();
+    if (abre[v]) abre[v](); if (atual && atual !== v) scrollTo(0, 0); atual = v; if (selo) $('#assinatura').scrollIntoView(); barra();
   };
   window.DP = { $, troca, h, R, ic, sinal, nota, aviso, copiar, zap, LINK, ERROS, AVISOS };
   const comeca = d => {
