@@ -1,5 +1,5 @@
 // ferramentas.js: as telas públicas do Projeto Conforme. A conta e os textos da lei ficam em regras.js.
-// O que a pessoa digita não sai do aparelho dela nem fica guardado: atualizar a página volta tudo ao padrão (pedido do analista, 22/12/2026). Nada daqui vai para o banco do painel.
+// O que a pessoa digita não sai do aparelho dela nem fica guardado: atualizar a página volta tudo ao padrão (pedido do analista, 22/12/2026). O painel do setor é outra página (painel.html).
 {
   'use strict';
   const LINK = location.origin + location.pathname;                                   // site público: a página do Claude é privada e não abre para quem recebe
@@ -406,7 +406,7 @@
   };
   const barra = () => {
     const r = vazio() ? null : conta(P), L = listaDocs(), n = feitos(L), v = [['Zona', P.zona], ['Ocupação', r && r.TO != null ? R.pct(r.TO) : ''], ['Coeficiente', r && r.CA != null ? R.fmt(r.CA) : ''], ['Permeável', r && r.PM != null ? R.pct(r.PM) : ''], ['Documentos', n ? n + ' de ' + L.length : '']].filter(x => x[1]);
-    $('#barrac').hidden = !v.length || /^#?(setor|resumo|)$/.test(location.hash) || location.hash === '#inicio'; $('#barracC').innerHTML = v.map(([a, b]) => `<span>${a}<b>${h(b)}</b></span>`).join('');
+    $('#barrac').hidden = !v.length || /^#?(resumo|)$/.test(location.hash) || location.hash === '#inicio'; $('#barracC').innerHTML = v.map(([a, b]) => `<span>${a}<b>${h(b)}</b></span>`).join('');
   };
 
   // ---------- eventos ----------
@@ -478,10 +478,9 @@
   $('#fTipo').addEventListener('change', fluxo); fluxo();
 
   // ---------- telas ----------
-  const VISTAS = ['inicio', 'processo', 'zona', 'calculadora', 'calcada', 'foto', 'documentos', 'arquivos', 'erros', 'resumo', 'setor'];
+  const VISTAS = ['inicio', 'processo', 'zona', 'calculadora', 'calcada', 'foto', 'documentos', 'arquivos', 'erros', 'resumo'];
   const abre = {
-    inicio: campos, zona: () => { zonaTela(); Mapa.pede(); if (P.ponto) Mapa.vai(P.ponto.lat, P.ponto.lon); }, calculadora: () => { formCalc(); contaTela(); }, documentos: () => { formDoc(); docTela(); }, processo: prazosForm, resumo: resumoTela,
-    setor: () => { location.hash = 'inicio'; }
+    inicio: campos, zona: () => { zonaTela(); Mapa.pede(); if (P.ponto) Mapa.vai(P.ponto.lat, P.ponto.lon); }, calculadora: () => { formCalc(); contaTela(); }, documentos: () => { formDoc(); docTela(); }, processo: prazosForm, resumo: resumoTela
   };
   let atual = '';
   const rota = () => {
@@ -490,13 +489,12 @@
     for (const a of $$('.topo nav a')) { const s = a.hash === '#' + v; s ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (s && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40; }
     if (abre[v]) abre[v](); if (atual && atual !== v) scrollTo(0, 0); atual = v; if (selo) $('#assinatura').scrollIntoView(); barra();
   };
-  window.DP = { $, troca, h, R, ic, sinal, nota, aviso, copiar, zap, LINK, ERROS, AVISOS };
   const comeca = d => {
-    window.DP.S0 = d && d.S || null; if (d && d.b) $('#busca').value = d.b; const g = d && d.P;   // só quando a página do Claude troca de versão aberta
+    if (d && d.b) $('#busca').value = d.b; const g = d && d.P;   // só quando a página do Claude troca de versão aberta
     if (g && typeof g === 'object') { P = { ...novo(), ...g }; if (!Array.isArray(P.edifs) || !P.edifs.length) P.edifs = novo().edifs; if (!P.feitos) P.feitos = {}; if (P.vCert === '30' && !P.dCert) P.vCert = ''; }   // o 30 vinha preenchido até 22/12/2026
     $('#maisVolta').innerHTML = `<div style="padding-block:clamp(26px,4vw,52px) 40px"><div class="abre"><h2>O que mais fez projeto voltar em dezembro</h2><p class="peq">Contagem de ${AVISOS} avisos de pendência de dezembro de 2026.</p></div>${errosHtml(ERROS.slice(0, 5))}<p style="padding-top:18px"><a class="bot" href="#erros">Ver a lista inteira e como evitar</a></p></div>`;
     $('#listaErros').innerHTML = errosHtml(ERROS);
     addEventListener('hashchange', rota); rota();
   };
-  const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ P, S: window.Setor ? window.Setor._.S : null, b: $('#busca').value })); if (hot && hot.ready) hot.ready(comeca); else comeca(hot && hot.data);
+  const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ P, b: $('#busca').value })); if (hot && hot.ready) hot.ready(comeca); else comeca(hot && hot.data);
 }
