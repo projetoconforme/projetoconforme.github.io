@@ -389,12 +389,12 @@ footer p{max-width:86ch}
 .fx-graf .topo,.fx-graf .passos{background:#27303b;--papel:#27303b;--sobre:#27303b;--fio:#4b5867;--cinza:#d3dae2}
 .fx-graf .topo,.fx-graf .marca,.fx-graf .tema,.fx-graf .topo nav{border-color:#4b5867!important}
 /* fim dos passos: links à esquerda, botão das pendências à direita */
-.fim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:8px;padding-top:16px;border-top:1px solid var(--fio)}
-.passos .fim .outras{margin:0;padding:0;border:0}
+.fim-passos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:8px;padding-top:16px;border-top:1px solid var(--fio)}
+.passos .fim-passos .outras{margin:0;padding:0;border:0}
 #prop .passos .bot-p{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:3px;background:#ffc72c;color:#14171c;font:600 18.5px/1.15 var(--fc);text-decoration:none}
 #prop .passos .bot-p:hover{background:#ffd866}#prop .passos .bot-p:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .bot-p svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:700px){.fim{display:grid;justify-items:stretch}#prop .passos .bot-p{justify-content:center}}
+@media(max-width:700px){.fim-passos{display:grid;justify-items:stretch}#prop .passos .bot-p{justify-content:center}}
 body.nova .passos{border-bottom:0}
 :root[data-theme=dark] .fx-graf .topo,:root[data-theme=dark] .fx-graf .passos{background:#33404f;--papel:#33404f;--fio:#5a6a7c}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fx-graf .topo,:root:not([data-theme=light]) .fx-graf .passos{background:#33404f;--papel:#33404f;--fio:#5a6a7c}}
@@ -434,7 +434,7 @@ body.nova .passos{border-bottom:0}
 #prop .cota-c text{dominant-baseline:central;font-weight:600;font-size:calc(var(--k)*14px)}
 @container (max-width:399px){.marco{--r:17px;gap:4px}#prop .cota-c text{font-size:calc(var(--k)*12.5px)}}
 /* aba Exemplos */
-body.nova .fim{justify-content:flex-end}
+body.nova .fim-passos{justify-content:flex-end}
 .topo nav{overflow:visible}
 .topo .grupo{position:relative;display:flex}
 .topo .grupo>button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 13px;border:0;border-radius:0;background:none;color:var(--tinta);font:500 16.5px/1 var(--fc);cursor:pointer}
@@ -462,13 +462,13 @@ body.nova .topo nav .menu a:hover,body.nova .topo nav .menu a:focus-visible{back
 @media(max-width:700px){body.nova .topo nav>a:nth-of-type(4),body.nova .topo nav>a:nth-of-type(5){grid-column:span 3!important}body.nova .topo nav>.grupo{grid-column:span 6!important}}
 #prop h1 b{font-weight:800}
 /* logos no centro da faixa do botao */
-body.nova .fim{display:grid;grid-template-columns:1fr auto 1fr;gap:16px}
+body.nova .fim-passos{display:grid;grid-template-columns:1fr auto 1fr;gap:16px}
 body.nova .logos-f{--e:1.4;grid-column:2;display:flex;align-items:center;gap:calc(16px*var(--e))}
 body.nova .logos-f img{display:block;flex:none;width:calc(84px*var(--e));height:calc(30px*var(--e))}
 body.nova .logos-f .s{width:calc(99px*var(--e));height:calc(26px*var(--e))}
-body.nova .fim .bot-p{grid-column:3;justify-self:end}
-@media(min-width:801px) and (max-width:1299px){body.nova .fim{grid-template-columns:1fr auto}body.nova .logos-f{grid-column:1;justify-self:center}body.nova .fim .bot-p{grid-column:2}}
-@media(max-width:800px){body.nova .fim{grid-template-columns:1fr;gap:20px}body.nova .logos-f,body.nova .fim .bot-p{grid-column:1}body.nova .logos-f{--e:1.15;order:2;justify-self:center}body.nova .fim .bot-p{justify-self:stretch}}
+body.nova .fim-passos .bot-p{grid-column:3;justify-self:end}
+@media(min-width:801px) and (max-width:1299px){body.nova .fim-passos{grid-template-columns:1fr auto}body.nova .logos-f{grid-column:1;justify-self:center}body.nova .fim-passos .bot-p{grid-column:2}}
+@media(max-width:800px){body.nova .fim-passos{grid-template-columns:1fr;gap:20px}body.nova .logos-f,body.nova .fim-passos .bot-p{grid-column:1}body.nova .logos-f{--e:1.15;order:2;justify-self:center}body.nova .fim-passos .bot-p{justify-self:stretch}}
 /* checks maiores e aviso sublinhado no rodape */
 #prop .p1 .selos-t{gap:11px 28px}
 #prop .p1 .selos-t li{font-size:18px;gap:10px}
@@ -670,7 +670,7 @@ body.nova .topo .prot .menu .seu{box-shadow:inset 5px 0 #ffc72c;background:color
       
       
       
-    <a class="marco" href="#zona" aria-label="Zona do lote" style="left:12.11%;top:19.17%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13"></path></svg></i><span><b class="lg">Zona do lote</b><b class="ct">Zona</b></span></a><a class="marco" href="#calculadora" aria-label="Índices e recuos" style="left:84.74%;top:5.00%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8h9v13M1 21h22M18 8v13M15.500 8h5M8 12v5"></path></svg></i><span><b class="lg">Índices e recuos</b><b class="ct">Índices</b></span></a><a class="marco" href="#calcada" aria-label="Calçada" style="left:84.74%;top:34.17%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7"></path></svg></i><span><b class="lg">Calçada</b><b class="ct">Calçada</b></span></a><a class="marco" href="#foto" aria-label="Foto do lote" style="left:13.16%;top:82.50%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7"></path></svg></i><span><b class="lg">Foto do lote</b><b class="ct">Foto</b></span></a></div></div></div><section class="passos"><h2>Seu processo em 4 passos</h2><ol><li><i>1</i><b>Veja o que precisa</b><p>O check list do seu tipo de processo, e se a atividade precisa de EIV.</p><div class="ir"><a href="#documentos">Ver o check list</a></div></li><li><i>2</i><b>Baixe os arquivos certos</b><p>Requerimento, termo, laudo e outros modelos da SEMPLAN, além das leis.</p><div class="ir"><a href="#arquivos">Ir para os arquivos</a></div></li><li><i>3</i><b>Tire as dúvidas</b><p>A resposta pronta, com o artigo da lei ao lado.</p><div class="ir"><a href="#duvidas">Ver as dúvidas mais comuns</a></div></li><li><i>4</i><b>Abra o processo</b><p>Escolha o tipo e use o link direto para o sistema da Prefeitura.</p><div class="ir"><a href="#protocolar">Ir para o protocolo</a></div></li></ol><div class="fim">
+    <a class="marco" href="#zona" aria-label="Zona do lote" style="left:12.11%;top:19.17%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13"></path></svg></i><span><b class="lg">Zona do lote</b><b class="ct">Zona</b></span></a><a class="marco" href="#calculadora" aria-label="Índices e recuos" style="left:84.74%;top:5.00%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8h9v13M1 21h22M18 8v13M15.500 8h5M8 12v5"></path></svg></i><span><b class="lg">Índices e recuos</b><b class="ct">Índices</b></span></a><a class="marco" href="#calcada" aria-label="Calçada" style="left:84.74%;top:34.17%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20M8 12v7M16 12v7M5 5v7"></path></svg></i><span><b class="lg">Calçada</b><b class="ct">Calçada</b></span></a><a class="marco" href="#foto" aria-label="Foto do lote" style="left:13.16%;top:82.50%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 100 7 3.500 3.500 0 000-7"></path></svg></i><span><b class="lg">Foto do lote</b><b class="ct">Foto</b></span></a></div></div></div><section class="passos"><h2>Seu processo em 4 passos</h2><ol><li><i>1</i><b>Veja o que precisa</b><p>O check list do seu tipo de processo, e se a atividade precisa de EIV.</p><div class="ir"><a href="#documentos">Ver o check list</a></div></li><li><i>2</i><b>Baixe os arquivos certos</b><p>Requerimento, termo, laudo e outros modelos da SEMPLAN, além das leis.</p><div class="ir"><a href="#arquivos">Ir para os arquivos</a></div></li><li><i>3</i><b>Tire as dúvidas</b><p>A resposta pronta, com o artigo da lei ao lado.</p><div class="ir"><a href="#duvidas">Ver as dúvidas mais comuns</a></div></li><li><i>4</i><b>Abra o processo</b><p>Escolha o tipo e use o link direto para o sistema da Prefeitura.</p><div class="ir"><a href="#protocolar">Ir para o protocolo</a></div></li></ol><div class="fim-passos">
 <!-- marca:ini -->
 <div class="logos-f" aria-hidden="true"><img src="marca/prefeitura-claro.png" alt=""><img class="s" src="marca/semplan-claro.png" alt=""></div>
 <!-- marca:fim -->
@@ -963,7 +963,7 @@ body.nova .topo .prot .menu .seu{box-shadow:inset 5px 0 #ffc72c;background:color
 {
   const lei = '';
   for (const s of [lei + 'zonas-info.js', lei + 'dados.js', 'ruas.js', 'regras.js', 'ferramentas.js']) {
-    const e = document.createElement('script'); e.src = s + '?v=202612231955'; e.async = false; document.body.append(e);
+    const e = document.createElement('script'); e.src = s + '?v=202612232002'; e.async = false; document.body.append(e);
   }
 }
 </script>
